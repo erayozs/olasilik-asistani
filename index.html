@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Olasılık Asistanı · END252E 1. Vize</title>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <noscript>Bu uygulama JavaScript gerektirir.</noscript>
+
+    <!-- core (order matters) -->
+    <script src="js/core/ns.js"></script>
+    <script src="js/core/rng.js"></script>
+    <script src="js/core/frac.js"></script>
+    <script src="js/core/comb.js"></script>
+    <script src="js/core/viz.js"></script>
+    <script src="js/core/runner.js"></script>
+
+    <!-- content: cheatsheet.js first (others append their own sections to PT.content.cheatsheet) -->
+    <script src="js/content/cheatsheet.js"></script>
+    <script src="js/content/ch1a.js"></script>
+    <script src="js/content/ch1b.js"></script>
+    <script src="js/content/ch2.js"></script>
+    <script src="js/content/ch3a.js"></script>
+    <script src="js/content/ch3b.js"></script>
+
+    <!-- generated exercises -->
+    <script src="js/drills/counting-basic.js"></script>
+    <script src="js/drills/counting-adv.js"></script>
+    <script src="js/drills/probability.js"></script>
+    <script src="js/drills/conditional.js"></script>
+    <script src="js/drills/bayes.js"></script>
+    <script src="js/drills/bayes-ex.js"></script>
+
+    <!-- app shell (last) -->
+    <script src="js/core/app.js"></script>
+  </body>
+</html>
