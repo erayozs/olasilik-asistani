@@ -81,6 +81,7 @@
           <span class="lang-sep" aria-hidden="true">|</span>
           <button type="button" class="lang-btn${PT.lang === 'en' ? ' active' : ''}" data-lang="en" aria-pressed="${PT.lang === 'en'}">EN</button>
         </div>
+        <button type="button" class="theme-btn" aria-label="" title="" aria-pressed="false"></button>
         <nav class="topnav">
           <a href="#/quiz">🎯 ${L('Karışık Quiz', 'Mixed Quiz')}</a>
           <a href="#/cheat">📇 ${L('Formül Kartı', 'Formula Sheet')}</a>
@@ -93,6 +94,25 @@
     side = document.querySelector('.side');
     main = document.querySelector('#main');
     document.querySelector('.menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+    const themeButton = document.querySelector('.theme-btn');
+    const updateThemeButton = () => {
+      const dark = document.documentElement.dataset.theme === 'dark'
+        || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const label = dark ? L('Açık temaya geç', 'Switch to light mode') : L('Koyu temaya geç', 'Switch to dark mode');
+      themeButton.innerHTML = `<span aria-hidden="true">${dark ? '☀' : '☾'}</span><span>${dark ? L('Açık', 'Light') : L('Koyu', 'Dark')}</span>`;
+      themeButton.setAttribute('aria-label', label);
+      themeButton.title = label;
+      themeButton.setAttribute('aria-pressed', String(dark));
+    };
+    updateThemeButton();
+    themeButton.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme === 'dark'
+        || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const theme = dark ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('prob.theme.v1', theme); } catch (e) { /* keep the selection for this page */ }
+      updateThemeButton();
+    });
     document.querySelectorAll('.lang-btn').forEach((b) =>
       b.addEventListener('click', () => {
         if (b.dataset.lang !== PT.lang) PT.setLang(b.dataset.lang);

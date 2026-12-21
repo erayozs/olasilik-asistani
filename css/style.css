@@ -20,7 +20,8 @@
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
     --bg: #14141c;
     --card: #1d1d28;
     --ink: #e8e8f2;
@@ -40,6 +41,27 @@
     --shadow: none;
   }
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14141c;
+  --card: #1d1d28;
+  --ink: #e8e8f2;
+  --muted: #9a9ab0;
+  --line: #2f2f40;
+  --acc: #8b85ff;
+  --acc-soft: #26264a;
+  --good: #4ade80;
+  --good-soft: #15301f;
+  --bad: #f87171;
+  --bad-soft: #3a1c1c;
+  --warn: #fbbf24;
+  --warn-soft: #3a2e12;
+  --gold: #facc15;
+  --gold-soft: #3a3410;
+  --code: #262634;
+  --shadow: none;
+}
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body { font-family: var(--font); background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55; }
@@ -283,7 +305,10 @@ svg.vz-grid-svg .vz-ab { font: 700 14px var(--font); fill: var(--acc); }
 
 /* ---------- adım adım interaktif anlatım (js/walks/*.js) — sınıflar w- önekli, sitenin .opt/.box/.note'uyla çakışmaz */
 .walk { --c-conf: #4f46e5; --c-var: #0f766e; --c-acc: #c2410c; max-width: 860px; }
-@media (prefers-color-scheme: dark) { .walk { --c-conf: #8b85ff; --c-var: #2dd4bf; --c-acc: #fb923c; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .walk { --c-conf: #8b85ff; --c-var: #2dd4bf; --c-acc: #fb923c; }
+}
+:root[data-theme="dark"] .walk { --c-conf: #8b85ff; --c-var: #2dd4bf; --c-acc: #fb923c; }
 .walk h2 { font-size: 21px; line-height: 1.25; margin: 2px 0 8px; }
 .walk p { margin: 8px 0; }
 .w-bar { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; }
@@ -366,6 +391,9 @@ svg.vz-grid-svg .vz-ab { font: 700 14px var(--font); fill: var(--acc); }
 .lang-btn:hover { color: var(--ink); }
 .lang-btn.active { background: var(--acc); color: #fff; }
 .lang-sep { color: var(--line); font-size: 11px; user-select: none; }
+.theme-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 30px; padding: 0 8px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 600 12px var(--font); cursor: pointer; }
+.theme-btn:hover { border-color: var(--acc); color: var(--acc); }
+.theme-btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 @media (max-width: 420px) {
   header.top { gap: 6px; padding: 0 8px; }
   .topnav { gap: 2px; }
