@@ -19,7 +19,7 @@ Week 1 – Week 10 ders notları. Bölüm 1 – 3.7 = 1. Vize (11 Kasım 2026); 
 | 2 · Olasılığın Aksiyomları | 2.1 aksiyomlar · 2.2 temel önermeler, inclusion–exclusion · 2.3 eşit olasılıklı örnek uzaylar · 2.4 Ross tipi alıştırmalar · 2.5 süreklilik özelliği, öznel olasılık |
 | 3 · Koşullu Olasılık, Bayes ve Bağımsızlık | 3.1 koşullu olasılık · 3.2 çarpma kuralı · 3.3 toplam olasılık · 3.4 Bayes formülü · 3.5 odds · 3.6 Bayes örnekleri · 3.7 P(·\|F) bir olasılıktır · 3.8 bağımsız olaylar |
 | 4 · Kesikli Rastgele Değişkenler | 4.1 RV, PMF, CDF · 4.2 beklenen değer · 4.3 varyans · 4.4 Bernoulli/binom · 4.5 Poisson · 4.6 geometrik, negatif binom · 4.7 hipergeometrik, multinomial · 4.8 toplamların beklenen değeri |
-| 5 · Sürekli Rastgele Değişkenler | 5.1 PDF, CDF, E, Var · 5.2 uniform · 5.3 normal · 5.4 binomun normal yaklaşımı · 5.5 üstel |
+| 5 · Sürekli Rastgele Değişkenler | 5.1 PDF, CDF, E, Var · 5.2 uniform · 5.3 normal · 5.4 binomun normal yaklaşımı · 5.5 üstel · 5.6 hazard rate · 5.7 Gamma (5.6–5.7 notlarda yok; Ross 5.5.1, 5.6.1) |
 
 Her konuda: **özet** (formüller, “sınav tuzakları”), **kavram testi** (açıklamalı çoktan seçmeli) ve çoğunda **problem üreticisi**
 (her seferinde yeni sayılar; adım adım, anında kontrol; `#/d/<id>/<seed>` bağlantısı aynı problemi tekrar açar).
@@ -54,9 +54,9 @@ index.html            # script sırası önemli: core → content (cheatsheet.js
 css/style.css
 js/core/    ns.js (konu listesi) rng.js frac.js comb.js viz.js runner.js app.js
 js/content/ cheatsheet.js ch1a.js ch1b.js ch2.js ch3a.js ch3b.js
-js/content/ … ch3c.js ch4a.js ch4b.js ch5.js
+js/content/ … ch3c.js ch4a.js ch4b.js ch5.js ch5b.js
 js/drills/  counting-basic.js counting-adv.js probability.js conditional.js bayes.js bayes-ex.js
-            independence.js rv-basic.js discrete-dists.js continuous.js   # topic alanı → konuya otomatik eklenir
+            independence.js rv-basic.js discrete-dists.js continuous.js hazard-gamma.js   # topic alanı → konuya otomatik eklenir
 js/walks/   stars-bars.js incl-excl.js conditional.js bayes-tree.js independence.js
             expectation-variance.js binom-poisson.js normal-z.js          # PT.registerWalk
 tests/

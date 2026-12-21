@@ -49,6 +49,9 @@
     { id: '5.3', ch: 5, title: 'Normal rastgele değişken (standardizasyon, Z tablosu)', page: 'H9 s.50–85; H10 s.41–42, 55', drills: ['normal-forward', 'normal-reverse'] },
     { id: '5.4', ch: 5, title: 'Binomun normal yaklaşımı (süreklilik düzeltmesi)', page: 'H10 s.43–59, 76, 85–87', drills: ['binom-normal-approx'] },
     { id: '5.5', ch: 5, title: 'Üstel (exponential) rastgele değişken (hafızasızlık)', page: 'H10 s.60–77, 89–90', drills: ['exponential-dist'] },
+    // 5.6–5.7: notlarda yok — hoca "Gamma'ya kadar sorumlusunuz" dedi; Ross 5.5.1 ve 5.6.1'den eklendi
+    { id: '5.6', ch: 5, title: 'Hazard rate (failure rate) fonksiyonu', page: 'notlarda yok · Ross 5.5.1', drills: ['hazard-rate'] },
+    { id: '5.7', ch: 5, title: 'Gamma dağılımı', page: 'notlarda yok · Ross 5.6.1', drills: ['gamma-basic', 'gamma-poisson'] },
   ];
   // Kart başlıkları 'Bölüm N · Ad' biçimine bağımlı (app.js split(' · '))
   PT.chapters = {

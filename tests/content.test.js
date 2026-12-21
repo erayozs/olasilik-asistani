@@ -2,7 +2,7 @@
 // Usage: node tests/content.test.js   |   CH=2 node tests/content.test.js   |   CONTENT=ch1a,ch2 node tests/content.test.js
 const load = require('./load');
 const fs = require('fs');
-const files = ['ch1a', 'ch1b', 'ch2', 'ch3a', 'ch3b', 'ch3c', 'ch4a', 'ch4b', 'ch5'];
+const files = ['ch1a', 'ch1b', 'ch2', 'ch3a', 'ch3b', 'ch3c', 'ch4a', 'ch4b', 'ch5', 'ch5b'];
 const use = files.filter((f) => (!process.env.CONTENT || process.env.CONTENT.split(',').includes(f)) && fs.existsSync(__dirname + '/../js/content/' + f + '.js'));
 const PT = load(['js/core/ns.js', 'js/content/cheatsheet.js'].concat(use.map((f) => 'js/content/' + f + '.js')));
 const CH = process.env.CH ? process.env.CH.split(',').map(Number) : null;
