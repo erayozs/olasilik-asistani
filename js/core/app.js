@@ -68,6 +68,7 @@
     keys.forEach((k) => { if (p[k]) { c += p[k].c; tt += p[k].t; } });
     return tt ? Math.round((100 * c) / tt) : null;
   };
+  PT.topicScore = topicScore;
 
   // ------------------------------------------------------------ layout
   let side, main;
@@ -135,7 +136,9 @@
     });
     h += `<div class="nav-ch">${L('Diğer', 'Other')}</div>
       <a class="nav-t${cur.startsWith('#/quiz') ? ' active' : ''}" href="#/quiz"><span class="tid">🎯</span><span class="tt">${L('Karışık Quiz', 'Mixed Quiz')}</span></a>
-      <a class="nav-t${cur.startsWith('#/cheat') ? ' active' : ''}" href="#/cheat"><span class="tid">📇</span><span class="tt">${L('Formül Kartı', 'Formula Sheet')}</span></a>`;
+      <a class="nav-t${cur.startsWith('#/cheat') ? ' active' : ''}" href="#/cheat"><span class="tid">📇</span><span class="tt">${L('Formül Kartı', 'Formula Sheet')}</span></a>
+      <a class="nav-t${cur.startsWith('#/map') ? ' active' : ''}" href="#/map"><span class="tid">🗺️</span><span class="tt">${L('Problem Map (2. Vize)', 'Problem Map (Midterm 2)')}</span></a>
+      <a class="nav-t${cur.startsWith('#/ready') ? ' active' : ''}" href="#/ready"><span class="tid">🎚️</span><span class="tt">${L('Hazırlık durumu', 'Exam readiness')}</span></a>`;
     side.innerHTML = h;
   }
 
@@ -203,7 +206,7 @@
           <div><b>${L('3 · Alıştırma', '3 · Practice')}</b><br>${L('Her seferinde <b>yeni sayılarla üretilen</b> problemler; adım adım çözülür, anında kontrol edilir.', 'Problems <b>generated with new numbers</b> every time; solved step by step with instant feedback.')}</div>
           <div><b>${L('4 · Karışık Quiz', '4 · Mixed Quiz')}</b><br>${L('Seçtiğin konulardan rastgele soru + üretilmiş problemlerle deneme sınavı.', 'Practice exam combining random concept questions and generated problems from selected topics.')}</div>
         </div>
-        <div class="herobtns"><a class="btn primary" href="#/t/1.1">${L('Baştan başla →', 'Start from beginning →')}</a><a class="btn ghost" href="#/quiz">🎯 ${L('Karışık quiz', 'Mixed quiz')}</a><a class="btn ghost" href="#/cheat">📇 ${L('Formül kartı', 'Formula sheet')}</a></div>
+        <div class="herobtns"><a class="btn primary" href="#/t/1.1">${L('Baştan başla →', 'Start from beginning →')}</a><a class="btn ghost" href="#/quiz">🎯 ${L('Karışık quiz', 'Mixed quiz')}</a><a class="btn ghost" href="#/cheat">📇 ${L('Formül kartı', 'Formula sheet')}</a><a class="btn ghost" href="#/map">🗺️ Problem Map</a><a class="btn ghost" href="#/ready">🎚️ ${L('Hazırlık durumu', 'Exam readiness')}</a></div>
         <p class="disclaimer">${L(
           'Bu, İTÜ END252E <i>Theory of Probability</i> (Doç. Dr. Hatice Tekiner Moğulkoç) Week 1–10 ders notlarına dayanan, <b>gayriresmî</b> bir çalışma aracıdır; hocalar veya İTÜ ile bağlantılı değildir. Notlar Ross, <i>A First Course in Probability</i> kitabını izler. Notlarda formüllerin çoğu görsel olduğundan, bu sitede standart yazımla yeniden yazılmıştır; notlarda olmayan eklemeler “(notlarda yok)” diye işaretlenmiştir. Bu sitedeki özet ve sorularda hata olabilir; bir yerde emin olamazsan ders notlarını esas al.',
           'This is an <b>unofficial</b> study tool based on the ITU END252E <i>Theory of Probability</i> (Assoc. Prof. Hatice Tekiner Moğulkoç) Week 1–10 lecture notes; it is not affiliated with the instructors or ITU. The notes follow Ross, <i>A First Course in Probability</i>. Since many formulas in the notes are images, they have been rewritten here in standard notation; additions not in the notes are marked “(not in the lecture notes)”. Summaries and questions on this site may contain errors; if in doubt, refer to the official lecture notes.'
@@ -457,6 +460,7 @@
     else if (parts[0] === 'd') drillPage(parts[1], parts[2]);
     else if (parts[0] === 'quiz') { if (quizSession && parts[1] === 'run') runQuizItem(); else quizPage(); }
     else if (parts[0] === 'cheat') cheatPage();
+    else if (PT.pages && PT.pages[parts[0]]) PT.pages[parts[0]].render(main, parts.slice(1));
     else home();
     renderNav();
     window.scrollTo(0, 0);

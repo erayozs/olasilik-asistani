@@ -26,6 +26,9 @@ Her konuda: **özet** (formüller, “sınav tuzakları”), **kavram testi** (a
 Kritik konularda **🧭 Adım Adım** interaktif anlatım (slider/grafik, kendi sayılarınla dene, tuzak quiz'i; `#/t/<id>/adim/<adım>/<seed>`, seed 0 = ders notu örneği).
 Ayrıca **Karışık Quiz**, **Formül Kartı** ve konu bazlı **ilerleme tablosu** (tarayıcıda `localStorage`, anahtarlar `prob.*`).
 
+- **🗺️ Problem Map** (`#/map`, 2. Vize: 3.8 ve Bölüm 4–5): her konu için soru şablonları (tanı → yap → tuzak → alıştırma), “hangi dağılım?” tablosu, hesap kısayolları ve cevap kontrolleri. Şablonlar bakmadan çözülebildiğinde işaretlenir (`prob.map.v1`).
+- **🎚️ Hazırlık durumu** (`#/ready`, `#/ready/m1`, `#/ready/all`): her konu için kendini 1–4 arası değerlendir — 1 başlamadım · 2 başladım, bitirmedim · 3 içeriği bitirdim, tüm soru tiplerini değil · 4 tüm soru tiplerini bitirdim (`prob.ready.v1`). Özet çubuğu, “sıradaki odak” listesi ve Problem Map işaretleri 3 / 4 kararına yardım eder.
+
 Sayısal cevaplar: kesir (`3/8`), ondalık (`0.375` / `0,375`), yüzde (`37.5%`) ve `e` gösterimi kabul edilir; olasılıklar için tolerans sıkıdır
 (≈ 4 ondalık), sayma cevapları tam sayı olmalıdır (`362880` ya da `362,880`).
 
@@ -44,6 +47,7 @@ export PATH=/opt/homebrew/bin:$PATH
 node tests/core.test.js                 # çekirdek: Frac, tolerans, comb, viz
 node tests/content.test.js              # özet / kavram sorusu / formül kartı doğrulama
 node tests/drills.test.js all 60        # tüm üreticiler × tüm seçenekler × 60 seed
+node tests/pages.test.js                # Problem Map + Hazırlık: veri bütünlüğü, iki dilde render
 for f in tests/notes-*.test.js tests/walk-*.test.js; do node $f; done   # notlardaki çözümlü örneklerin birebir üretimi + enumerasyon/Monte Carlo
 ```
 
@@ -67,6 +71,7 @@ js/content/ cheatsheet.js ch1a.js ch1b.js ch2.js ch3a.js ch3b.js
 js/content/ … ch3c.js ch4a.js ch4b.js ch5.js ch5b.js
 js/drills/  counting-basic.js counting-adv.js probability.js conditional.js bayes.js bayes-ex.js
             independence.js rv-basic.js discrete-dists.js continuous.js hazard-gamma.js   # topic alanı → konuya otomatik eklenir
+js/pages/   map.js ready.js    # #/map ve #/ready; PT.pages[ad].render(main, hashParçaları); iki dil tek dosyada (PT.L)
 js/walks/   stars-bars.js incl-excl.js conditional.js bayes-tree.js independence.js
             expectation-variance.js binom-poisson.js normal-z.js          # PT.registerWalk
 tests/
