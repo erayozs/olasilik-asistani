@@ -21,6 +21,7 @@
    PT.viz.render(spec|[spec…]) -> html string */
 (function () {
   const PT = window.PT;
+  const L = PT.L;
   const esc = (s) => PT.util.esc(s);
   let uid = 0;
   const cap = (spec) => (spec.caption ? `<div class="viz-cap">${spec.caption}</div>` : '');
@@ -160,7 +161,7 @@
   function dice(spec) {
     const key = (p) => p[0] + ',' + p[1];
     const hl = new Set((spec.highlight || []).map(key)), gv = new Set((spec.given || []).map(key));
-    let h = `<table class="mtx dice"><tr><th class="corner">1.↓ 2.→</th>${[1, 2, 3, 4, 5, 6].map((j) => `<th>${j}</th>`).join('')}</tr>`;
+    let h = `<table class="mtx dice"><tr><th class="corner">${L('1.↓ 2.→', '1st↓ 2nd→')}</th>${[1, 2, 3, 4, 5, 6].map((j) => `<th>${j}</th>`).join('')}</tr>`;
     for (let i = 1; i <= 6; i++) {
       h += `<tr><th>${i}</th>`;
       for (let j = 1; j <= 6; j++) {
@@ -171,7 +172,7 @@
       h += `</tr>`;
     }
     h += `</table>`;
-    const leg = `<div class="viz-legend"><span class="lg lgev"></span>olay <span class="lg lggv"></span>koşul / indirgenmiş örnek uzay</div>`;
+    const leg = `<div class="viz-legend"><span class="lg lgev"></span>${L('olay', 'event')} <span class="lg lggv"></span>${L('koşul / indirgenmiş örnek uzay', 'condition / reduced sample space')}</div>`;
     return `<div class="viz viz-dice">${cap(spec)}${h}${leg}</div>`;
   }
 

@@ -124,13 +124,13 @@ check('notes statements mention the note data', () => {
   const st = (id, nid) => gen(id, { notes: true, noteIndex: D[id].NOTES.findIndex((x) => x.id === nid) }).statement;
   assert(/26/.test(gen('counting-principle', { notes: true, noteIndex: 3 }).steps.map((s) => s.explain || '').join('')), 'plate 26');
   assert(/0, 1, 2, 5, 6, 9/.test(st('counting-principle', 'even-4digit')));
-  assert(/<b>4<\/b> farklı kıyafet.*<b>5<\/b> farklı başlık.*<b>9<\/b> farklı aksesuar/.test(st('counting-principle', 'halloween-d')));
-  assert(/en fazla 3/.test(st('counting-principle', 'halloween-d')));
+  assert(/<b>4<\/b> (farklı kıyafet|different outfits).*<b>5<\/b> (farklı başlık|different hats).*<b>9<\/b> (farklı aksesuar|different accessories)/.test(st('counting-principle', 'halloween-d')));
+  assert(/en fazla 3|at most 3/.test(st('counting-principle', 'halloween-d')));
   assert(/PEPPER/.test(st('permutations', 'pepper')));
-  assert(/4 Rus, 3 Amerikalı, 2 İngiliz ve 1 Brezilyalı/.test(st('permutations', 'chess')));
-  assert(/4 matematik, 3 kimya, 2 tarih ve 1 dil/.test(st('permutations', 'books')));
-  assert(/5 kadın ve 7 erkek/.test(st('combinations', 'feud-5w7m')));
-  assert(/20 kişilik.*3 kişilik/.test(st('combinations', 'committee-20-3')));
+  assert(/4 Rus, 3 Amerikalı, 2 İngiliz ve 1 Brezilyalı|4 Russians, 3 Americans, 2 British, and 1 Brazilian/.test(st('permutations', 'chess')));
+  assert(/4 matematik, 3 kimya, 2 tarih ve 1 dil|4 mathematics, 3 chemistry, 2 history, and 1 language/.test(st('permutations', 'books')));
+  assert(/5 kadın ve 7 erkek|5 women and 7 men/.test(st('combinations', 'feud-5w7m')));
+  assert(/20 kişilik.*3 kişilik|group of 20 people.*committee of 3/.test(st('combinations', 'committee-20-3')));
 });
 
 // rank has two parts: (a) 10! = 3,628,800 and (b) 17,280 ; feud has base 350 and answer 300

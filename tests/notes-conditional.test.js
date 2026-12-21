@@ -214,7 +214,7 @@ for (let s = 1; s <= N_SEEDS; s++) {
   eq(correct(0), `{${names.slice(0, k).join(', ')}}`, `total seed ${s}: partition şıkkı`);
   const contrib = shares.map((p, i) => p * rates[i]), mx = contrib.indexOf(Math.max(...contrib));
   ok(contrib.filter((c) => c === contrib[mx]).length === 1, `total seed ${s}: baskın kol tek`);
-  ok(correct(4).startsWith(names[mx] + ' kolu'), `total seed ${s}: baskın kol şıkkı (${correct(4)})`);
+  ok(correct(4).startsWith(names[mx] + ' kolu') || correct(4).startsWith(names[mx] + ' branch'), `total seed ${s}: baskın kol şıkkı (${correct(4)})`);
   const lo = Math.min(...rates) / 100, hi = Math.max(...rates) / 100, meanQ = rates.reduce((x, y) => x + y, 0) / k / 100;
   ok(correct(5).startsWith(`${lo} ≤ P(E) ≤ ${hi}`) && lo <= val + 1e-12 && val <= hi + 1e-12 && Math.abs(val - meanQ) > 1e-9, `total seed ${s}: aralık şıkkı`);
 }

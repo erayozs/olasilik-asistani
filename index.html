@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <noscript>Bu uygulama JavaScript gerektirir.</noscript>
+    <noscript>Bu uygulama JavaScript gerektirir. / This application requires JavaScript.</noscript>
 
     <!-- core (order matters) -->
     <script src="js/core/ns.js"></script>
@@ -18,41 +18,49 @@
     <script src="js/core/viz.js"></script>
     <script src="js/core/runner.js"></script>
 
-    <!-- content: cheatsheet.js first (others append their own sections to PT.content.cheatsheet) -->
-    <script src="js/content/cheatsheet.js"></script>
-    <script src="js/content/ch1a.js"></script>
-    <script src="js/content/ch1b.js"></script>
-    <script src="js/content/ch2.js"></script>
-    <script src="js/content/ch3a.js"></script>
-    <script src="js/content/ch3b.js"></script>
-    <script src="js/content/ch3c.js"></script>
-    <script src="js/content/ch4a.js"></script>
-    <script src="js/content/ch4b.js"></script>
-    <script src="js/content/ch5.js"></script>
-    <script src="js/content/ch5b.js"></script>
-
-    <!-- generated exercises -->
-    <script src="js/drills/counting-basic.js"></script>
-    <script src="js/drills/counting-adv.js"></script>
-    <script src="js/drills/probability.js"></script>
-    <script src="js/drills/conditional.js"></script>
-    <script src="js/drills/bayes.js"></script>
-    <script src="js/drills/bayes-ex.js"></script>
-    <script src="js/drills/independence.js"></script>
-    <script src="js/drills/rv-basic.js"></script>
-    <script src="js/drills/discrete-dists.js"></script>
-    <script src="js/drills/continuous.js"></script>
-    <script src="js/drills/hazard-gamma.js"></script>
-
-    <!-- adım adım interaktif anlatımlar (PT.registerWalk) -->
-    <script src="js/walks/stars-bars.js"></script>
-    <script src="js/walks/incl-excl.js"></script>
-    <script src="js/walks/conditional.js"></script>
-    <script src="js/walks/bayes-tree.js"></script>
-    <script src="js/walks/independence.js"></script>
-    <script src="js/walks/expectation-variance.js"></script>
-    <script src="js/walks/binom-poisson.js"></script>
-    <script src="js/walks/normal-z.js"></script>
+    <!-- content → drills → walks. Sıra önemli (cheatsheet.js önce). Dil 'en' ise js/<dir>/en/<ad>.js yüklenir;
+         İngilizce dosya yoksa Türkçesine düşer. document.write: file:// ile de senkron sırayı korur. -->
+    <script>
+      (function () {
+        var files = [
+          'content/cheatsheet.js',
+          'content/ch1a.js',
+          'content/ch1b.js',
+          'content/ch2.js',
+          'content/ch3a.js',
+          'content/ch3b.js',
+          'content/ch3c.js',
+          'content/ch4a.js',
+          'content/ch4b.js',
+          'content/ch5.js',
+          'content/ch5b.js',
+          'drills/counting-basic.js',
+          'drills/counting-adv.js',
+          'drills/probability.js',
+          'drills/conditional.js',
+          'drills/bayes.js',
+          'drills/bayes-ex.js',
+          'drills/independence.js',
+          'drills/rv-basic.js',
+          'drills/discrete-dists.js',
+          'drills/continuous.js',
+          'drills/hazard-gamma.js',
+          'walks/stars-bars.js',
+          'walks/incl-excl.js',
+          'walks/conditional.js',
+          'walks/bayes-tree.js',
+          'walks/independence.js',
+          'walks/expectation-variance.js',
+          'walks/binom-poisson.js',
+          'walks/normal-z.js'
+        ];
+        var en = window.PT && PT.lang === 'en';
+        files.forEach(function (f) {
+          var tr = 'js/' + f, src = en ? tr.replace(/\/([^/]+)$/, '/en/$1') : tr;
+          document.write('<script src="' + src + '"' + (en ? ' onerror="var s=document.createElement(\'script\');s.src=\'' + tr + '\';document.head.appendChild(s)"' : '') + '><\/script>');
+        });
+      })();
+    </script>
 
     <!-- app shell (last) -->
     <script src="js/core/app.js"></script>

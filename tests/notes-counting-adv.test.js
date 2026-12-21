@@ -98,9 +98,9 @@ t('multinomial: notes örnekleri — otel 210, polis 2520, çocuklar 252/126, tu
   });
   // ifadeler notlardaki sayılarla
   const hotel = MD.build(MD.NOTES[0], PT.rng(1));
-  assert(/7 yüksek lisans öğrencisi/.test(hotel.statement) && /1 üçlü ve 2 ikili/.test(hotel.statement));
+  assert(/7 yüksek lisans öğrencisi|7 graduate students/.test(hotel.statement) && /1 üçlü ve 2 ikili|1 triple and 2 double/.test(hotel.statement));
   const police = MD.build(MD.NOTES[1], PT.rng(1));
-  assert(/10 memur/.test(police.statement) && /5 memur/.test(police.statement));
+  assert(/10 (memur|officers)/.test(police.statement) && /5 (memur|officers)/.test(police.statement));
 });
 t('multinomial: notes seçeneği tüm 4 notlar örneğini üretiyor (seed taraması)', () => {
   const seen = new Set();
@@ -154,7 +154,7 @@ t('int-solutions: 150 rastgele problem — formül = DP = kaba kuvvet; yıldız-
     const spec = ID.gen(PT.rng(s * 17));
     const ex = ID.build(spec, PT.rng(s));
     spec.parts.forEach((p, i) => assert.strictEqual(dataRes(ex)[i], String(enumSolutions(spec.r, spec.n, p.lo, !!p.atMost)), JSON.stringify(spec)));
-    const dec = ex.steps.find((st) => st.kind === 'number' && st.fields.length >= spec.r && /Yıldız-çubuk/.test(st.prompt));
+    const dec = ex.steps.find((st) => st.kind === 'number' && st.fields.length >= spec.r && /Yıldız-çubuk|Stars &amp; bars|Stars & bars/.test(st.prompt));
     const vals = dec.fields.map((f) => Number(PT.F(f.answer).n));
     assert.strictEqual(vals.reduce((a, b) => a + b, 0), spec.n);
     vals.slice(0, spec.r).forEach((v, i) => assert(v >= spec.parts[0].lo[i]));
@@ -167,7 +167,7 @@ t('seating: notes 3E3K → 720/72/144/72 (H1 s.99); 10 çift, 6 kişi → 13440 
   const row = SD.build(SD.NOTES[0], PT.rng(2));
   assert.deepStrictEqual(dataRes(row), ['720', '72', '144', '72']);
   assert.deepStrictEqual(results(row), ['720', '72', '144', '72']);
-  assert(/3<\/b> erkek ve <b>3<\/b> kadın/.test(row.statement));
+  assert(/3<\/b> (erkek ve <b>3<\/b> kadın|men and <b>3<\/b> women)/.test(row.statement));
   const cp = SD.build(SD.NOTES[1], PT.rng(2));
   assert.deepStrictEqual(dataRes(cp), ['13440', '4200']);
   assert.strictEqual(K.C(10, 6) * 64n, 13440n); // C(10,6)·2^6

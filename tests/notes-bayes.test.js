@@ -119,12 +119,12 @@ console.log('— bağımsız yeniden hesap: bayes-basic');
         // en olası hipotez: doğru seçenek metni gerçekten maksimum posterior'a ait
         const top = e.post.reduce((b, x, j) => (x.gt(e.post[b]) ? j : b), 0);
         ok(e.post.filter((x) => x.eq(e.post[top])).length === 1, 'en olası hipotez tek');
-        const ch = ex.steps.find((st) => st.kind === 'choice' && /en olasıdır/.test(st.prompt));
+        const ch = ex.steps.find((st) => st.kind === 'choice' && /en olasıdır|most likely/.test(st.prompt));
         const correctTxt = ch.options.find((o) => o.correct).html.toLowerCase();
         ok(ch.options.length === d.priors.length && /./.test(correctTxt), 'argmax şık sayısı');
         // yorum adımı: arttı/azaldı
         const dir = ex.steps[ex.steps.length - 1].options.find((o) => o.correct).html;
-        ok((dir === 'Arttı') === e.post[t].gt(d.priors[t]), 'yorum adımı yönü');
+        ok((dir === 'Arttı' || dir === 'Increased') === e.post[t].gt(d.priors[t]), 'yorum adımı yönü');
         cnt++;
       }
   console.log(`   ${cnt} egzersiz; senaryolar:`, JSON.stringify(seen));
@@ -157,7 +157,7 @@ console.log('— bağımsız yeniden hesap: bayes-test');
       ok(n[2].fields[0].answer.eq(d.ppv), 'posterior adımı');
       ok(n[3].fields[0].answer.eq(F(c.neg)) && n[3].fields[1].answer.eq(d.pDiseaseNeg), 'negatif adımı');
       // prevalans değişimi adımı: bağımsız hesap
-      const pi2 = F(ex.steps[ex.steps.length - 2].prompt.match(/%([0-9.]+)<\/b>/)[1]).div(100);
+      const pi2 = F(((m) => m[1] || m[2])(ex.steps[ex.steps.length - 2].prompt.match(/(?:%([0-9.]+)|([0-9.]+)%)<\/b>/))).div(100);
       const alt = (se * pi2.toNumber()) / (se * pi2.toNumber() + fp * (1 - pi2.toNumber()));
       ok(Math.abs(alt - n[4].fields[0].answer.toNumber()) < 1e-12, `prevalans değişimi adımı (π' = ${pi2.show(4)})`);
       cnt++;

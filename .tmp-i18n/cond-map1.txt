@@ -1,0 +1,263 @@
+@@ 1
+/* English translation of ../conditional.js — keep logic in sync */
+/* Step-by-step interactive walkthrough — 3.1 Conditional probability
+@@ 2
+   Sources: Week 3 p.36–53, Week 4 p.6–24, Week 5 p.23; Midterm 1 Q7 (700-passenger table); In-class 3 Q1 (fair + loaded dice).
+@@ 4
+   seed 0 = exam / lecture-note examples (700 passengers: 9/170, 7/60, 2/5; In-class 3: 3/8, 13/15; urn 14/33; Joe 2/3);
+@@ 5
+   other seed = fresh clean numbers via PT.rng(seed) (verified with exact fractions).
+@@ 6
+   The pure part is tested in Node: tests/walk-conditional.test.js. DOM only inside mount(). */
+@@ 15
+  // ------------------------------------------------------------------ pure helpers
+@@ 20
+  const fPct = (x, p = 1) => `${x.mul(100).dec(p)}%`;
+@@ 29
+  // Multiple choice: if r is given, the options are shuffled (the why map is carried to the new order)
+@@ 37
+  // ------------------------------------------------------------------ 1) Cross-table model (Midterm 1 Q7)
+@@ 41
+      title: 'Regional Airline Passenger Records',
+@@ 42
+      intro: 'An airline analyst classified October passenger records by flight type and cabin class.',
+@@ 43
+      unit: 'passengers',
+@@ 44
+      rowTitle: 'Flight type',
+@@ 45
+      colTitle: 'Cabin class',
+@@ 47
+        { code: 'D', name: 'Domestic' },
+@@ 48
+        { code: 'N', name: 'International' },
+@@ 55
+      unionName: 'Premium cabin (Business or First Class)',
+@@ 62
+      title: 'Campus Transportation Survey',
+@@ 63
+      intro: 'Students at a university were classified by degree level and mode of transportation.',
+@@ 64
+      unit: 'students',
+@@ 65
+      rowTitle: 'Program',
+@@ 66
+      colTitle: 'Transport',
+@@ 68
+        { code: 'D', name: 'Undergraduate (D)' },
+@@ 69
+        { code: 'N', name: 'Graduate (N)' },
+@@ 72
+        { code: 'E', name: 'Bus (E)' },
+@@ 73
+        { code: 'B', name: 'Metro (B)' },
+@@ 74
+        { code: 'F', name: 'Bicycle (F)' },
+@@ 76
+      unionName: 'Fast/active transport (Metro or Bicycle)',
+@@ 83
+      title: 'Store Order Records',
+@@ 84
+      intro: 'A retail chain classified its orders by channel and delivery speed.',
+@@ 85
+      unit: 'orders',
+@@ 86
+      rowTitle: 'Channel',
+@@ 87
+      colTitle: 'Delivery',
+@@ 89
+        { code: 'D', name: 'Web (D)' },
+@@ 90
+        { code: 'N', name: 'Mobile (N)' },
+@@ 93
+        { code: 'E', name: 'Standard (E)' },
+@@ 94
+        { code: 'B', name: 'Express (B)' },
+@@ 95
+        { code: 'F', name: 'Same-Day (F)' },
+@@ 97
+      unionName: 'Priority delivery (Express or Same-Day)',
+@@ 104
+  // Cross-table solver — two independent paths: (1) reduced counts nXY/nY, (2) joint probability P(XY)/P(Y)
+@@ 114
+    // Path 1: direct reduced counts
+@@ 129
+    // Path 2: joint probability / marginal probability check
+@@ 134
+    // Multiplication-rule symmetry: P(D)·P(F|D) = P(F)·P(D|F) = P(D∩F)
+@@ 165
+      // Clean multiples; row totals of D and N differ, P(F|N) ≠ P(F|D), P(F|D) ≠ P(D|F)
+@@ 186
+  // ------------------------------------------------------------------ 2) Two dice (6×6): fair + weighted (In-class 3)
+@@ 187
+  // d1 is fair (each of 1..6 has weight 1), d2 is weighted (odd = 1, even = k). Total weight = 6 * (3 + 3k) = 18(1 + k).
+@@ 216
+    // Second-path check: P(A∩B) / P(B) = wBoth / wCond
+@@ 226
+  // Fair-dice practice task (Step 5)
+@@ 234
+        condLabel: 'First die shows 3 (d₁ = 3)',
+@@ 235
+        targetLabel: 'Sum is 8 (d₁ + d₂ = 8)',
+@@ 238
+        note: 'Week 3 p.38–39 lecture-note example',
+@@ 248
+          return { condKey: 'custom', targetKey: 'custom', condLabel: `First die is ${k1} (d₁ = ${k1})`, targetLabel: `Sum is ${s} (d₁ + d₂ = ${s})`, k1, s, kind, res, condFn: (c) => c.d1 === k1, targetFn: (c) => c.sum === s };
+@@ 254
+          return { condKey: 'custom', targetKey: 'custom', condLabel: `First die is ${k1} (d₁ = ${k1})`, targetLabel: `Sum ≥ ${s}`, k1, s, kind, res, condFn: (c) => c.d1 === k1, targetFn: (c) => c.sum >= s };
+@@ 260
+          return { condKey: 'custom', targetKey: 'custom', condLabel: `Sum is ${s} (d₁ + d₂ = ${s})`, targetLabel: `First die is ${k1} (d₁ = ${k1})`, k1, s, kind, res, condFn: (c) => c.sum === s, targetFn: (c) => c.d1 === k1 };
+@@ 267
+  // Weighted-die task (Step 6 — Seed 0 = In-class 3 Q1 verbatim)
+@@ 277
+    // Independent closed-form check (partB):
+@@ 296
+  // ------------------------------------------------------------------ 3) Multiplication rule: urn (Week 3 p.51)
+@@ 309
+    // Independent check: combination C(red,2)/C(N,2) and total = 1
+@@ 328
+  // ------------------------------------------------------------------ 4) Lost keys (Joe, Week 3 p.45–46) + Week 3 p.44 table
+@@ 336
+    // Second path: b / (b + o)
+@@ 354
+  // ------------------------------------------------------------------ 5) Trap questions
+@@ 359
+      `In the table, given "${r0.name}" (${r0.code}), why is the denominator ${T.rowTot[0]} rather than ${T.N} when computing the probability of ${cF.name} (${cF.code})?`,
+@@ 361
+        `Since ${r0.code} is known to have occurred, the sample space shrinks to row ${r0.code} (${T.rowTot[0]} ${T.ctx.unit})`,
+@@ 362
+        `Because the probabilities of all ${T.ctx.unit} are reset to zero and only column ${cF.code} remains`,
+@@ 363
+        `Because ${T.N} is a very large number, so ${T.rowTot[0]} is used for an approximate calculation`,
+@@ 364
+        `The denominator should actually stay ${T.N}; ${T.rowTot[0]} is just an intermediate step`,
+@@ 367
+      `The given event (${r0.code}) becomes the new sample space: P(${cF.code}|${r0.code}) = (${T.counts[0][2]}/${T.N}) / (${T.rowTot[0]}/${T.N}) = ${T.counts[0][2]}/${T.rowTot[0]} = ${fStr(T.pFgivenD)}.`,
+@@ 369
+        1: `What remains is not column ${cF.code} but row ${r0.code}, the condition.`,
+@@ 370
+        2: `This is not an approximation but the exact definition: in the ratio P(E|F) = P(EF)/P(F), N cancels.`,
+@@ 371
+        3: `If the denominator stayed ${T.N}, you would get the joint probability P(${cF.code}∩${r0.code}), not the conditional probability.`,
+@@ 377
+      'For P(F) > 0, which of the following is ALWAYS true for conditional probability?',
+@@ 385
+      'P(·|F) is itself a probability function (Prop. 5.1, Week 5 p.23): with F fixed, an event and its complement sum to 1.',
+@@ 387
+        1: 'Changing the condition and adding does not give 1! E.g. if E = S then P(S|F) + P(S|Fᶜ) = 1 + 1 = 2.',
+@@ 388
+        2: `In general P(E|F) ≠ P(F|E): in our example P(${cF.code}|${r0.code}) = ${fStr(T.pFgivenD)} whereas P(${r0.code}|${cF.code}) = ${fStr(T.pDgivenF)}.`,
+@@ 389
+        3: 'If you forget to divide by P(F), you get the joint probability P(E∩F).',
+@@ 397
+      `P(${cF.code} | ${r0.code}) = ${fDec(T.pFgivenD)} and P(${cF.code} | ${T.ctx.rows[1].code}) = ${fDec(T.pFgivenN)}. Which group has the higher probability of ${cF.name}?`,
+@@ 401
+        'They are equal, because we are looking at the same cabin column',
+@@ 402
+        'They cannot be compared, because the row totals differ',
+@@ 405
+      `Conditional probabilities are ratios that divide each group by its own total: ${moreInt ? `${fDec(T.pFgivenN)} > ${fDec(T.pFgivenD)}` : `${fDec(T.pFgivenD)} > ${fDec(T.pFgivenN)}`}.`,
+@@ 407
+        1: 'Compare the numerical values: the larger conditional probability indicates the stronger tendency.',
+@@ 408
+        2: 'Even though it is the same column, the proportions within the rows differ.',
+@@ 409
+        3: 'Precisely because the row totals differ, we compare conditional probabilities, not raw counts!',
+@@ 413
+    // Step 9: 5-question trap quiz
+@@ 418
+        `In our table n(${cF.code}∩${r0.code}) = ${T.counts[0][2]}, n(${r0.code}) = ${T.rowTot[0]}, n(${cF.code}) = ${T.colTot[2]}, N = ${T.N}. What is P(${r0.code} | ${cF.code})?`,
+@@ 426
+        `The condition is the event on the right (${cF.code}): the denominator is n(${cF.code}) = ${T.colTot[2]} ⇒ ${T.counts[0][2]}/${T.colTot[2]} = ${fStr(T.pDgivenF)}.`,
+@@ 428
+          1: `Reversed-direction trap! ${T.counts[0][2]}/${T.rowTot[0]} = P(${cF.code} | ${r0.code}), not P(${r0.code} | ${cF.code}).`,
+@@ 429
+          2: `Joint-probability trap! ${T.counts[0][2]}/${T.N} = P(${r0.code} ∩ ${cF.code}); the denominator must be n(${cF.code}), not N.`,
+@@ 430
+          3: `This is the unconditional marginal P(${r0.code}).`,
+@@ 434
+      // 2. Union condition (Midterm Q7b trap)
+@@ 437
+        `In the premium group (${T.ctx.cols[1].code} ∪ ${cF.code}, ${T.nUnion} ${T.ctx.unit} in total), which fraction is correct for the probability P(${r0.code} | ${T.ctx.cols[1].code} ∪ ${cF.code}) of being ${r0.code}?`,
+@@ 445
+        `Once the two columns are combined, the new sample space has ${T.nUnion} elements; the number of ${r0.code} in it is ${T.nDUnion} ⇒ ${T.nDUnion}/${T.nUnion} = ${fStr(T.pDgivenUnion)}.`,
+@@ 447
+          1: `If the denominator is ${T.N}, you get the joint probability P(${r0.code} ∩ (${T.ctx.cols[1].code}∪${cF.code})).`,
+@@ 448
+          2: `Reversed direction: this is P(${T.ctx.cols[1].code} ∪ ${cF.code} | ${r0.code}) (the denominator is the ${r0.code} total, ${T.rowTot[0]}).`,
+@@ 449
+          3: `This is just the probability of the condition itself, P(${T.ctx.cols[1].code} ∪ ${cF.code}).`,
+@@ 453
+      // 3. Weighted-space trap (In-class 3)
+@@ 456
+        `For the loaded die (d₁ fair; in d₂ each even face is ${B.k} times as likely as each odd face), why is the probability that both are even, given "sum ≥ ${B.sumMin}", ${fStr(B.partA.pGiven)} rather than ${fStr(B.partAFair.pGiven)}?`,
+@@ 458
+          'The outcomes in the conditioning set are not equally likely; you take the ratio of total weights, not of cell counts',
+@@ 459
+          'Because conditioning turns the loaded die into a fair one',
+@@ 460
+          'Because the number of even outcomes changes and new cells are added',
+@@ 461
+          'Because the total weight is always taken to be 36',
+@@ 464
+        `In the weighted space P(A|B) = P(A∩B)/P(B) = (${B.partA.wBoth}/${B.totalW}) / (${B.partA.wCond}/${B.totalW}) = ${B.partA.wBoth}/${B.partA.wCond} = ${fStr(B.partA.pGiven)}. If you had counted cells equally you would have got ${B.partAFair.cBoth}/${B.partAFair.cCond} = ${fStr(B.partAFair.pGiven)} (wrong!).`,
+@@ 466
+          1: 'Conditioning does not equalize weights; the points inside A stay proportional to their original weights (Week 3 p.42).',
+@@ 467
+          2: 'The cells of the sample space are the same (36 pairs); only the weights of the cells change.',
+@@ 468
+          3: `In this example the total weight is 6 × (3 + 3·${B.k}) = ${B.totalW}, not 36.`,
+@@ 471
+      // 4. Multiplication rule — without replacement
+@@ 474
+        `${U.red} red and ${U.white} white balls; 2 balls are drawn without replacement. What is the probability P(R₁R₂) that both are red?`,
+@@ 482
+        `Multiplication rule: P(R₁R₂) = P(R₁)·P(R₂|R₁) = (${U.red}/${U.N})·(${U.red - 1}/${U.N - 1}) = ${fStr(U.pRR)}.`,
+@@ 484
+          1: 'This is drawing WITH replacement; since the first ball is not put back, both the numerator and the denominator drop by 1 on the second draw.',
+@@ 485
+          2: 'This is only the conditional probability P(R₂|R₁) of the second step; remember to multiply by the first draw, P(R₁)!',
+@@ 486
+          3: 'Once the first ball is out, the total also drops by 1 (N − 1), and the result must still be multiplied by P(R₁).',
+@@ 490
+      // 5. Two coins (Week 3 p.47) — different conditioning sets
+@@ 493
+        'A fair coin is tossed twice. Why is the probability of two heads 1/2 given "the first toss is heads", but 1/3 given "at least one head"?',
+@@ 495
+          'The conditioning sets differ: {HH, HT} (2 outcomes) vs {HH, HT, TH} (3 outcomes)',
+@@ 496
+          'The second question assumes the coin is biased',
+@@ 497
+          'In both questions the answer is actually 1/2',
+@@ 498
+          'Because P(HH) = 1/3',
+@@ 501
+        'Write out exactly which outcomes the condition contains: "first toss heads" = {HH, HT} → 1/2; "at least one head" = {HH, HT, TH} → 1/3 (Week 3 p.47).',
+@@ 503
+          1: 'In both questions the coin is fair and the 4 outcomes are equally likely.',
+@@ 504
+          2: 'No! {HH, HT, TH} contains three equally likely outcomes and only HH is favorable ⇒ 1/3.',
+@@ 505
+          3: 'The unconditional probability is P(HH) = 1/4; 1/3 is the value under the condition "at least one head".',
+@@ 513
+  // ------------------------------------------------------------------ scenario generator (pure, no DOM)
+@@ 526
+    // Week 3 p.44 town table (fixed comparison note)
+@@ 545
+  // ================================================================== DOM & Style
+@@ 547
+    { t: 'Shrinking space', sc: true },
+@@ 548
+    { t: 'Definition and formula', sc: true },
+@@ 550
+    { t: 'Midterm 1 Q7 · Table', sc: true },
+@@ 551
+    { t: 'Two dice 6×6', sc: true },
+@@ 552
+    { t: 'Loaded die · In-class 3', sc: true },
+@@ 553
+    { t: 'Multiplication rule · Tree', sc: true },
+@@ 554
+    { t: 'Your turn', sc: true },
+@@ 555
+    { t: 'Summary and traps', sc: true },

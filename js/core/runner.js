@@ -29,6 +29,7 @@
    PT.runner.mount(el, exercise, { onDone({correct,total}), onNew(), meta: html, nextLabel, onNext() }) */
 (function () {
   const PT = window.PT;
+  const L = PT.L;
   const esc = (s) => PT.util.esc(s);
 
   const fmt = (v) => {
@@ -54,7 +55,7 @@
           <h2>${ex.title || ''}</h2>
           <div class="ex-tools">
             ${cfg.meta || ''}
-            <button class="btn ghost sm" data-act="revealAll" title="Kalan tüm adımların cevabını göster">Çözümü göster</button>
+            <button class="btn ghost sm" data-act="revealAll" title="${L('Kalan tüm adımların cevabını göster', 'Reveal answers for all remaining steps')}">${L('Çözümü göster', 'Show solution')}</button>
           </div>
         </div>
         <div class="ex-statement card">${ex.statement || ''}</div>
@@ -66,7 +67,7 @@
     const vizEl = root.querySelector('.ex-viz-inner');
     const endEl = root.querySelector('.ex-end');
     const showViz = (spec) => {
-      if (vizEl) vizEl.innerHTML = spec ? PT.viz.render(spec) : '<div class="viz-empty">Görsel burada belirecek</div>';
+      if (vizEl) vizEl.innerHTML = spec ? PT.viz.render(spec) : `<div class="viz-empty">${L('Görsel burada belirecek', 'Visual will appear here')}</div>`;
     };
     showViz(currentViz);
 
@@ -83,7 +84,7 @@
       const li = document.createElement('li');
       li.className = 'step cur';
       const scoredBefore = ex.steps.slice(0, i).filter((s) => s.kind !== 'info').length;
-      const label = step.kind === 'info' ? 'Bilgi' : `Soru ${scoredBefore + 1}/${scored}`;
+      const label = step.kind === 'info' ? L('Bilgi', 'Info') : L(`Soru ${scoredBefore + 1}/${scored}`, `Question ${scoredBefore + 1}/${scored}`);
       li.innerHTML = `
         <div class="step-n">${label}</div>
         <div class="step-prompt">${step.prompt || ''}</div>
@@ -92,7 +93,7 @@
         <div class="step-hint" hidden></div>
         <div class="step-fb"></div>
         <div class="step-explain" hidden></div>
-        <div class="step-next" hidden><button class="btn primary next">Devam →</button></div>`;
+        <div class="step-next" hidden><button class="btn primary next">${L('Devam →', 'Continue →')}</button></div>`;
       stepsEl.appendChild(li);
       const inputEl = li.querySelector('.step-input');
       const actEl = li.querySelector('.step-actions');
@@ -114,9 +115,9 @@
         const fields = step.fields || [];
         inputEl.innerHTML =
           `<div class="fields">${fields
-            .map((f, k) => `<label class="fld"><span>${f.label} =</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" data-k="${k}" placeholder="ör. 3/8 veya 0.375"></label>`)
+            .map((f, k) => `<label class="fld"><span>${f.label} =</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" data-k="${k}" placeholder="${L('ör. 3/8 veya 0.375', 'e.g. 3/8 or 0.375')}"></label>`)
             .join('')}</div>` +
-          (step.offerInfeasible ? `<label class="infbox"><input type="checkbox" class="infchk"> Infeasible (uygun çözüm yok)</label>` : '');
+          (step.offerInfeasible ? `<label class="infbox"><input type="checkbox" class="infchk"> ${L('Infeasible (uygun çözüm yok)', 'Infeasible (no feasible solution)')}</label>` : '');
         const ins = [...inputEl.querySelectorAll('input[data-k]')];
         const inf = inputEl.querySelector('.infchk');
         if (inf) inf.addEventListener('change', () => ins.forEach((x) => (x.disabled = inf.checked)));
@@ -124,13 +125,13 @@
           if (inf && inf.checked) return { ok: !!step.infeasible };
           if (step.infeasible) {
             const anyFilled = ins.some((x) => x.value.trim() !== '');
-            if (!anyFilled) return { invalidMsg: 'Değer gir ya da “Infeasible” kutusunu işaretle.' };
+            if (!anyFilled) return { invalidMsg: L('Değer gir ya da “Infeasible” kutusunu işaretle.', 'Enter a value or check “Infeasible”.') };
             return { ok: false };
           }
           let ok = true;
           for (let k = 0; k < fields.length; k++) {
             const r = PT.checkNum(ins[k].value, fields[k].answer, fields[k].tol);
-            if (!r.parsed) return { invalidMsg: `“${PT.util.esc(ins[k].value || ' ')}” geçerli bir sayı değil. Kesir (15/4) ya da ondalık (3.75) yaz.` };
+            if (!r.parsed) return { invalidMsg: L(`“${PT.util.esc(ins[k].value || ' ')}” geçerli bir sayı değil. Kesir (15/4) ya da ondalık (3.75) yaz.`, `“${PT.util.esc(ins[k].value || ' ')}” is not a valid number. Enter a fraction (15/4) or decimal (3.75).`) };
             ins[k].classList.toggle('bad', !r.ok);
             ins[k].classList.toggle('good', r.ok);
             ok = ok && r.ok;
@@ -147,7 +148,7 @@
         if (!step.keepOrder) opts = PT.rng(PT.newSeed()).shuffle(opts);
         inputEl.innerHTML = `<div class="opts ${multi ? 'multi' : ''}">${opts
           .map((o) => `<button type="button" class="opt" data-k="${o.k}"><span class="box"></span><span class="otext">${o.html}</span></button>`)
-          .join('')}</div>${multi ? '<div class="note">Birden fazla doğru seçenek olabilir.</div>' : ''}`;
+          .join('')}</div>${multi ? `<div class="note">${L('Birden fazla doğru seçenek olabilir.', 'Multiple choices may be correct.')}</div>` : ''}`;
         const btns = [...inputEl.querySelectorAll('.opt')];
         btns.forEach((b) =>
           b.addEventListener('click', () => {
@@ -161,7 +162,7 @@
         );
         getState = () => {
           const sel = btns.filter((b) => b.classList.contains('sel')).map((b) => +b.dataset.k);
-          if (!sel.length) return { invalidMsg: 'Bir seçenek seç.' };
+          if (!sel.length) return { invalidMsg: L('Bir seçenek seç.', 'Select an option.') };
           const correct = step.options.map((o, k) => (o.correct ? k : -1)).filter((k) => k >= 0);
           const ok = sel.length === correct.length && sel.every((k) => correct.includes(k));
           return { ok };
@@ -176,11 +177,11 @@
         };
       } else if (step.kind === 'sequence') {
         const sq = step.sequence || {};
-        inputEl.innerHTML = `<input type="text" class="seq" autocomplete="off" spellcheck="false" placeholder="${esc(sq.placeholder || 'ör. 1-5-2-4-3-1')}">`;
+        inputEl.innerHTML = `<input type="text" class="seq" autocomplete="off" spellcheck="false" placeholder="${esc(sq.placeholder || L('ör. 1-5-2-4-3-1', 'e.g. 1-5-2-4-3-1'))}">`;
         const inp = inputEl.querySelector('input');
         getState = () => {
           const tk = tokens(inp.value);
-          if (!tk.length) return { invalidMsg: 'Bir sıra gir (ör. 1-5-2-4-3-1).' };
+          if (!tk.length) return { invalidMsg: L('Bir sıra gir (ör. 1-5-2-4-3-1).', 'Enter a sequence (e.g. 1-5-2-4-3-1).') };
           const ans = sq.answer.map((x) => String(x).toLowerCase());
           const same = (a, b) => a.length === b.length && a.every((x, k) => x === b[k]);
           const ok = same(tk, ans) || (sq.allowReverse && same(tk, ans.slice().reverse()));
@@ -188,12 +189,12 @@
           inp.classList.toggle('good', ok);
           return { ok };
         };
-        showAnswer = () => `<b>${esc(sq.answer.join('–'))}</b>${sq.allowReverse ? ' (ters yön de kabul)' : ''}`;
+        showAnswer = () => `<b>${esc(sq.answer.join('–'))}</b>${sq.allowReverse ? L(' (ters yön de kabul)', ' (reverse order also accepted)') : ''}`;
       } else if (step.kind === 'text') {
         inputEl.innerHTML = `<input type="text" class="txt" autocomplete="off" spellcheck="false">`;
         const inp = inputEl.querySelector('input');
         getState = () => {
-          if (!inp.value.trim()) return { invalidMsg: 'Bir cevap yaz.' };
+          if (!inp.value.trim()) return { invalidMsg: L('Bir cevap yaz.', 'Enter an answer.') };
           const ok = (step.answers || []).some((a) => norm(a) === norm(inp.value));
           return { ok };
         };
@@ -215,9 +216,9 @@
         const ans = showAnswer ? showAnswer() : '';
         if (step.kind !== 'info') {
           fbEl.innerHTML = firstOk
-            ? `<span class="good">✓ Doğru</span>${ans && attempts > 1 ? '' : ''}`
-            : `<span class="bad">${revealed && attempts === 0 ? '◌ Gösterildi' : '✗'}</span> ${ans ? 'Doğru cevap: ' + ans : ''}`;
-          if (!firstOk && ok && attempts > 1) fbEl.innerHTML = `<span class="warn">✓ Doğru (ikinci denemede)</span>`;
+            ? `<span class="good">✓ ${L('Doğru', 'Correct')}</span>${ans && attempts > 1 ? '' : ''}`
+            : `<span class="bad">${revealed && attempts === 0 ? L('◌ Gösterildi', '◌ Revealed') : '✗'}</span> ${ans ? L('Doğru cevap: ', 'Correct answer: ') + ans : ''}`;
+          if (!firstOk && ok && attempts > 1) fbEl.innerHTML = `<span class="warn">✓ ${L('Doğru (ikinci denemede)', 'Correct (on retry)')}</span>`;
         }
         if (step.explain) {
           explEl.innerHTML = step.explain;
@@ -235,9 +236,9 @@
         finalize(true, false);
       } else {
         actEl.innerHTML = `
-          <button class="btn primary chk">Kontrol et</button>
-          ${step.hint ? '<button class="btn ghost hintb">İpucu</button>' : ''}
-          <button class="btn ghost rev">Cevabı göster</button>`;
+          <button class="btn primary chk">${L('Kontrol et', 'Check')}</button>
+          ${step.hint ? `<button class="btn ghost hintb">${L('İpucu', 'Hint')}</button>` : ''}
+          <button class="btn ghost rev">${L('Cevabı göster', 'Show answer')}</button>`;
         actEl.querySelector('.chk').addEventListener('click', () => {
           if (done) return;
           const s = getState();
@@ -248,7 +249,7 @@
           attempts++;
           if (attempts === 1) firstOk = s.ok;
           if (s.ok) finalize(true, false);
-          else fbEl.innerHTML = `<span class="bad">✗ Yanlış.</span> Tekrar dene ya da “Cevabı göster”e bas.`;
+          else fbEl.innerHTML = `<span class="bad">✗ ${L('Yanlış.', 'Incorrect.')}</span> ${L('Tekrar dene ya da “Cevabı göster”e bas.', 'Try again or click “Show answer”.')}`;
         });
         const hb = actEl.querySelector('.hintb');
         if (hb)
@@ -288,16 +289,16 @@
       const pct = total ? Math.round((100 * correct) / total) : 100;
       endEl.innerHTML = `
         <div class="card endcard">
-          <div class="score ${pct >= 80 ? 'hi' : pct >= 50 ? 'mid' : 'lo'}">${correct}/${total} <small>ilk denemede doğru · %${pct}</small></div>
+          <div class="score ${pct >= 80 ? 'hi' : pct >= 50 ? 'mid' : 'lo'}">${correct}/${total} <small>${L(`ilk denemede doğru · %${pct}`, `correct on first try · ${pct}%`)}</small></div>
           ${ex.solution ? `<div class="solution">${ex.solution}</div>` : ''}
           <div class="endbtns">
-            ${cfg.onNext ? `<button class="btn primary" data-act="nextq">${cfg.nextLabel || 'Sonraki →'}</button>` : ''}
-            ${cfg.onNew ? '<button class="btn primary" data-act="new">Yeni problem üret ↻</button>' : ''}
-            <button class="btn ghost" data-act="again">Aynı problemi baştan çöz</button>
+            ${cfg.onNext ? `<button class="btn primary" data-act="nextq">${cfg.nextLabel || L('Sonraki →', 'Next →')}</button>` : ''}
+            ${cfg.onNew ? `<button class="btn primary" data-act="new">${L('Yeni problem üret ↻', 'New problem ↻')}</button>` : ''}
+            <button class="btn ghost" data-act="again">${L('Aynı problemi baştan çöz', 'Retry same problem')}</button>
           </div>
         </div>`;
       endEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      if (usedRevealAll) endEl.querySelector('.score small').insertAdjacentHTML('beforeend', ' · çözüm gösterildi, ilerlemeye kaydedilmedi');
+      if (usedRevealAll) endEl.querySelector('.score small').insertAdjacentHTML('beforeend', L(' · çözüm gösterildi, ilerlemeye kaydedilmedi', ' · solution shown, not saved to progress'));
       revealBtn.disabled = true;
       if (cfg.onDone) cfg.onDone({ correct, total, revealed: usedRevealAll });
       const b1 = endEl.querySelector('[data-act=new]');

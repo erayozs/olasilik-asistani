@@ -43,7 +43,7 @@
 <table>
   <tr><th>İşlem</th><th>Anlamı</th><th>Notlardaki örnek</th></tr>
   <tr><td><b>E<sup>c</sup></b> (complement)</td><td>S'de olup E'de olmayan sonuçlar; E<sup>c</sup> ancak ve ancak E oluşmazsa oluşur</td><td>R = kırmızı kağıt → R<sup>c</sup> = siyah kağıt. A = {kitap, kırtasiye, laptop, kağıt} ise A<sup>c</sup> = {cep telefonu, mp3}. "Toplam 7" tümleyeni: toplamın 7 olmadığı olay (36 − 6 = 30 sonuç)</td></tr>
-  <tr><td><b>E ∩ F = EF</b> (intersection)</td><td>Hem E'de hem F'de olan sonuçlar</td><td>İki para: A = en az 1 yazı {HH, HT, TH}, B = en az 1 tura {HT, TH, TT} → AB = {HT, TH}</td></tr>
+  <tr><td><b>E ∩ F = EF</b> (intersection)</td><td>Hem E'de hem F'de olan sonuçlar</td><td>İki para: A = en az 1 tura {HH, HT, TH}, B = en az 1 yazı {HT, TH, TT} → AB = {HT, TH}</td></tr>
   <tr><td><b>E ∪ F</b> (union)</td><td>E'de veya F'de veya ikisinde olan sonuçlar</td><td>M = {x | 3 &lt; x &lt; 9}, N = {y | 5 &lt; y &lt; 12} → M ∪ N = {z | 3 &lt; z &lt; 12}</td></tr>
   <tr><td><b>E ⊂ F</b></td><td>E'nin her sonucu F'dedir; E oluşursa F de oluşur. E ⊂ F ve F ⊂ E ise E = F</td><td></td></tr>
   <tr><td><b>Mutually exclusive</b> (disjoint)</td><td>EF = ∅: aynı anda oluşamazlar</td><td>V = {a, e, i, o, u}, C = {l, r, s, t} → V ∩ C = ∅</td></tr>
@@ -100,7 +100,7 @@ E = {(a, b, c) | b<sup>2</sup> − 4ac = 0} ⊂ S</div>
     Q(`İki zar atılıyor. A = "toplam 7" olayı. A<sup>c</sup> kaç sonuç içerir?`,
       [`6`, `30`, `29`, `36`], 1,
       `|S| = 36 ve A = {(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)} 6 sonuçlu; A<sup>c</sup> S'deki geri kalan 36 − 6 = 30 sonuçtur (Week 1 s.22, 24).`),
-    Q(`A = "en az 1 yazı" = {HH, HT, TH}, B = "en az 1 tura" = {HT, TH, TT} (iki para). AB nedir?`,
+    Q(`A = "en az 1 tura" = {HH, HT, TH}, B = "en az 1 yazı" = {HT, TH, TT} (iki para). AB nedir?`,
       [`{HT, TH}`, `{HH, TT}`, `{HH, HT, TH, TT}`, `∅`], 0,
       `AB = A ∩ B: iki kümede de bulunan sonuçlar = {HT, TH} (Week 1 s.25). {HH, HT, TH, TT} ise A ∪ B = S'dir.`),
     Q(`Hangi olay çiftleri mutually exclusive'dir?`,

@@ -359,3 +359,16 @@ svg.vz-grid-svg .vz-ab { font: 700 14px var(--font); fill: var(--acc); }
 .walk summary { cursor: pointer; font-weight: 600; }
 .walk ol.w-steps { padding-left: 22px; margin: 8px 0; }
 .walk ol.w-steps li { margin: 4px 0; }
+
+/* ---------- language switcher */
+.lang-sw { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 8px; padding: 2px 4px; background: var(--bg); flex-shrink: 0; }
+.lang-btn { border: 0; background: transparent; color: var(--muted); font: 600 12px var(--font); padding: 2px 5px; border-radius: 5px; cursor: pointer; line-height: 1.2; }
+.lang-btn:hover { color: var(--ink); }
+.lang-btn.active { background: var(--acc); color: #fff; }
+.lang-sep { color: var(--line); font-size: 11px; user-select: none; }
+@media (max-width: 420px) {
+  header.top { gap: 6px; padding: 0 8px; }
+  .topnav { gap: 2px; }
+  .topnav a { font-size: 12px; padding: 4px 5px; }
+  .lang-btn { font-size: 11px; padding: 2px 4px; }
+}

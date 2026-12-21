@@ -47,6 +47,16 @@ node tests/drills.test.js all 60        # tüm üreticiler × tüm seçenekler �
 for f in tests/notes-*.test.js tests/walk-*.test.js; do node $f; done   # notlardaki çözümlü örneklerin birebir üretimi + enumerasyon/Monte Carlo
 ```
 
+## Dil / Language
+
+Arayüz Türkçe ve İngilizce (`TR | EN` anahtarı üst çubukta, tercih `localStorage` `prob.lang` içinde saklanır). Dil `'en'` olduğunda `index.html` yükleyicisi `js/<content|drills|walks>/en/<ad>.js` dosyalarını yükler (henüz çevrilmemiş dosyalar için Türkçesine düşer). İngilizce sürüm testleri:
+
+```sh
+PT_LANG=en node tests/core.test.js
+PT_LANG=en node tests/content.test.js
+PT_LANG=en node tests/drills.test.js all 60
+```
+
 ## Yapı
 
 ```
