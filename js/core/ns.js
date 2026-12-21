@@ -2,8 +2,8 @@
    Loaded FIRST. All other scripts attach to window.PT. Classic scripts (no ES modules) so
    index.html works when opened directly from disk (file://).
 
-   Kapsam: END252E (Theory of Probability) — 1. Vize. Week 1 – Week 5 ders notları,
-   Week 5 PDF'indeki "Independent Events" (s.24) konusuna KADAR. Independent Events ve sonrası sınav dışı → yok.
+   Kapsam: END252E (Theory of Probability) — Week 1 – Week 10 ders notlarının tamamı.
+   Bölüm 1–3 (3.7'ye kadar) = 1. Vize kapsamı; 3.8 Independent Events + Bölüm 4–5 = 2. Vize konuları.
    'page' alanı: "H<n> s.<a>–<b>" = Week n PDF'inin sayfa aralığı (PDF sayfa numarası, slayt numarası değil). */
 (function () {
   const PT = (window.PT = window.PT || {});
@@ -32,12 +32,31 @@
     { id: '3.5', ch: 3, title: 'Odds ve kanıtla güncelleme', page: 'H3 s.65; H4 s.33–39; H5 s.1–3', drills: ['odds-update'] },
     { id: '3.6', ch: 3, title: 'Bayes örnekleri (madeni para, uçak arama, 3 kart, parti kontrolü)', page: 'H5 s.4–22', drills: ['bayes-coins-urn', 'plane-search', 'lot-inspection'] },
     { id: '3.7', ch: 3, title: 'P(·|F) bir olasılıktır', page: 'H5 s.23', drills: [] },
+    { id: '3.8', ch: 3, title: 'Bağımsız olaylar (Independent events)', page: 'H5 s.24–56; H6 s.1–24', drills: ['indep-check', 'indep-systems', 'indep-trials'] },
+    // ---- Bölüm 4 · Kesikli Rastgele Değişkenler (Week 6–8)
+    // drills: js/drills/*.js içinde topic alanı bu id olan alıştırmalar app.js'te otomatik eklenir
+    { id: '4.1', ch: 4, title: 'Rastgele değişkenler, PMF ve CDF', page: 'H6 s.27–41', drills: ['rv-pmf-cdf', 'rv-cdf-to-pmf'] },
+    { id: '4.2', ch: 4, title: 'Beklenen değer ve E[g(X)] (Expected value)', page: 'H6 s.42–61; H7 s.1', drills: ['rv-egx'] },
+    { id: '4.3', ch: 4, title: 'Varyans (Variance)', page: 'H6 s.62–72; H7 s.2–12', drills: ['rv-mean-var'] },
+    { id: '4.4', ch: 4, title: 'Bernoulli ve binom rastgele değişkenleri', page: 'H6 s.73–90; H7 s.13–30', drills: ['binomial-prob'] },
+    { id: '4.5', ch: 4, title: 'Poisson rastgele değişkeni', page: 'H7 s.47–66; H8 s.1–21', drills: ['poisson-prob'] },
+    { id: '4.6', ch: 4, title: 'Geometrik ve negatif binom', page: 'H6 s.91–106; H7 s.31–46', drills: ['geom-negbin'] },
+    { id: '4.7', ch: 4, title: 'Hipergeometrik ve multinomial dağılımlar (multivariate hypergeometric dahil)', page: 'H7 s.67–83; H8 s.22–38', drills: ['hypergeom-multinom', 'which-dist'] },
+    { id: '4.8', ch: 4, title: 'Toplamların beklenen değeri (Expected value of sums)', page: 'H8 s.39–53', drills: ['indicator-expectation'] },
+    // ---- Bölüm 5 · Sürekli Rastgele Değişkenler (Week 8–10)
+    { id: '5.1', ch: 5, title: 'Sürekli rastgele değişkenler: PDF, CDF, E[X], Var(X)', page: 'H8 s.54–95; H10 s.2, 78–82, 88', drills: ['cont-pdf'] },
+    { id: '5.2', ch: 5, title: 'Uniform rastgele değişken', page: 'H8 s.96–106; H10 s.1, 83–84', drills: ['uniform-dist'] },
+    { id: '5.3', ch: 5, title: 'Normal rastgele değişken (standardizasyon, Z tablosu)', page: 'H9 s.50–85; H10 s.41–42, 55', drills: ['normal-forward', 'normal-reverse'] },
+    { id: '5.4', ch: 5, title: 'Binomun normal yaklaşımı (süreklilik düzeltmesi)', page: 'H10 s.43–59, 76, 85–87', drills: ['binom-normal-approx'] },
+    { id: '5.5', ch: 5, title: 'Üstel (exponential) rastgele değişken (hafızasızlık)', page: 'H10 s.60–77, 89–90', drills: ['exponential-dist'] },
   ];
   // Kart başlıkları 'Bölüm N · Ad' biçimine bağımlı (app.js split(' · '))
   PT.chapters = {
     1: 'Bölüm 1 · Örnek Uzay ve Sayma',
     2: 'Bölüm 2 · Olasılığın Aksiyomları',
-    3: 'Bölüm 3 · Koşullu Olasılık ve Bayes',
+    3: 'Bölüm 3 · Koşullu Olasılık, Bayes ve Bağımsızlık',
+    4: 'Bölüm 4 · Kesikli Rastgele Değişkenler',
+    5: 'Bölüm 5 · Sürekli Rastgele Değişkenler',
   };
   PT.topicLabel = (t) => t.id;
   PT.topicById = (id) => PT.topics.find((t) => t.id === id);
@@ -54,6 +73,15 @@
   PT.registerDrill = function (d) {
     if (!d || !d.id || typeof d.generate !== 'function') throw new Error('bad drill');
     PT.drills[d.id] = d;
+  };
+
+  // ---- Adım adım interaktif anlatımlar (js/walks/*.js) — konu sayfasında "🧭 Adım Adım" sekmesi
+  // PT.registerWalk({ topic, title, steps:[başlık], scenario(seed), mount(host, { step, seed, onState(step, seed) }) })
+  // seed 0 = ders notu örneği; başka seed = PT.rng(seed) ile yeni sayılar. URL: #/t/<id>/adim/<adım>/<seed>
+  PT.walks = {};
+  PT.registerWalk = function (w) {
+    if (!w || !w.topic || typeof w.mount !== 'function' || !Array.isArray(w.steps)) throw new Error('bad walk');
+    PT.walks[w.topic] = w;
   };
 
   // ---- small shared helpers

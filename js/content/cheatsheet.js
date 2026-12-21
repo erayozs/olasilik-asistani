@@ -3,7 +3,7 @@
 (function () {
   const PT = window.PT;
   PT.content.cheatsheet = `
-    <p class="muted">END252E · 1. Vize kapsamı: Week 1 – Week 5 (Independent Events <b>dahil değil</b>). Formüller standart yazımla verilmiştir;
+    <p class="muted">END252E · Week 1 – Week 10 (1. Vize: Bölüm 1 – 3.7; 2. Vize: 3.8 Bağımsızlık, Bölüm 4–5). Formüller standart yazımla verilmiştir;
     notlarda formüllerin çoğu görsel olduğundan burada yeniden yazılmıştır. Hata görürsen ders notlarını esas al.</p>
     <h2>Gösterim</h2>
     <table>

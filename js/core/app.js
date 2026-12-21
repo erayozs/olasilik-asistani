@@ -3,6 +3,12 @@
   const PT = window.PT;
   const esc = (s) => PT.util.esc(s);
 
+  // js/drills/*.js içinde topic alanı verilen alıştırmalar, ns.js'teki drills listesinde yoksa da konuya eklenir
+  Object.values(PT.drills).forEach((d) => {
+    const t = PT.topicById(d.topic);
+    if (t && !t.drills.includes(d.id)) t.drills.push(d.id);
+  });
+
   // ------------------------------------------------------------ progress (localStorage)
   const PKEY = 'prob.progress.v1';
   const OKEY = 'prob.drillopts.v1';
@@ -58,7 +64,7 @@
     document.body.innerHTML = `
       <header class="top">
         <button class="menu" aria-label="Menü">☰</button>
-        <a href="#/" class="brand"><span class="logo">P</span><span class="bt">Olasılık Asistanı <small>END252E · 1. Vize</small></span></a>
+        <a href="#/" class="brand"><span class="logo">P</span><span class="bt">Olasılık Asistanı <small>END252E · Vize</small></span></a>
         <nav class="topnav">
           <a href="#/quiz">🎯 Karışık Quiz</a>
           <a href="#/cheat">📇 Formül Kartı</a>
@@ -94,11 +100,14 @@
 
   // ------------------------------------------------------------ pages
   function examBanner() {
-    const exam = new Date(2026, 10, 11); // 11 Kasım 2026 (syllabus: Midterm 1)
+    // syllabus: Midterm 1 = 11 Kasım 2026, Midterm 2 = 23 Aralık 2026 (syllabus'ta "Midterm 1 - Dec 23" diye yazılmış)
+    const exams = [{ d: new Date(2026, 10, 11), n: 'Midterm 1', t: '11 Kasım 2026' }, { d: new Date(2026, 11, 23), n: 'Midterm 2', t: '23 Aralık 2026' }];
     const now = new Date();
-    const days = Math.ceil((exam - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-    const txt = days > 1 ? `Vizeye <b>${days} gün</b> kaldı` : days === 1 ? '<b>Vize yarın</b>' : days === 0 ? '<b>Vize bugün</b> — başarılar!' : 'Vize tarihi geçti';
-    return `<p class="exambar">📅 ${txt} · Midterm 1: <b>11 Kasım 2026</b> <span class="muted">(syllabus)</span></p>`;
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const e = exams.find((x) => x.d >= today) || exams[exams.length - 1];
+    const days = Math.ceil((e.d - today) / 86400000);
+    const txt = days > 1 ? `${e.n}'ye <b>${days} gün</b> kaldı` : days === 1 ? `<b>${e.n} yarın</b>` : days === 0 ? `<b>${e.n} bugün</b> — başarılar!` : 'Vize tarihleri geçti';
+    return `<p class="exambar">📅 ${txt} · ${e.n}: <b>${e.t}</b> <span class="muted">(syllabus)</span></p>`;
   }
   function home() {
     const drillCards = Object.keys(PT.chapters).map(Number).map((ch) => {
@@ -129,17 +138,18 @@
     main.innerHTML = `
       <section class="hero">
         <h1>Olasılık Asistanı</h1>
-        <p>END252E <b>Theory of Probability</b> · <b>1. Vize</b> kapsamı: <b>sayma (combinatorial analysis)</b>, <b>örnek uzay ve olasılık aksiyomları</b>,
-        <b>koşullu olasılık</b>, <b>toplam olasılık</b> ve <b>Bayes formülü</b> (Week 1 – Week 5, “Independent Events” konusuna kadar).</p>
+        <p>END252E <b>Theory of Probability</b> · Week 1 – Week 10: <b>sayma</b>, <b>olasılık aksiyomları</b>, <b>koşullu olasılık ve Bayes</b> (1. Vize, Bölüm 1–3.7);
+        <b>bağımsız olaylar</b>, <b>kesikli</b> ve <b>sürekli rastgele değişkenler</b> (2. Vize, 3.8 ve Bölüm 4–5).</p>
         ${examBanner()}
         <div class="how">
           <div><b>1 · Özet</b><br>Her konunun kısa, Türkçe özeti (terimler İngilizce, sınavdaki gibi).</div>
+          <div><b>🧭 Adım Adım</b><br>Kritik konularda tıklayarak ilerleyen, kendi sayılarınla denenen interaktif anlatım.</div>
           <div><b>2 · Kavram Testi</b><br>Notlardaki tanım, teorem ve örneklere dayalı çoktan seçmeli sorular.</div>
           <div><b>3 · Alıştırma</b><br>Her seferinde <b>yeni sayılarla üretilen</b> problemler; adım adım çözülür, anında kontrol edilir.</div>
           <div><b>4 · Karışık Quiz</b><br>Seçtiğin konulardan rastgele soru + üretilmiş problemlerle deneme sınavı.</div>
         </div>
         <div class="herobtns"><a class="btn primary" href="#/t/1.1">Baştan başla →</a><a class="btn ghost" href="#/quiz">🎯 Karışık quiz</a><a class="btn ghost" href="#/cheat">📇 Formül kartı</a></div>
-        <p class="disclaimer">Bu, İTÜ END252E <i>Theory of Probability</i> (Doç. Dr. Hatice Tekiner Moğulkoç) Week 1–5 ders notlarına dayanan, <b>gayriresmî</b> bir çalışma aracıdır; hocalar veya İTÜ ile bağlantılı değildir.
+        <p class="disclaimer">Bu, İTÜ END252E <i>Theory of Probability</i> (Doç. Dr. Hatice Tekiner Moğulkoç) Week 1–10 ders notlarına dayanan, <b>gayriresmî</b> bir çalışma aracıdır; hocalar veya İTÜ ile bağlantılı değildir.
         Notlar Ross, <i>A First Course in Probability</i> kitabını izler. Notlarda formüllerin çoğu görsel olduğundan, bu sitede standart yazımla yeniden yazılmıştır; notlarda olmayan eklemeler “(notlarda yok)” diye işaretlenmiştir.
         Bu sitedeki özet ve sorularda hata olabilir; bir yerde emin olamazsan ders notlarını esas al.</p>
       </section>
@@ -170,15 +180,18 @@
     return `<div class="pn">${prev ? `<a class="btn ghost" href="#/t/${prev.id}">← ${PT.topicLabel(prev)} ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/t/${next.id}">${next.id} ${esc(next.title)} →</a>` : ''}</div>`;
   }
 
-  function topicPage(id, tab) {
+  function topicPage(id, tab, rest) {
     const t = PT.topicById(id);
     if (!t) return home();
     const concepts = PT.content.concepts[id] || [];
     const drills = t.drills.filter((d) => PT.drills[d]);
+    const walk = PT.walks && PT.walks[id];
     tab = tab || 'ozet';
+    if (tab === 'adim' && !walk) tab = 'ozet';
     const tabs = `
       <div class="tabs">
         <a class="tab ${tab === 'ozet' ? 'active' : ''}" href="#/t/${id}/ozet">📖 Özet</a>
+        ${walk ? `<a class="tab ${tab === 'adim' ? 'active' : ''}" href="#/t/${id}/adim">🧭 Adım Adım <span class="cnt">${walk.steps.length}</span></a>` : ''}
         <a class="tab ${tab === 'kavram' ? 'active' : ''}" href="#/t/${id}/kavram">✅ Kavram Testi <span class="cnt">${concepts.length}</span></a>
         ${drills.length ? `<a class="tab ${tab === 'alistirma' ? 'active' : ''}" href="#/t/${id}/alistirma">🧮 Alıştırma <span class="cnt">${drills.length}</span></a>` : ''}
       </div>`;
@@ -192,10 +205,24 @@
       const s = PT.content.summaries[id];
       body.innerHTML = `<article class="summary card">${s || '<p class="muted">Bu konunun özeti henüz eklenmedi.</p>'}</article>
         <div class="after">
-          ${concepts.length ? `<a class="btn primary" href="#/t/${id}/kavram">Kavram testine geç (${concepts.length} soru) →</a>` : ''}
+          ${walk ? `<a class="btn primary" href="#/t/${id}/adim">🧭 Adım adım interaktif anlatım →</a>` : ''}
+          ${concepts.length ? `<a class="btn ${walk ? 'ghost' : 'primary'}" href="#/t/${id}/kavram">Kavram testine geç (${concepts.length} soru) →</a>` : ''}
           ${drills.map((d) => `<a class="btn ${concepts.length ? 'ghost' : 'primary'}" href="#/d/${d}">🧮 ${esc(PT.drills[d].title)}</a>`).join('')}
         </div>
         ${topicNavLinks(t)}`;
+    } else if (tab === 'adim') {
+      // #/t/<id>/adim/<adım 1..N>/<seed> — seed 0/yok = ders notu örneği; replaceState hashchange tetiklemez
+      const host = document.createElement('div');
+      body.appendChild(host);
+      walk.mount(host, {
+        step: Math.max(0, (parseInt((rest || [])[0], 10) || 1) - 1),
+        seed: parseInt((rest || [])[1], 10) || 0,
+        onState: (step, seed) => {
+          const h = `#/t/${id}/adim/${step + 1}${seed ? '/' + seed : ''}`;
+          if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) { /* ignore */ } }
+        },
+      });
+      body.insertAdjacentHTML('beforeend', topicNavLinks(t));
     } else if (tab === 'kavram') {
       if (!concepts.length) {
         body.innerHTML = '<p class="muted">Bu konu için kavram sorusu yok.</p>';
@@ -363,7 +390,7 @@
     const parts = (location.hash.slice(1) || '/').split('/').filter(Boolean);
     document.body.classList.remove('nav-open');
     if (!parts.length) home();
-    else if (parts[0] === 't') topicPage(parts[1], parts[2]);
+    else if (parts[0] === 't') topicPage(parts[1], parts[2], parts.slice(3));
     else if (parts[0] === 'd') drillPage(parts[1], parts[2]);
     else if (parts[0] === 'quiz') { if (quizSession && parts[1] === 'run') runQuizItem(); else quizPage(); }
     else if (parts[0] === 'cheat') cheatPage();
