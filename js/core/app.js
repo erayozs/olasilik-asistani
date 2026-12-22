@@ -269,6 +269,7 @@
           ${drills.map((d) => `<a class="btn ${concepts.length ? 'ghost' : 'primary'}" href="#/d/${d}">🧮 ${esc(PT.drills[d].title)}</a>`).join('')}
         </div>
         ${topicNavLinks(t)}`;
+      renderTexBlocks(body);
     } else if (tab === 'adim') {
       // #/t/<id>/adim/<adım 1..N>/<seed> — seed 0/yok = ders notu örneği; replaceState hashchange tetiklemez
       const host = document.createElement('div');
@@ -459,6 +460,14 @@
         throwOnError: false,
       });
     }
+  }
+
+  // Özetlerde KaTeX yalnızca class="tex" bloklarında çalışır: bazı özetlerde ($ para birimi gibi) düz $ var,
+  // tüm özeti taramak onları bozar. KaTeX defer ile yüklendiğinden ilk açılışta load olayını da bekler.
+  function renderTexBlocks(root) {
+    const run = () => root.querySelectorAll('.tex').forEach(renderCheatMath);
+    run();
+    if (typeof renderMathInElement !== 'function') window.addEventListener('load', run, { once: true });
   }
 
   function cheatPage() {

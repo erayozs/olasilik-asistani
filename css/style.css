@@ -161,6 +161,12 @@ table.prog th { background: var(--acc-soft); font-size: 12.5px; }
 .summary .warnbox, .warnbox { border-left: 4px solid var(--warn); background: var(--warn-soft); padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; }
 .summary .tip, .tip { border-left: 4px solid var(--good); background: var(--good-soft); padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; }
 .math, .model { font-family: var(--mono); font-size: 13.6px; background: var(--code); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-x: auto; line-height: 1.6; margin: 8px 0; }
+/* özet içinde KaTeX blokları (class="tex"; app.js renderTexBlocks) */
+.tex .katex-display { margin: 0.55em 0; padding: 3px 0; overflow-x: auto; overflow-y: hidden; }
+.tex .table-wrap { overflow-x: auto; }
+.tex td, .tex th { padding: 6px 10px; }
+.summary details { margin: 10px 0; }
+.summary details > summary { cursor: pointer; font-weight: 600; color: var(--acc); }
 .after { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
 .pn { display: flex; justify-content: space-between; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
 

@@ -49,6 +49,82 @@ Corollary 2.1:      E[aX + b] = a·E[X] + b
 Variance:           Var(X) = E[(X − μ)<sup>2</sup>] = E[X<sup>2</sup>] − (E[X])<sup>2</sup>
                     Var(aX + b) = a<sup>2</sup>·Var(X)</div>
 
+<h3>Integral refresher — the integrals behind the 5.1 examples <span class="muted">(not in the lecture notes · calculus review)</span></h3>
+<div class="tex">
+<p>Every integral in the examples below is the same three steps: <b>(1)</b> find the antiderivative $G$, <b>(2)</b> plug in the limits, <i>upper − lower</i>: $\\int_a^b g(x)\\,dx = \\big[G(x)\\big]_a^b = G(b) - G(a)$, <b>(3)</b> simplify. If unsure, differentiate $G$: you must get $g$ back.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>$g(x)$</th><th>$\\int g(x)\\,dx$</th><th>Where in 5.1?</th></tr></thead>
+<tbody>
+<tr><td>Power rule, $n \\ne -1$</td><td>$x^n$</td><td>$\\dfrac{x^{n+1}}{n+1}$</td><td>Examples 1, 5, 6, 8</td></tr>
+<tr><td>Constant</td><td>$c$</td><td>$cx$</td><td>Examples 4, 6</td></tr>
+<tr><td>Root (still the power rule, $n = \\tfrac12$)</td><td>$\\sqrt{x} = x^{1/2}$</td><td>$\\tfrac23\\,x^{3/2}$</td><td>—</td></tr>
+<tr><td>Negative power ($n = -2$)</td><td>$\\dfrac{1}{x^2} = x^{-2}$</td><td>$-\\dfrac{1}{x}$</td><td>Example 3 (radio tube)</td></tr>
+<tr><td><b>The exception</b> ($n = -1$)</td><td>$\\dfrac{1}{x}$</td><td>$\\ln|x|$</td><td>Example 4 ($f_Y(y) = 1/y$)</td></tr>
+<tr><td>Exponential</td><td>$e^{x}$</td><td>$e^{x}$</td><td>Example 4 ($E[e^X]$)</td></tr>
+<tr><td>Exponential with a coefficient</td><td>$e^{ax}$</td><td>$\\dfrac{e^{ax}}{a}$</td><td>Example 2 ($a = -\\tfrac{1}{100}$)</td></tr>
+<tr><td>Chain (u-substitution)</td><td>$u'(x)\\,e^{u(x)}$</td><td>$e^{u(x)}$</td><td>Example 4 (Rayleigh)</td></tr>
+</tbody></table></div>
+<p><b>Linearity:</b> $\\int \\big(a\\,g(x) + b\\,h(x)\\big)\\,dx = a\\int g(x)\\,dx + b\\int h(x)\\,dx$; constants ($C$, $\\lambda$, $\\tfrac38$) move outside the integral. <b>Splitting:</b> $\\int_a^b = \\int_a^c + \\int_c^b$. <b>Single point:</b> $\\int_a^a = 0$ (which is why $P\\{X = a\\} = 0$).</p>
+
+<p><b>A) Polynomials: the “normal” integral, power rule (Examples 1, 5, 8)</b></p>
+$$\\int_0^2 (4x - 2x^2)\\,dx = \\Big[2x^2 - \\tfrac23 x^3\\Big]_0^2 = \\Big(8 - \\tfrac{16}{3}\\Big) - 0 = \\tfrac83 \\quad\\Rightarrow\\quad C = \\tfrac38$$
+<p>When the lower limit is not 0, evaluate it too and subtract (Example 1b):</p>
+$$\\int_1^2 (4x - 2x^2)\\,dx = \\Big(8 - \\tfrac{16}{3}\\Big) - \\Big(2 - \\tfrac23\\Big) = \\tfrac83 - \\tfrac43 = \\tfrac43 \\quad\\Rightarrow\\quad P\\{X &gt; 1\\} = \\tfrac38\\cdot\\tfrac43 = \\tfrac12$$
+<p>Write a negative lower limit <b>inside parentheses</b> (Example 8):</p>
+$$\\int_{-1}^{1} (1 - x^2)\\,dx = \\Big[x - \\tfrac{x^3}{3}\\Big]_{-1}^{1} = \\Big(1 - \\tfrac13\\Big) - \\Big(-1 + \\tfrac13\\Big) = \\tfrac23 + \\tfrac23 = \\tfrac43$$
+$$\\int_{-1}^{2} x\\cdot\\tfrac{x^2}{3}\\,dx = \\Big[\\tfrac{x^4}{12}\\Big]_{-1}^{2} = \\tfrac{16}{12} - \\tfrac{1}{12} = \\tfrac54 \\qquad\\qquad \\int_{-1}^{2} x^2\\cdot\\tfrac{x^2}{3}\\,dx = \\Big[\\tfrac{x^5}{15}\\Big]_{-1}^{2} = \\tfrac{32}{15} - \\Big(-\\tfrac{1}{15}\\Big) = \\tfrac{11}{5}$$
+<p>An even power swallows the sign: $(-1)^4 = +1$. An odd power keeps it: $(-1)^5 = -1$, so “minus a minus” becomes a plus.</p>
+
+<p><b>B) The $1/x^2$ type: power rule with a negative exponent (Example 3)</b></p>
+$$\\int_{100}^{150} \\frac{100}{x^2}\\,dx = 100\\int_{100}^{150} x^{-2}\\,dx = \\Big[-\\frac{100}{x}\\Big]_{100}^{150} = -\\tfrac{100}{150} - \\Big(-\\tfrac{100}{100}\\Big) = -\\tfrac23 + 1 = \\tfrac13$$
+<p>With an infinite upper limit (improper integral), take a limit: $\\int_{100}^{\\infty} \\frac{100}{x^2}\\,dx = \\lim_{b\\to\\infty}\\Big(-\\frac{100}{b} + 1\\Big) = 1$ ✓ (total area 1, so it is a valid PDF).</p>
+
+<p><b>C) The $1/x$ type: logarithm (Example 4)</b></p>
+<p>The power rule fails for $n = -1$ ($x^0/0$ is undefined); the answer is the natural log:</p>
+$$\\int_1^e \\frac{1}{y}\\,dy = \\big[\\ln y\\big]_1^e = \\ln e - \\ln 1 = 1 - 0 = 1 \\qquad\\qquad P\\{Y \\le 2\\} = \\int_1^2 \\frac{1}{y}\\,dy = \\ln 2 - \\ln 1 \\approx 0.693$$
+$$E[Y] = \\int_1^e y\\cdot\\frac{1}{y}\\,dy = \\int_1^e 1\\,dy = \\big[y\\big]_1^e = e - 1$$
+<p>The ln rules you need: $\\ln 1 = 0$, $\\ln e = 1$, $\\ln e^k = k$, $\\ln a - \\ln b = \\ln\\frac{a}{b}$, $e^{\\ln y} = y$.</p>
+
+<p><b>D) Integrals with $e$ (Examples 2, 4)</b></p>
+$$\\int e^{ax}\\,dx = \\frac{e^{ax}}{a} \\quad\\Rightarrow\\quad \\int e^{-x/100}\\,dx = \\frac{e^{-x/100}}{-1/100} = -100\\,e^{-x/100}$$
+<p>Two values cover the limits: $e^{0} = 1$ (not 0!) and $e^{-x} \\to 0$ as $x \\to \\infty$.</p>
+$$\\int_0^\\infty \\lambda e^{-x/100}\\,dx = \\lambda\\Big[-100\\,e^{-x/100}\\Big]_0^\\infty = \\lambda\\big(0 - (-100)\\big) = 100\\lambda = 1 \\quad\\Rightarrow\\quad \\lambda = \\tfrac{1}{100}$$
+$$\\int_{50}^{150} \\tfrac{1}{100}\\,e^{-x/100}\\,dx = \\Big[-e^{-x/100}\\Big]_{50}^{150} = -e^{-1.5} + e^{-0.5} \\approx 0.6065 - 0.2231 = 0.383$$
+$$\\int_0^{100} \\tfrac{1}{100}\\,e^{-x/100}\\,dx = -e^{-1} + e^{0} = 1 - e^{-1} \\approx 0.632 \\qquad\\qquad \\int_0^1 e^x\\,dx = e^1 - e^0 = e - 1$$
+<p>Shortcut: $\\int_a^b \\lambda e^{-\\lambda x}\\,dx = e^{-\\lambda a} - e^{-\\lambda b}$ (<i>lower − upper</i>, because of the minus sign).</p>
+
+<p><b>E) Substitution (u-substitution) and the chain rule (Example 4)</b></p>
+<p>Pick $u = v^2/2$; then $du = v\\,dv$ and the limits stay $0$ and $\\infty$:</p>
+$$\\int_0^\\infty v\\,e^{-v^2/2}\\,dv = \\int_0^\\infty e^{-u}\\,du = \\big[-e^{-u}\\big]_0^\\infty = 0 - (-1) = 1$$
+<p>The same rule in reverse: going from a CDF to a PDF, differentiate with the chain rule, i.e. multiply by the derivative of the inside:</p>
+$$\\frac{d}{dv}\\Big(1 - e^{-v^2/2}\\Big) = v\\,e^{-v^2/2} \\qquad \\frac{d}{da}F_X\\Big(\\frac{a}{2}\\Big) = \\frac12\\,f_X\\Big(\\frac{a}{2}\\Big) \\qquad \\frac{d}{dy}\\ln y = \\frac{1}{y}$$
+
+<p><b>F) Variable upper limit: finding $F(x)$ (Example 8), and splitting an integral (Example 6)</b></p>
+$$F(x) = \\int_{-1}^{x} \\tfrac34\\,(1 - t^2)\\,dt = \\tfrac34\\Big[t - \\tfrac{t^3}{3}\\Big]_{-1}^{x} = \\tfrac34\\Big(x - \\tfrac{x^3}{3} - \\big(-1 + \\tfrac13\\big)\\Big) = \\tfrac34\\Big(x - \\tfrac{x^3}{3} + \\tfrac23\\Big)$$
+<p>Use a dummy variable $t$ inside and $x$ in the limit. The $+\\tfrac23$ constant comes from the lower limit. Check: $F(-1) = 0$ and $F(1) = 1$.</p>
+$$\\int_0^p (1 - u)\\,du + \\int_p^1 u\\,du = \\Big[u - \\tfrac{u^2}{2}\\Big]_0^p + \\Big[\\tfrac{u^2}{2}\\Big]_p^1 = p - \\tfrac{p^2}{2} + \\tfrac12 - \\tfrac{p^2}{2} = \\tfrac12 + p(1 - p)$$
+
+<p><b>G) The $x\\,e^{-\\lambda x}$ type: $E[X]$, $E[X^2]$ for an exponential density (needed in 5.5)</b></p>
+<p>Skip integration by parts ($\\int u\\,dv = uv - \\int v\\,du$) and use the ready-made result:</p>
+$$\\int_0^\\infty x^n e^{-\\lambda x}\\,dx = \\frac{n!}{\\lambda^{n+1}} \\quad\\Rightarrow\\quad \\int_0^\\infty x\\cdot\\tfrac{1}{100}\\,e^{-x/100}\\,dx = \\tfrac{1}{100}\\cdot\\frac{1!}{(1/100)^2} = 100$$
+
+<div class="tip"><b>Most common integration mistakes</b>
+<ul>
+<li>Writing 0 for $e^0 = 1$, or 1 for $\\ln 1 = 0$.</li>
+<li><i>Multiplying</i> by $a$ in $\\int e^{ax}\\,dx$. Integrating <b>divides</b> ($e^{ax}/a$); differentiating multiplies.</li>
+<li>Trying the power rule on $\\int \\frac{1}{x}\\,dx$. The answer is $\\ln|x|$.</li>
+<li>Dropping the minus sign in $\\int \\frac{1}{x^2}\\,dx = -\\frac{1}{x}$.</li>
+<li>Signs with a negative lower limit: in $G(b) - G(a)$, put all of $G(a)$ in parentheses.</li>
+<li>Integrating to $\\infty$. If the support is $(a, b)$, the integral stops at $b$.</li>
+</ul></div>
+
+<p><b>Try it yourself:</b> (a) $\\int_0^1 3x^2\\,dx$   (b) $\\int_1^2 \\frac{2}{x^2}\\,dx$   (c) $\\int_1^{e^2} \\frac{1}{x}\\,dx$   (d) $\\int_0^1 2e^{-2x}\\,dx$   (e) $\\int_1^4 \\sqrt{x}\\,dx$   (f) $\\int_0^2 2x\\,e^{-x^2}\\,dx$   (g) $\\int_0^\\infty x\\,e^{-2x}\\,dx$</p>
+<details><summary>Show answers</summary>
+<p>(a) $\\big[x^3\\big]_0^1 = 1$   (b) $\\big[-\\tfrac{2}{x}\\big]_1^2 = -1 + 2 = 1$   (c) $\\ln e^2 - \\ln 1 = 2$   (d) $\\big[-e^{-2x}\\big]_0^1 = 1 - e^{-2} \\approx 0.865$   (e) $\\big[\\tfrac23 x^{3/2}\\big]_1^4 = \\tfrac23(8 - 1) = \\tfrac{14}{3}$   (f) $u = x^2$: $\\int_0^4 e^{-u}\\,du = 1 - e^{-4} \\approx 0.982$   (g) $\\tfrac{1!}{2^2} = \\tfrac14$</p>
+</details>
+</div>
+
 <h3>Worked examples from the lecture notes</h3>
 <p><b>1) Polynomial density (Week 8 p.63–64):</b> f(x) = C(4x − 2x<sup>2</sup>), 0 &lt; x &lt; 2 (and 0 otherwise).</p>
 <div class="model">(a) C ∫<sub>0</sub><sup>2</sup> (4x − 2x<sup>2</sup>) dx = C [2x<sup>2</sup> − 2x<sup>3</sup>/3]<sub>0</sub><sup>2</sup> = C(8 − 16/3) = (8/3)C = 1  ⇒  <b>C = 3/8</b>
