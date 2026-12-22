@@ -487,35 +487,35 @@ Belirli bir noktadan geçen yollar (H1 s.104–105): A → daire: 4!/(2!2!) = 6;
      Formül kartı bölümü
      =================================================================================================== */
   PT.content.cheatsheet += `
-    <h2>Bölüm 1b · Multinomial, tamsayı çözümleri, karma sayma</h2>
-    <h3>1.5 Multinomial</h3>
-    <div class="model">(n; n<sub>1</sub>,…,n<sub>r</sub>) = n! / (n<sub>1</sub>! … n<sub>r</sub>!),   Σ n<sub>i</sub> = n
-(x<sub>1</sub>+…+x<sub>r</sub>)<sup>n</sup> = Σ (n; n<sub>1</sub>,…,n<sub>r</sub>) x<sub>1</sub><sup>n<sub>1</sub></sup>…x<sub>r</sub><sup>n<sub>r</sub></sup>
-Etiketsiz, aynı boyutlu k grup: ÷ k!        r = 2: C(n, k) = (n; k, n − k)</div>
-    <table>
-      <tr><th>Örnek</th><th>Sonuç</th></tr>
-      <tr><td>7 öğrenci, 3+2+2 oda</td><td>7!/(3!2!2!) = 210</td></tr>
-      <tr><td>10 memur, 5/2/3</td><td>10!/(5!2!3!) = 2520</td></tr>
-      <tr><td>10 çocuk, A–B takımı / etiketsiz 2 takım</td><td>252 / 126</td></tr>
-      <tr><td>8 oyuncu: eşleştirme / 1. tur sonucu / tüm turnuva</td><td>105 / 8!/4! = 1680 / 8! = 40 320</td></tr>
-    </table>
-    <h3>1.6 Tamsayı çözümleri x<sub>1</sub>+…+x<sub>r</sub> = n</h3>
-    <table>
-      <tr><td>Pozitif (x<sub>i</sub> &gt; 0), Prop. 6.1</td><td><b>C(n − 1, r − 1)</b></td></tr>
-      <tr><td>Negatif olmayan (x<sub>i</sub> ≥ 0), Prop. 6.2</td><td><b>C(n + r − 1, r − 1)</b></td></tr>
-      <tr><td>Alt sınır x<sub>i</sub> ≥ a<sub>i</sub> (notlarda yok)</td><td>n yerine n − Σa<sub>i</sub>, negatif olmayan formül</td></tr>
-      <tr><td>(x<sub>1</sub>+…+x<sub>r</sub>)<sup>n</sup> terim sayısı</td><td>C(n + r − 1, r − 1)</td></tr>
-      <tr><td>Balık 4 tür 10 adet / yatırım 20 bin 4 yer</td><td>286 / 1771 (yedekle 10 626)</td></tr>
-      <tr><td>8 özdeş tahta 4 okul: kısıtsız / en az 1</td><td>165 / 35</td></tr>
-    </table>
-    <h3>1.7 Karma sayma</h3>
-    <table>
-      <tr><td>3E+3K sıra: (a) (b) (c) (d)</td><td>720 · 72 · 144 · 72</td></tr>
-      <tr><td>Halloween (e) (f) (g)</td><td>8250 · 990 · 11! = 39 916 800</td></tr>
-      <tr><td>Komite (8K,6E; 3E+3K) (a) (b) (c)</td><td>896 · 1000 · 910 (toplam 1120)</td></tr>
-      <tr><td>Kafes A→B (4 sağ, 3 yukarı) / belirli noktadan</td><td>C(7,3) = 35 / 6·3 = 18</td></tr>
-      <tr><td>Alt küme özdeşliği (notlarda çözüm yok)</td><td>C(n,k) = Σ<sub>i=k</sub><sup>n</sup> C(i − 1, k − 1)</td></tr>
-      <tr><td>10 çift, 6 kişi, çift yok / 3E+3K (notlarda çözüm yok)</td><td>C(10,6)·2<sup>6</sup> = 13 440 / C(10,3)·C(7,3) = 4200</td></tr>
-    </table>
+<section class="cheat-sec" data-cat="ch1">
+<h2>Bölüm 1b · Multinomial, Tamsayı Çözümleri ve Özdeşlikler <span class="cheat-badge">1.5 – 1.7</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">1.5 Multinomial</div>
+    <div class="cheat-math">
+      $\\dbinom{n}{n_1,\\dots,n_r} = \\dfrac{n!}{n_1!\\cdots n_r!}, \\quad \\sum n_i = n$<br>
+      $(x_1+\\dots+x_r)^n = \\displaystyle\\sum \\binom{n}{n_1,\\dots,n_r} x_1^{n_1}\\cdots x_r^{n_r}$<br>
+      $r=2$: $\\dbinom{n}{k} = \\dbinom{n}{k, n-k}$
+    </div>
+    <div class="cheat-note">Etiketsiz, aynı boyutlu $k$ grup: $k!$'e böl.</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">1.6 Tamsayı Çözümleri $x_1+\\dots+x_r = n$</div>
+    <div class="cheat-math">
+      Pozitif ($x_i &gt; 0$, Prop. 6.1): $\\dbinom{n-1}{r-1}$<br>
+      Negatif olmayan ($x_i \\ge 0$, Prop. 6.2): $\\dbinom{n+r-1}{r-1}$<br>
+      $(x_1+\\dots+x_r)^n$ terim sayısı: $\\dbinom{n+r-1}{r-1}$
+    </div>
+    <div class="cheat-note">Alt sınır $x_i \\ge a_i$: negatif olmayan formülde $n$ yerine $n - \\sum a_i$ yaz.</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">1.7 Kafes ve Alt Küme Özdeşliği</div>
+    <div class="cheat-math">
+      Kafes ($a$ sağ, $b$ yukarı): $\\dbinom{a+b}{a}$<br>
+      Alt küme özdeşliği: $\\dbinom{n}{k} = \\displaystyle\\sum_{i=k}^n \\binom{i-1}{k-1}$
+    </div>
+  </div>
+</div>
+</section>
   `;
 })();

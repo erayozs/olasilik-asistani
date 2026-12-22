@@ -643,28 +643,26 @@ m = 3, p = 3/10 ⇒  9/16 = 0.5625                           (not in the lecture
 
   /* --------------------------------------------------------- cheatsheet */
   PT.content.cheatsheet += `
-<h2>Chapter 3a · Conditional probability, multiplication rule, total probability, Bayes</h2>
-<table>
-  <tr><th>Concept</th><th>Formula</th><th>Note</th></tr>
-  <tr><td><b>Conditional probability</b> (Eq. 2.1)</td><td>P(E|F) = P(EF)/P(F)</td><td>Requires P(F) &gt; 0; F is new sample space; |EF|/|F| when equally likely</td></tr>
-  <tr><td><b>Multiplication rule</b> (Eq. 2.2)</td><td>P(EF) = P(F)·P(E|F) = P(E)·P(F|E)</td><td>Intersection; roles can be swapped</td></tr>
-  <tr><td><b>General multiplication rule</b></td><td>P(E<sub>1</sub>E<sub>2</sub>···E<sub>n</sub>) = P(E<sub>1</sub>)P(E<sub>2</sub>|E<sub>1</sub>)···P(E<sub>n</sub>|E<sub>1</sub>···E<sub>n−1</sub>)</td><td>Each factor conditioned on all previous events</td></tr>
-  <tr><td><b>Total probability</b> (Eq. 3.1)</td><td>P(E) = P(E|F)P(F) + P(E|F<sup>c</sup>)P(F<sup>c</sup>)</td><td>Weighted average; P(F<sup>c</sup>) = 1 − P(F)</td></tr>
-  <tr><td><b>Total probability, partition</b> (Eq. 3.4)</td><td>P(E) = Σ<sub>i</sub> P(E|F<sub>i</sub>)P(F<sub>i</sub>)</td><td>F<sub>i</sub> mutually exclusive + exhaustive</td></tr>
-  <tr><td><b>Bayes's formula</b> (Eq. 3.5)</td><td>P(F<sub>j</sub>|E) = P(E|F<sub>j</sub>)P(F<sub>j</sub>) / Σ<sub>i</sub> P(E|F<sub>i</sub>)P(F<sub>i</sub>)</td><td>Prior P(F<sub>j</sub>) → posterior P(F<sub>j</sub>|E)</td></tr>
-</table>
-<div class="box"><b>Reminder:</b> P(E|F) ≠ P(F|E). The denominator is always the probability of the conditioning event. Posteriors sum to 1.</div>
-<h3>Common exam numbers (lecture-note examples)</h3>
-<table>
-  <tr><td>Two dice, first = 3 ⇒ sum 8</td><td>1/6</td><td>Loaded die P(B|A), A = {4,5,6}</td><td>2/5</td></tr>
-  <tr><td>Table: P(M|E) = 460/600</td><td>23/30 ≈ 0.7667</td><td>Joe's key P(R|L<sup>c</sup>)</td><td>2/3</td></tr>
-  <tr><td>Coins: P(HH | first H)</td><td>1/2</td><td>Coins: P(HH | at least one H)</td><td>1/3</td></tr>
-  <tr><td>Celine P(chem ∩ A) = (1/2)(2/3)</td><td>1/3</td><td>Urn 8R/4W: P(both red)</td><td>(8/12)(7/11) = 14/33</td></tr>
-  <tr><td>Weighted urn</td><td colspan="3">[8r/(8r + 4w)] · [7r/(7r + 4w)]</td></tr>
-  <tr><td>52 cards, 4 hands, 1 ace each</td><td colspan="3">(39·26·13)/(51·50·49) = 2197/20825 ≈ 0.1055</td></tr>
-  <tr><td>Insurance P(accident)</td><td>0.26</td><td>Insurance P(prone | accident)</td><td>6/13</td></tr>
-  <tr><td>Ace of Spades, any strategy</td><td>1/52 (1/n for n cards)</td><td>Multiple-choice P(knew | correct)</td><td>p/(p + (1−p)/m) = mp/(1 + (m−1)p); m = 5, p = 1/2 ⇒ 5/6</td></tr>
-  <tr><td>Blood test (.95 / .01 / .005)</td><td colspan="3">P(D|+) = 95/294 ≈ 0.3231 (per 200 people: 0.95 true + 1.99 false positives)</td></tr>
-</table>
+<section class="cheat-sec" data-cat="ch3">
+<h2>Chapter 3a · Conditional Probability, Total Probability &amp; Bayes <span class="cheat-badge">3.1 – 3.4</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">Conditional Probability &amp; Multiplication Rule</div>
+    <div class="cheat-math">
+      $P(E \\mid F) = \\dfrac{P(EF)}{P(F)}$ $\\; (P(F) &gt; 0$; $\\; \\frac{|EF|}{|F|}$ if equally likely)<br>
+      $P(EF) = P(F)P(E \\mid F) = P(E)P(F \\mid E)$<br>
+      $P(E_1\\cdots E_n) = P(E_1)P(E_2 \\mid E_1)\\cdots P(E_n \\mid E_1\\cdots E_{n-1})$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">Total Probability &amp; Bayes's Formula</div>
+    <div class="cheat-math">
+      $P(E) = P(E \\mid F)P(F) + P(E \\mid F^c)P(F^c) = \\displaystyle\\sum_i P(E \\mid F_i)P(F_i)$<br>
+      $P(F_j \\mid E) = \\dfrac{P(E \\mid F_j)P(F_j)}{\\sum_i P(E \\mid F_i)P(F_i)}$
+    </div>
+    <div class="cheat-note">Prior $P(F_j) \\to$ Posterior $P(F_j \\mid E)$ (posteriors sum to $1$). Note $P(E\\mid F) \\ne P(F\\mid E)$.</div>
+  </div>
+</div>
+</section>
 `;
 })();

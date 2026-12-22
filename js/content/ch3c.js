@@ -260,28 +260,30 @@ P(E) &gt; 0 ve P(F) &gt; 0 olan <b>ayrık</b> iki olay (EF = ∅) <b>asla bağı
 
   /* ============================================================ Formül kartı */
   PT.content.cheatsheet += `
-<h2>Bölüm 3c · Bağımsız Olaylar (3.8)</h2>
-<p class="muted">Kaynak: H5 s.24–56; H6 s.1–24. Formüllerin çoğu notlarda görsel; standart Ross yazımıyla verilmiştir.</p>
-
-<div class="model"><b>İki olay (Eq. 4.1, H5 s.24):</b>  P(EF) = P(E)P(F)  ⇔  P(E|F) = P(E)  (P(F) &gt; 0)
-<b>Prop. 4.1 (H5 s.26):</b>          E, F bağımsız ⇒ (E, F<sup>c</sup>), (E<sup>c</sup>, F), (E<sup>c</sup>, F<sup>c</sup>) de bağımsız
-<b>Ayrık ≠ Bağımsız:</b>             EF = ∅ ve P(E), P(F) &gt; 0 ⇒ P(EF) = 0 ≠ P(E)P(F) ⇒ <b>bağımlı!</b>
-<b>Üç olay (H5 s.28):</b>            4 eşitlik: EF, EG, FG (ikili) <b>ve</b> P(EFG) = P(E)P(F)P(G)
-<b>n olay (H5 s.30):</b>             Her alt küme r ≤ n için P(E<sub>1'</sub>⋯E<sub>r'</sub>) = Π P(E<sub>i'</sub>)
-<b>Bağımsız denemeler (H5 s.32):</b> En az 1 başarı: 1 − (1−p)<sup>n</sup> · Tam k başarı: C(n,k)p<sup>k</sup>(1−p)<sup>n−k</sup>
-<b>Paralel sistem (H5 s.41–42):</b>  P(çalışır) = 1 − Π<sub>i=1..n</sub> (1 − p<sub>i</sub>)   (en az 1 çalışmalı)
-<b>Seri sistem (notlarda yok):</b>   P(çalışır) = Π<sub>i=1..n</sub> p<sub>i</sub>              (hepsi çalışmalı)
-<b>Önce çıkma (H5 s.43–45):</b>      Ayrık E, F ⇒ P(E, F'den önce) = P(E) / [P(E) + P(F)]
-<b>Problem of points (H5 s.46):</b>  P<sub>n,m</sub> = Σ<sub>k=n..m+n−1</sub> C(m+n−1, k) p<sup>k</sup> (1−p)<sup>m+n−1−k</sup>
-<b>Gambler's ruin (Eq. 4.5):</b>     P<sub>i</sub> = [1 − (q/p)<sup>i</sup>] / [1 − (q/p)<sup>N</sup>] (p ≠ 1/2);  i/N (p = 1/2)</div>
-
-<table>
-  <tr><th>Örnek (H5 / H6)</th><th>Veri</th><th>Sonuç</th></tr>
-  <tr><td>Kart &amp; Para (H5 s.25)</td><td>As (4/52) &amp; Maça (13/52); 2 para (H<sub>1</sub>, T<sub>2</sub>)</td><td>P(EF) = 1/52 = (4/52)(13/52); 1/4 = (1/2)(1/2) ⇒ bağımsız</td></tr>
-  <tr><td>İkili ≠ Üçlü (H5 s.27)</td><td>2 zar: E={top=7}, F={1.=4}, G={2.=3}</td><td>İkili bağımsız (1/36), ama P(EFG)=1/36 ≠ 1/216, P(E|FG)=1</td></tr>
-  <tr><td>İletişim kanalı (H5 s.36–40)</td><td>P(0)=p, hata ε<sub>0</sub>, ε<sub>1</sub>; 3'lü tekrar</td><td>Doğru: 1−ε<sub>1</sub>+(ε<sub>1</sub>−ε<sub>0</sub>)p · 1011: (1−ε<sub>1</sub>)<sup>3</sup>(1−ε<sub>0</sub>) · Çoğunluk: (1−ε<sub>0</sub>)<sup>2</sup>(1+2ε<sub>0</sub>)</td></tr>
-  <tr><td>5 mi 7 mi? (H5 s.43–45)</td><td>2 adil zar, P(5)=4/36, P(7)=6/36</td><td>P(5 önce 7) = (4/36)/(10/36) = 2/5</td></tr>
-  <tr><td>Gambler's Ruin (H5 s.56)</td><td>A=5, B=10 (N=15); p=1/2 ve p=0.6</td><td>p=1/2 ⇒ 1/3; p=0.6 ⇒ [1−(2/3)<sup>5</sup>]/[1−(2/3)<sup>15</sup>] = 59049/67849 ≈ 0.87</td></tr>
-</table>
+<section class="cheat-sec" data-cat="ch3">
+<h2>Bölüm 3c · Bağımsız Olaylar <span class="cheat-badge">3.8</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">Bağımsızlık Tanımları</div>
+    <div class="cheat-math">
+      İki olay: $P(EF) = P(E)P(F) \\iff P(E \\mid F) = P(E)$ ($P(F)&gt;0$)<br>
+      Prop. 4.1: $E,F$ bağım. $\\implies (E,F^c),(E^c,F),(E^c,F^c)$ bağım.<br>
+      Üç olay: ikili bağımsız <b>ve</b> $P(EFG) = P(E)P(F)P(G)$<br>
+      $n$ olay: her $r \\le n$ alt küme için $P(E_{1'}\\cdots E_{r'}) = \\prod P(E_{i'})$
+    </div>
+    <div class="cheat-note">Ayrık ($EF = \\emptyset$, $P(E),P(F)&gt;0$) $\\implies$ <b>bağımlı!</b></div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">Denemeler, Sistemler, Önce Çıkma ve Ruin</div>
+    <div class="cheat-math">
+      Denemeler: $\\ge 1$ başarı $= 1-(1-p)^n$, $\\; k$ başarı $= \\binom{n}{k}p^k(1-p)^{n-k}$<br>
+      Seri: $\\prod_{i=1}^n p_i \\qquad$ Paralel: $1 - \\prod_{i=1}^n (1-p_i)$<br>
+      Ayrık $E,F$: $P(E\\text{ önce }F) = \\dfrac{P(E)}{P(E)+P(F)}$<br>
+      Problem of points: $P_{n,m} = \\displaystyle\\sum_{k=n}^{m+n-1} \\binom{m+n-1}{k} p^k (1-p)^{m+n-1-k}$<br>
+      Gambler's Ruin: $P_i = \\begin{cases} \\dfrac{1-(q/p)^i}{1-(q/p)^N}, &amp; p \\ne \\frac{1}{2} \\\\[6pt] \\dfrac{i}{N}, &amp; p = \\frac{1}{2} \\end{cases}$
+    </div>
+  </div>
+</div>
+</section>
 `;
 })();

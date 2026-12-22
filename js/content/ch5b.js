@@ -377,22 +377,31 @@ t = 1 saat için λt = 2·1 = 2:
 
   /* ============================================================ Formül kartı */
   PT.content.cheatsheet += `
-<h2>Hazard rate ve Gamma <small>(notlarda yok — Ross 5.5.1, 5.6.1)</small></h2>
-<p class="muted">Ders notlarında yoktur; hoca 2. vize için "Gamma'ya kadar sorumlusunuz" dediği için Ross 5.5.1 ve 5.6.1'den eklenmiştir.</p>
-
-<h3>5.6 Hazard Rate (Failure Rate) Fonksiyonu (Ross 5.5.1)</h3>
-<div class="model">Tanım:           F̄(t) = 1 − F(t) = P{X &gt; t},     λ(t) = f(t) / F̄(t)     (olasılık değil hızdır; &gt;1 olabilir!)
-Sezgi:           P{X ∈ (t, t + dt) | X &gt; t} ≈ λ(t) dt
-Ters formül:     F̄(t) = exp(−∫<sub>0</sub><sup>t</sup> λ(s) ds),    F(t) = 1 − exp(−∫<sub>0</sub><sup>t</sup> λ(s) ds),    f(t) = λ(t) F̄(t)
-Koşullu sağkalım: P{X &gt; s + t | X &gt; s} = F̄(s + t) / F̄(s) = exp(−∫<sub>s</sub><sup>s+t</sup> λ(u) du)
-Özel sonuçlar:   λ(t) = λ sabit ⇔ Exponential(λ) (hafızasızlık)  ·  λ<sub>2</sub>(t) = c·λ<sub>1</sub>(t) ⇒ F̄<sub>2</sub>(t) = [F̄<sub>1</sub>(t)]<sup>c</sup>
-Sınıflar:        IFR (λ artan: yaşlanma, ör. a + bt) · DFR (λ azalan, ör. k/(c + t)) · CFR (sabit: Exp)</div>
-
-<h3>5.7 Gamma Dağılımı (Ross 5.6.1 · hız parametresi λ)</h3>
-<div class="model">Gamma fonk.:     Γ(α) = ∫<sub>0</sub><sup>∞</sup> e<sup>−y</sup> y<sup>α−1</sup> dy · Γ(α) = (α − 1)Γ(α − 1) · Γ(n) = (n − 1)! · Γ(1/2) = √π
-PDF (x ≥ 0):     f(x) = [λ e<sup>−λx</sup> (λx)<sup>α−1</sup>] / Γ(α) = [λ<sup>α</sup> / Γ(α)] x<sup>α−1</sup> e<sup>−λx</sup>
-Momentler:       E[X] = α / λ  ·  Var(X) = α / λ<sup>2</sup>  ·  E[X<sup>2</sup>] = α(α + 1) / λ<sup>2</sup>  (ters: λ = E/Var, α = E<sup>2</sup>/Var)
-Özel durumlar:   α = 1 ⇒ Exponential(λ)  ·  χ<sup>2</sup><sub>n</sub> = Gamma(n/2, 1/2)  ·  ∑<sub>i=1</sub><sup>n</sup> Exp(λ) ~ Gamma(n, λ)
-Poisson bağı:    T<sub>n</sub> ~ Gamma(n, λ) için P{T<sub>n</sub> ≤ t} = 1 − ∑<sub>j=0</sub><sup>n−1</sup> e<sup>−λt</sup>(λt)<sup>j</sup>/j!,   P{T<sub>n</sub> &gt; t} = ∑<sub>j=0</sub><sup>n−1</sup> e<sup>−λt</sup>(λt)<sup>j</sup>/j!</div>
+<section class="cheat-sec" data-cat="ch5">
+<h2>Hazard Rate ve Gamma <span class="cheat-badge">5.6 – 5.7 · Ross 5.5.1, 5.6.1</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">5.6 Hazard Rate (Failure Rate) Fonksiyonu</div>
+    <div class="cheat-math">
+      $\\overline{F}(t) = 1 - F(t) = P\\{X &gt; t\\}, \\quad \\lambda(t) = \\dfrac{f(t)}{\\overline{F}(t)}$<br>
+      $P\\{X \\in (t, t+dt) \\mid X &gt; t\\} \\approx \\lambda(t)\\,dt$<br>
+      $\\overline{F}(t) = \\exp\\!\\left(-\\displaystyle\\int_0^t \\lambda(s)\\,ds\\right), \\quad f(t) = \\lambda(t)\\overline{F}(t)$<br>
+      $P\\{X &gt; s+t \\mid X &gt; s\\} = \\dfrac{\\overline{F}(s+t)}{\\overline{F}(s)} = \\exp\\!\\left(-\\displaystyle\\int_s^{s+t} \\lambda(u)\\,du\\right)$
+    </div>
+    <div class="cheat-note">$\\lambda(t)=\\lambda \\iff \\text{Exp}(\\lambda)$; $\\lambda_2(t)=c\\lambda_1(t) \\implies \\overline{F}_2(t)=[\\overline{F}_1(t)]^c$; IFR / DFR / CFR.</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">5.7 Gamma Dağılımı (hız $\\lambda$)</div>
+    <div class="cheat-math">
+      $\\Gamma(\\alpha) = \\displaystyle\\int_0^\\infty e^{-y}y^{\\alpha-1}\\,dy = (\\alpha-1)\\Gamma(\\alpha-1), \\; \\Gamma(n)=(n-1)!, \\; \\Gamma\\!\\left(\\frac{1}{2}\\right)=\\sqrt{\\pi}$<br>
+      $f(x) = \\dfrac{\\lambda^\\alpha}{\\Gamma(\\alpha)} x^{\\alpha-1} e^{-\\lambda x} \\; (x \\ge 0)$<br>
+      $E[X] = \\dfrac{\\alpha}{\\lambda}, \\quad \\text{Var}(X) = \\dfrac{\\alpha}{\\lambda^2}, \\quad E[X^2] = \\dfrac{\\alpha(\\alpha+1)}{\\lambda^2}$<br>
+      $\\alpha=1 \\implies \\text{Exp}(\\lambda), \\quad \\chi^2_n = \\text{Gamma}(\\frac{n}{2}, \\frac{1}{2}), \\quad \\sum_{i=1}^n \\text{Exp}(\\lambda) \\sim \\text{Gamma}(n,\\lambda)$<br>
+      $T_n \\sim \\text{Gamma}(n,\\lambda): \\; P\\{T_n \\le t\\} = 1 - \\displaystyle\\sum_{j=0}^{n-1} e^{-\\lambda t}\\frac{(\\lambda t)^j}{j!}$
+    </div>
+    <div class="cheat-note">Ters momentler: $\\lambda = E/\\text{Var}$, $\\alpha = E^2/\\text{Var}$.</div>
+  </div>
+</div>
+</section>
 `;
 })();

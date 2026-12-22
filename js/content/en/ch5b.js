@@ -378,22 +378,31 @@ All 4 failing within 15 months (λt = 15/5 = 3):
 
   /* ============================================================ Cheatsheet */
   PT.content.cheatsheet += `
-<h2>Hazard Rate and Gamma <small>(not in the lecture notes — Ross 5.5.1, 5.6.1)</small></h2>
-<p class="muted">Not in the lecture notes; added from Ross 5.5.1 and 5.6.1 because the instructor said you are responsible "up to Gamma" for Midterm 2.</p>
-
-<h3>5.6 Hazard Rate (Failure Rate) Function (Ross 5.5.1)</h3>
-<div class="model">Definition:      F̄(t) = 1 − F(t) = P{X &gt; t},     λ(t) = f(t) / F̄(t)     (a rate, not a prob.; can be &gt;1!)
-Intuition:       P{X ∈ (t, t + dt) | X &gt; t} ≈ λ(t) dt
-Inverse formula: F̄(t) = exp(−∫<sub>0</sub><sup>t</sup> λ(s) ds),    F(t) = 1 − exp(−∫<sub>0</sub><sup>t</sup> λ(s) ds),    f(t) = λ(t) F̄(t)
-Cond. survival:  P{X &gt; s + t | X &gt; s} = F̄(s + t) / F̄(s) = exp(−∫<sub>s</sub><sup>s+t</sup> λ(u) du)
-Key results:     λ(t) = λ constant ⇔ Exponential(λ) (memoryless)  ·  λ<sub>2</sub>(t) = c·λ<sub>1</sub>(t) ⇒ F̄<sub>2</sub>(t) = [F̄<sub>1</sub>(t)]<sup>c</sup>
-Classes:         IFR (λ increasing: aging, e.g., a + bt) · DFR (λ decreasing, e.g., k/(c + t)) · CFR (constant: Exp)</div>
-
-<h3>5.7 Gamma Distribution (Ross 5.6.1 · rate parameter λ)</h3>
-<div class="model">Gamma function:  Γ(α) = ∫<sub>0</sub><sup>∞</sup> e<sup>−y</sup> y<sup>α−1</sup> dy · Γ(α) = (α − 1)Γ(α − 1) · Γ(n) = (n − 1)! · Γ(1/2) = √π
-PDF (x ≥ 0):     f(x) = [λ e<sup>−λx</sup> (λx)<sup>α−1</sup>] / Γ(α) = [λ<sup>α</sup> / Γ(α)] x<sup>α−1</sup> e<sup>−λx</sup>
-Moments:         E[X] = α / λ  ·  Var(X) = α / λ<sup>2</sup>  ·  E[X<sup>2</sup>] = α(α + 1) / λ<sup>2</sup>  (inverse: λ = E/Var, α = E<sup>2</sup>/Var)
-Special cases:   α = 1 ⇒ Exponential(λ)  ·  χ<sup>2</sup><sub>n</sub> = Gamma(n/2, 1/2)  ·  ∑<sub>i=1</sub><sup>n</sup> Exp(λ) ~ Gamma(n, λ)
-Poisson link:    For T<sub>n</sub> ~ Gamma(n, λ), P{T<sub>n</sub> ≤ t} = 1 − ∑<sub>j=0</sub><sup>n−1</sup> e<sup>−λt</sup>(λt)<sup>j</sup>/j!,   P{T<sub>n</sub> &gt; t} = ∑<sub>j=0</sub><sup>n−1</sup> e<sup>−λt</sup>(λt)<sup>j</sup>/j!</div>
+<section class="cheat-sec" data-cat="ch5">
+<h2>Hazard Rate &amp; Gamma <span class="cheat-badge">5.6 – 5.7 · Ross 5.5.1, 5.6.1</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">5.6 Hazard Rate (Failure Rate) Function</div>
+    <div class="cheat-math">
+      $\\overline{F}(t) = 1 - F(t) = P\\{X &gt; t\\}, \\quad \\lambda(t) = \\dfrac{f(t)}{\\overline{F}(t)}$<br>
+      $P\\{X \\in (t, t+dt) \\mid X &gt; t\\} \\approx \\lambda(t)\\,dt$<br>
+      $\\overline{F}(t) = \\exp\\!\\left(-\\displaystyle\\int_0^t \\lambda(s)\\,ds\\right), \\quad f(t) = \\lambda(t)\\overline{F}(t)$<br>
+      $P\\{X &gt; s+t \\mid X &gt; s\\} = \\dfrac{\\overline{F}(s+t)}{\\overline{F}(s)} = \\exp\\!\\left(-\\displaystyle\\int_s^{s+t} \\lambda(u)\\,du\\right)$
+    </div>
+    <div class="cheat-note">$\\lambda(t)=\\lambda \\iff \\text{Exp}(\\lambda)$; $\\lambda_2(t)=c\\lambda_1(t) \\implies \\overline{F}_2(t)=[\\overline{F}_1(t)]^c$; IFR / DFR / CFR.</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">5.7 Gamma Distribution (rate $\\lambda$)</div>
+    <div class="cheat-math">
+      $\\Gamma(\\alpha) = \\displaystyle\\int_0^\\infty e^{-y}y^{\\alpha-1}\\,dy = (\\alpha-1)\\Gamma(\\alpha-1), \\; \\Gamma(n)=(n-1)!, \\; \\Gamma\\!\\left(\\frac{1}{2}\\right)=\\sqrt{\\pi}$<br>
+      $f(x) = \\dfrac{\\lambda^\\alpha}{\\Gamma(\\alpha)} x^{\\alpha-1} e^{-\\lambda x} \\; (x \\ge 0)$<br>
+      $E[X] = \\dfrac{\\alpha}{\\lambda}, \\quad \\text{Var}(X) = \\dfrac{\\alpha}{\\lambda^2}, \\quad E[X^2] = \\dfrac{\\alpha(\\alpha+1)}{\\lambda^2}$<br>
+      $\\alpha=1 \\implies \\text{Exp}(\\lambda), \\quad \\chi^2_n = \\text{Gamma}(\\frac{n}{2}, \\frac{1}{2}), \\quad \\sum_{i=1}^n \\text{Exp}(\\lambda) \\sim \\text{Gamma}(n,\\lambda)$<br>
+      $T_n \\sim \\text{Gamma}(n,\\lambda): \\; P\\{T_n \\le t\\} = 1 - \\displaystyle\\sum_{j=0}^{n-1} e^{-\\lambda t}\\frac{(\\lambda t)^j}{j!}$
+    </div>
+    <div class="cheat-note">Inverse moments: $\\lambda = E/\\text{Var}$, $\\alpha = E^2/\\text{Var}$.</div>
+  </div>
+</div>
+</section>
 `;
 })();

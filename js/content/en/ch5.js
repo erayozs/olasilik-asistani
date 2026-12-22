@@ -779,38 +779,83 @@ If the lifetime were not exponential: P{X &gt; t + 5 | X &gt; t} = [1 − F(t + 
 
   /* ============================================================ Cheatsheet */
   PT.content.cheatsheet += `
-<h2>Chapter 5 · Continuous Random Variables</h2>
-<p class="muted">Sources: Week 8 p.54–106; Week 9 p.50–85; Week 10 p.1–2, 41–90. Formulas are in standard Ross notation.</p>
-
-<h3>5.1 Continuous RV · PDF, CDF, E[X], Var(X)</h3>
-<div class="model">CDF properties:  nondecreasing · F(−∞)=0 · F(+∞)=1 · right continuous · P{a &lt; X ≤ b} = F(b) − F(a)
-PDF conditions:  f(x) ≥ 0,   ∫<sub>−∞</sub><sup>∞</sup> f(x) dx = 1,   P{a ≤ X ≤ b} = ∫<sub>a</sub><sup>b</sup> f(x) dx
-Single point:    P{X = a} = 0  (continuous RV)  ·  f(x) = F'(x)  ·  F(a) = ∫<sub>−∞</sub><sup>a</sup> f(x) dx
-Expectation:     E[X] = ∫ xf(x) dx · E[g(X)] = ∫ g(x)f(x) dx · Y≥0 ⇒ E[Y] = ∫<sub>0</sub><sup>∞</sup> P{Y&gt;y} dy
-Linear / Var:    E[aX+b] = aE[X]+b · Var(X) = E[X<sup>2</sup>] − (E[X])<sup>2</sup> · Var(aX+b) = a<sup>2</sup>Var(X)</div>
+<section class="cheat-sec" data-cat="ch5">
+<h2>Chapter 5 · Continuous Random Variables <span class="cheat-badge">5.1 – 5.5</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">5.1 PDF, CDF &amp; Moments</div>
+    <div class="cheat-math">
+      $f(x) \\ge 0, \\quad \\displaystyle\\int_{-\\infty}^\\infty f(x)\\,dx = 1, \\quad P\\{X=a\\} = 0$<br>
+      $F(a) = \\displaystyle\\int_{-\\infty}^a f(x)\\,dx, \\quad f(x) = F'(x), \\quad F(-\\infty)=0, \\; F(\\infty)=1$<br>
+      $P\\{a \\le X \\le b\\} = \\displaystyle\\int_a^b f(x)\\,dx = F(b) - F(a)$<br>
+      $E[g(X)] = \\displaystyle\\int_{-\\infty}^\\infty g(x)f(x)\\,dx, \\quad Y \\ge 0 \\implies E[Y] = \\int_0^\\infty P\\{Y&gt;y\\}\\,dy$<br>
+      $E[aX+b]=aE[X]+b, \\quad \\text{Var}(aX+b)=a^2\\text{Var}(X)$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">5.3–5.4 Normal, Continuity Corr. &amp; Memorylessness</div>
+    <div class="cheat-math">
+      $Z = \\dfrac{X-\\mu}{\\sigma} \\sim N(0,1), \\quad X = \\mu + z\\sigma, \\quad aX+b \\sim N(a\\mu+b, a^2\\sigma^2)$<br>
+      $\\Phi(-z) = 1-\\Phi(z), \\quad P\\{-z&lt;Z&lt;z\\} = 2\\Phi(z)-1$<br>
+      $S_n \\approx N(np, np(1-p))$ when $np(1-p) \\ge 10$<br>
+      Exp. memoryless: $P\\{X &gt; s+t \\mid X &gt; t\\} = P\\{X &gt; s\\}$
+    </div>
+    <div class="cheat-note">Cont. corr.: $P\\{X=k\\}\\to(k-.5,k+.5)$; $X\\le k\\to &lt;k+.5$; $X&lt;k\\to &lt;k-.5$; $X\\ge k\\to &gt;k-.5$; $X&gt;k\\to &gt;k+.5$.</div>
+  </div>
+</div>
 
 <h3>5.2–5.5 Core Continuous Distributions</h3>
-<table>
-  <tr><th>Distribution</th><th>PDF f(x)</th><th>CDF F(x)</th><th>E[X]</th><th>Var(X)</th></tr>
-  <tr><td><b>Uniform(α, β)</b></td><td>1/(β − α),  α &lt; x &lt; β</td><td>(x − α)/(β − α)</td><td>(α + β)/2</td><td>(β − α)<sup>2</sup>/12</td></tr>
-  <tr><td><b>Normal(μ, σ<sup>2</sup>)</b></td><td>(1/(σ√2π)) e<sup>−(x−μ)²/(2σ²)</sup></td><td>Φ((x − μ)/σ)</td><td>μ</td><td>σ<sup>2</sup></td></tr>
-  <tr><td><b>Exponential(λ)</b></td><td>λe<sup>−λx</sup>,  x ≥ 0</td><td>1 − e<sup>−λx</sup>  (P{X&gt;x}=e<sup>−λx</sup>)</td><td>1/λ</td><td>1/λ<sup>2</sup></td></tr>
-  <tr><td><b>Laplace(λ)</b></td><td>(1/2)λe<sup>−λ|x|</sup>,  x ∈ ℝ</td><td>(1/2)e<sup>λx</sup> (x&lt;0); 1−(1/2)e<sup>−λx</sup> (x≥0)</td><td>0 <small>(not in notes)</small></td><td>2/λ<sup>2</sup> <small>(not in notes)</small></td></tr>
-</table>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Distribution</th><th>PDF $f(x)$</th><th>CDF $F(x)$</th><th>$E[X]$</th><th>$\\text{Var}(X)$</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Uniform$(\\alpha,\\beta)$</b></td>
+        <td>$\\dfrac{1}{\\beta-\\alpha}, \\; \\alpha &lt; x &lt; \\beta$</td>
+        <td>$\\dfrac{x-\\alpha}{\\beta-\\alpha}$</td>
+        <td>$\\dfrac{\\alpha+\\beta}{2}$</td>
+        <td>$\\dfrac{(\\beta-\\alpha)^2}{12}$</td>
+      </tr>
+      <tr>
+        <td><b>Normal$(\\mu,\\sigma^2)$</b></td>
+        <td>$\\dfrac{1}{\\sigma\\sqrt{2\\pi}} e^{-(x-\\mu)^2/(2\\sigma^2)}$</td>
+        <td>$\\Phi\\!\\left(\\dfrac{x-\\mu}{\\sigma}\\right)$</td>
+        <td>$\\mu$</td>
+        <td>$\\sigma^2$</td>
+      </tr>
+      <tr>
+        <td><b>Exponential$(\\lambda)$</b></td>
+        <td>$\\lambda e^{-\\lambda x}, \\; x \\ge 0$</td>
+        <td>$1 - e^{-\\lambda x} \\; (P\\{X&gt;x\\}=e^{-\\lambda x})$</td>
+        <td>$\\dfrac{1}{\\lambda}$</td>
+        <td>$\\dfrac{1}{\\lambda^2}$</td>
+      </tr>
+      <tr>
+        <td><b>Laplace$(\\lambda)$</b></td>
+        <td>$\\dfrac{\\lambda}{2} e^{-\\lambda |x|}, \\; x \\in \\mathbb{R}$</td>
+        <td>$\\frac{1}{2}e^{\\lambda x}$ ($x&lt;0$); $1-\\frac{1}{2}e^{-\\lambda x}$ ($x\\ge 0$)</td>
+        <td>$0$</td>
+        <td>$\\dfrac{2}{\\lambda^2}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-<h3>5.3–5.4 Normal, Reverse Use, and Binomial Approximation</h3>
-<div class="model">Standardization: Z = (X − μ)/σ ~ N(0,1) · X = μ + z·σ · Y = aX+b ~ N(aμ+b, a<sup>2</sup>σ<sup>2</sup>)
-Symmetry:        Φ(−z) = 1 − Φ(z) · P{Z &gt; z} = 1 − Φ(z) · P{−z &lt; Z &lt; z} = 2Φ(z) − 1
-Binomial → Norm: S<sub>n</sub> ≈ N(np, np(1 − p)) when np(1 − p) ≥ 10
-Continuity corr: P{X=k} → (k−.5, k+.5) · P{X≤k} → &lt;k+.5 · P{X&lt;k} → &lt;k−.5 · P{X≥k} → &gt;k−.5 · P{X&gt;k} → &gt;k+.5
-Memorylessness:  P{X &gt; s + t | X &gt; t} = P{X &gt; s}  (Exponential only!)</div>
-
-<h3>Table 5.1 Summary — Standard Normal Φ(z) = P{Z ≤ z} (Week 9 p.61)</h3>
-<table>
-  <tr><th>z</th><th>0.00</th><th>0.25</th><th>0.50</th><th>0.67</th><th>0.84</th><th>1.00</th><th>1.28</th><th>1.50</th><th>1.645</th><th>1.96</th><th>2.00</th><th>2.33</th><th>2.58</th><th>3.00</th></tr>
-  <tr><td><b>Φ(z)</b></td><td>.5000</td><td>.5987</td><td>.6915</td><td>.7486</td><td>.7995</td><td>.8413</td><td>.8997</td><td>.9332</td><td>.9500</td><td>.9750</td><td>.9772</td><td>.9901</td><td>.9951</td><td>.9987</td></tr>
-  <tr><td><b>1−Φ(z)</b></td><td>.5000</td><td>.4013</td><td>.3085</td><td>.2514</td><td>.2005</td><td>.1587</td><td>.1003</td><td>.0668</td><td>.0500</td><td>.0250</td><td>.0228</td><td>.0099</td><td>.0049</td><td>.0013</td></tr>
-</table>
-<p class="muted">Two-sided coverage: 68.3% (±1σ) · 90% (±1.645σ) · 95% (±1.96σ) · 95.4% (±2σ) · 99% (±2.576σ) · 99.7% (±3σ).</p>
+<h3>Table 5.1 Summary — Standard Normal $\\Phi(z) = P\\{Z \\le z\\}$</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>$z$</th><th>0.00</th><th>0.25</th><th>0.50</th><th>0.67</th><th>0.84</th><th>1.00</th><th>1.28</th><th>1.50</th><th>1.645</th><th>1.96</th><th>2.00</th><th>2.33</th><th>2.58</th><th>3.00</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>$\\Phi(z)$</b></td><td>.5000</td><td>.5987</td><td>.6915</td><td>.7486</td><td>.7995</td><td>.8413</td><td>.8997</td><td>.9332</td><td>.9500</td><td>.9750</td><td>.9772</td><td>.9901</td><td>.9951</td><td>.9987</td></tr>
+      <tr><td><b>$1-\\Phi(z)$</b></td><td>.5000</td><td>.4013</td><td>.3085</td><td>.2514</td><td>.2005</td><td>.1587</td><td>.1003</td><td>.0668</td><td>.0500</td><td>.0250</td><td>.0228</td><td>.0099</td><td>.0049</td><td>.0013</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="muted">Two-sided coverage: 68.3% ($\\pm 1\\sigma$) · 90% ($\\pm 1.645\\sigma$) · 95% ($\\pm 1.96\\sigma$) · 95.4% ($\\pm 2\\sigma$) · 99% ($\\pm 2.576\\sigma$) · 99.7% ($\\pm 3\\sigma$).</p>
+</section>
 `;
 })();

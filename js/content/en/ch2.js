@@ -886,60 +886,45 @@ Proposition 6.1:  If {E<sub>n</sub>, n ≥ 1} is either an increasing or a decre
 
   /* ===================================================================================================== cheatsheet */
   PT.content.cheatsheet += `
-    <h2>Chapter 2 · Axioms of Probability</h2>
-    <h3>2.1 Axioms</h3>
-    <div class="model">Axiom 1:  0 ≤ P(E) ≤ 1
-Axiom 2:  P(S) = 1
-Axiom 3:  E<sub>i</sub>E<sub>j</sub> = ∅ (i ≠ j) ⇒ P(∪<sub>i=1</sub><sup>∞</sup> E<sub>i</sub>) = Σ<sub>i=1</sub><sup>∞</sup> P(E<sub>i</sub>)
-Result:   P(∅) = 0   (using sequence E<sub>1</sub> = S, E<sub>i</sub> = ∅)
-Relative frequency: P(E) = lim n(E)/n  (existence of limit is taken as an axiom)</div>
-    <p class="note">Subjective view: probability = degree of belief; axioms are the same. Example: .70 + .10 = .80 (Shakespeare/Marlowe).</p>
-
-    <h3>2.2 Basic propositions</h3>
-    <table>
-      <tr><td><b>Prop 4.1</b></td><td>P(E<sup>c</sup>) = 1 − P(E)</td></tr>
-      <tr><td><b>Prop 4.2</b></td><td>E ⊂ F ⇒ P(E) ≤ P(F)</td></tr>
-      <tr><td><b>Prop 4.3</b></td><td>P(E ∪ F) = P(E) + P(F) − P(EF)</td></tr>
-      <tr><td><b>Difference</b></td><td>P(EF<sup>c</sup>) = P(E) − P(EF);  P(E<sup>c</sup>F) = P(F) − P(EF)</td></tr>
-      <tr><td><b>Union bound</b></td><td>P(∪A<sub>i</sub>) ≤ Σ P(A<sub>i</sub>)  (fish example: ≤ 10·0.01 = 0.1)</td></tr>
-      <tr><td><b>Bonferroni</b></td><td>P(EF) ≥ P(E) + P(F) − 1  (.9, .8 ⇒ ≥ .7)</td></tr>
-    </table>
-    <div class="model">3 events: P(A ∪ B ∪ C) = ΣP(A) − ΣP(AB) + P(ABC)
-Prop 4.4: P(∪<sub>i=1</sub><sup>n</sup> E<sub>i</sub>) = Σ<sub>r=1</sub><sup>n</sup> (−1)<sup>r+1</sup> Σ<sub>i<sub>1</sub>&lt;…&lt;i<sub>r</sub></sub> P(E<sub>i<sub>1</sub></sub> … E<sub>i<sub>r</sub></sub>)   (C(n, r) terms in r-th sum)
-Books: .5 + .4 − .3 = .6 ⇒ liking neither = .4;   even or prime = 5/6</div>
-
-    <h3>2.3 Equally likely outcomes</h3>
-    <div class="model">P(E) = |E| / |S|      (equally likely outcomes only)
-Two dice sum 7: 6/36 = 1/6
-6W+5B balls, 3 drawn, 1W2B: C(6,1)C(5,2)/C(11,3) = 60/165 = 360/990 = 4/11
-10 couples, 5 people, no couple: C(10,5)·2<sup>5</sup>/C(20,5) = 168/323 ≈ 0.5201
-Committee 6M 9W, 3M2W: C(6,3)C(9,2)/C(15,5) = 240/1001
-Special ball (n balls, k drawn): k/n      Color sequence (n red, m blue): 1/C(n+m, n)
-Birthday: P(no match) = 365·364·…·(365 − n + 1)/365<sup>n</sup>;  n = 23 ⇒ match ≈ 0.5073
-Matching: P(no match) = Σ<sub>i=0</sub><sup>N</sup> (−1)<sup>i</sup>/i!  (N = 3: 1/3, N = 4: 3/8, N = 5: 11/30) → e<sup>−1</sup></div>
-
-    <h3>2.4 Exercise answers (not in the lecture notes; verified with node)</h3>
-    <table>
-      <tr><td>Ex. 1</td><td>with replacement 9 outcomes; without 6</td></tr>
-      <tr><td>Ex. 2</td><td>|E<sub>n</sub>| = 5<sup>n−1</sup>, P(E<sub>n</sub>) = 5<sup>n−1</sup>/6<sup>n</sup>; P((∪E<sub>n</sub>)<sup>c</sup>) = 0</td></tr>
-      <tr><td>Ex. 3</td><td>6<sup>15</sup> = 470,184,984,576;  6<sup>15</sup> − 3<sup>15</sup> = 470,170,635,669;  4<sup>15</sup> = 1,073,741,824</td></tr>
-      <tr><td>Ex. 4</td><td>70% (neither);  2% (cigars, not cigarettes)</td></tr>
-      <tr><td>Ex. 5</td><td>50/100;  32/100;  1 − C(50,2)/C(100,2) = 149/198</td></tr>
-      <tr><td>Ex. 6</td><td>8!/C(64,8) = 560/61,474,519 ≈ 9.11·10<sup>−6</sup></td></tr>
-      <tr><td>Ex. 7</td><td>4·16/C(52,2) = 32/663 ≈ 0.0483</td></tr>
-      <tr><td>Ex. 8</td><td>(n + 1)/2<sup>n</sup></td></tr>
-      <tr><td>Ex. 9</td><td>(a) 1/18;  (b) 1/6;  (c) at least one 13/18, exactly one 1/2</td></tr>
-      <tr><td>Ex. 10</td><td>g/(b + g)</td></tr>
-      <tr><td>Ex. 11</td><td>i = 1, 2, 3, 4: 1/64, 21/64, 9/16, 3/32</td></tr>
-      <tr><td>Ex. 12</td><td>(a) 384/4199 ≈ 0.0915;  (b) 1792/4199 ≈ 0.4268</td></tr>
-      <tr><td>Ex. 13</td><td>12/35 ≈ 0.3429</td></tr>
-    </table>
-
-    <h3>2.5 Continuity and subjective probability</h3>
-    <div class="model">Increasing: E<sub>1</sub> ⊂ E<sub>2</sub> ⊂ …   lim E<sub>n</sub> = ∪E<sub>i</sub>
-Decreasing: E<sub>1</sub> ⊃ E<sub>2</sub> ⊃ …   lim E<sub>n</sub> = ∩E<sub>i</sub>
-Prop 6.1 (for increasing or decreasing sequence): lim P(E<sub>n</sub>) = P(lim E<sub>n</sub>)</div>
-    <p class="note">Prop 6.1 is an image in the notes; written here in standard notation.</p>
-    <div class="warnbox"><b>Reminder:</b> P(E ∪ F) = P(E) + P(F) only when EF = ∅; use complement for "at least one"; do not mix ordered and unordered models; Σ P(E<sub>i</sub>) is not the probability of the union.</div>
+<section class="cheat-sec" data-cat="ch2">
+<h2>Chapter 2 · Axioms of Probability <span class="cheat-badge">2.1 – 2.5</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">2.1 Axioms</div>
+    <div class="cheat-math">
+      1. $0 \\le P(E) \\le 1$ $\\qquad$ 2. $P(S) = 1$, $\\; P(\\emptyset) = 0$<br>
+      3. Disjoint $E_i$: $P\\!\\left(\\bigcup_{i=1}^\\infty E_i\\right) = \\displaystyle\\sum_{i=1}^\\infty P(E_i)$<br>
+      Rel. frequency: $P(E) = \\lim_{n\\to\\infty} \\dfrac{n(E)}{n}$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">2.2 Basic Propositions &amp; Bounds</div>
+    <div class="cheat-math">
+      $P(E^c) = 1 - P(E)$, $\\quad E \\subset F \\implies P(E) \\le P(F)$<br>
+      $P(EF^c) = P(E) - P(EF)$, $\\quad P(E^c F) = P(F) - P(EF)$<br>
+      Union bound: $P\\!\\left(\\bigcup A_i\\right) \\le \\sum P(A_i)$<br>
+      Bonferroni: $P(EF) \\ge P(E) + P(F) - 1$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">Inclusion–Exclusion (Prop. 4.3 &amp; 4.4)</div>
+    <div class="cheat-math">
+      $P(E \\cup F) = P(E) + P(F) - P(EF)$<br>
+      $P(A \\cup B \\cup C) = \\sum P(A) - \\sum P(AB) + P(ABC)$<br>
+      $P\\!\\left(\\bigcup_{i=1}^n E_i\\right) = \\displaystyle\\sum_{r=1}^n (-1)^{r+1} \\sum_{i_1 &lt; \\dots &lt; i_r} P(E_{i_1}\\cdots E_{i_r})$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">2.3–2.5 Equally Likely, Birthday, Matching, Continuity</div>
+    <div class="cheat-math">
+      Equally likely: $P(E) = \\dfrac{|E|}{|S|}$<br>
+      Birthday (no match): $\\dfrac{365\\cdot 364\\cdots(365-n+1)}{365^n}$ ($n=23 \\implies 0.5073$)<br>
+      Matching (no match): $\\displaystyle\\sum_{i=0}^N \\frac{(-1)^i}{i!} \\to e^{-1}$<br>
+      Continuity (Prop. 6.1): $\\lim_{n\\to\\infty} P(E_n) = P(\\lim_{n\\to\\infty} E_n)$ (monotone $E_n$)
+    </div>
+  </div>
+</div>
+<div class="warnbox"><b>Reminder:</b> $P(E \\cup F) = P(E) + P(F)$ only when $EF = \\emptyset$; use complement for "at least one"; do not mix ordered and unordered models.</div>
+</section>
   `;
 })();

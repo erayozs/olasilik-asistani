@@ -427,37 +427,35 @@ Kontrol: 1287 + 2·1716 + 1716 = 6435 = C(15, 7)</div>
 
   /* =================================================================== CHEATSHEET */
   PT.content.cheatsheet += `
-<h2>Bölüm 1a · Örnek uzay, temel sayma, permütasyon, kombinasyon</h2>
-
-<h3>1.1 Örnek uzay ve olaylar</h3>
-<div class="model">Event = S'nin alt kümesi · ∅ = null event · S<sup>c</sup> = ∅
-EF = ∅  ⇔  mutually exclusive      E ⊂ F: E oluşursa F oluşur
-(E ∪ F)<sup>c</sup> = E<sup>c</sup>F<sup>c</sup>        (EF)<sup>c</sup> = E<sup>c</sup> ∪ F<sup>c</sup>      (DeMorgan: ∪ ↔ ∩)
-(E ∪ F)G = EG ∪ FG      EF ∪ G = (E ∪ G)(F ∪ G)
-İki zar: |S| = 36 · "toplam 7" = 6 sonuç · iki para: S = {HH, HT, TH, TT}
-Exercise 1: iki eşit kök → E = {(a, b, c) | b<sup>2</sup> − 4ac = 0} ⊂ S, a ≠ 0</div>
-
-<h3>1.2 Temel sayma prensibi</h3>
-<div class="model">n<sub>1</sub> · n<sub>2</sub> · … · n<sub>r</sub>   (ardışık aşamalar: çarpma; ayrık durumlar: toplama)
-Plaka 3 harf + 4 rakam: 26³·10⁴ = 175,760,000 · tekrarsız: 26·25·24·10·9·8·7 = 78,624,000
-0/1 fonksiyon: 2<sup>n</sup> · çift dört basamaklı (0,1,2,5,6,9): 60 + 96 = 156
-Halloween (4, 5, 9): (a) 180 · (b) 5·6·10 = 300 · (c) 4·5·2<sup>9</sup> = 10,240 · (d) 4·5·(9 + 36 + 84) = 2,580</div>
-
-<h3>1.3 Permütasyonlar</h3>
-<table>
-  <tr><th>Durum</th><th>Formül</th><th>Örnek</th></tr>
-  <tr><td>n farklı nesne sıralanışı</td><td>n! (0! = 1)</td><td>9! = 362,880</td></tr>
-  <tr><td>n'den k sıralı</td><td>P(n, k) = n!/(n − k)!</td><td>P(10, 3) = 720</td></tr>
-  <tr><td>Özdeşler (n<sub>1</sub>, …, n<sub>r</sub>)</td><td>n! / (n<sub>1</sub>! ··· n<sub>r</sub>!)</td><td>PEPPER 60 · satranç 12,600</td></tr>
-  <tr><td>Çember</td><td>(n − 1)!</td><td>Bridge (4 kişi): 3! = 6</td></tr>
-  <tr><td>Gruplar bir arada</td><td>(grup sayısı)! · ∏ (grup içi)!</td><td>4!·4!3!2!1! = 6912; 6 E / 4 K ayrı: 6!4! = 17,280</td></tr>
-</table>
-
-<h3>1.4 Kombinasyonlar ve binom teoremi</h3>
-<div class="model">C(n, r) = n! / (r!(n − r)!) = P(n, r)/r!      C(n, r) = C(n, n − r)
-Pascal: C(n, r) = C(n − 1, r − 1) + C(n − 1, r)
-C(20, 3) = 1140 · C(5,2)C(7,3) = 350 · küs 2 erkek: 30·10 = 300
-C(13,5) + 2C(13,6) + C(13,7) = C(15, 7) = 6435
-(x + y)<sup>n</sup> = Σ<sub>k=0..n</sub> C(n, k) x<sup>k</sup> y<sup>n−k</sup> · Σ C(n, k) = 2<sup>n</sup> (alt küme sayısı)</div>
+<section class="cheat-sec" data-cat="ch1">
+<h2>Bölüm 1a · Temel Sayma, Permütasyon ve Kombinasyon <span class="cheat-badge">1.1 – 1.4</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">1.2 Temel Sayma Prensibi</div>
+    <div class="cheat-math">
+      Ardışık aşamalar: $n_1 \\cdot n_2 \\cdots n_r$ (ayrık durumlar: topla)<br>
+      $0/1$ fonksiyonları: $2^n$
+    </div>
+    <div class="cheat-note">Plaka 3 harf + 4 rakam: $26^3\\cdot 10^4$ (tekrarsız: $26\\cdot 25\\cdot 24\\cdot 10\\cdot 9\\cdot 8\\cdot 7$).</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">1.3 Permütasyonlar</div>
+    <div class="cheat-math">
+      $n$ farklı nesne: $n!$ ($0! = 1$) $\\quad$ Çember: $(n-1)!$<br>
+      $n$'den $k$ sıralı: $P(n,k) = \\dfrac{n!}{(n-k)!}$<br>
+      Özdeş ($n_1,\\dots,n_r$): $\\dfrac{n!}{n_1!\\cdots n_r!}$<br>
+      Gruplar bir arada: $(\\text{grup sayısı})! \\cdot \\prod (\\text{grup içi})!$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">1.4 Kombinasyonlar ve Binom Teoremi</div>
+    <div class="cheat-math">
+      $C(n,r) = \\dbinom{n}{r} = \\dfrac{n!}{r!(n-r)!} = \\dfrac{P(n,r)}{r!} = \\dbinom{n}{n-r}$<br>
+      Pascal: $\\dbinom{n}{r} = \\dbinom{n-1}{r-1} + \\dbinom{n-1}{r}$<br>
+      $(x+y)^n = \\displaystyle\\sum_{k=0}^n \\binom{n}{k} x^k y^{n-k}, \\qquad \\sum_{k=0}^n \\binom{n}{k} = 2^n$
+    </div>
+  </div>
+</div>
+</section>
 `;
 })();

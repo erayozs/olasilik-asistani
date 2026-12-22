@@ -885,60 +885,45 @@ Proposition 6.1:  {E<sub>n</sub>, n ≥ 1} artan ya da azalan bir olay dizisi is
 
   /* ===================================================================================================== formül kartı */
   PT.content.cheatsheet += `
-    <h2>Bölüm 2 · Olasılığın aksiyomları</h2>
-    <h3>2.1 Aksiyomlar</h3>
-    <div class="model">Axiom 1:  0 ≤ P(E) ≤ 1
-Axiom 2:  P(S) = 1
-Axiom 3:  E<sub>i</sub>E<sub>j</sub> = ∅ (i ≠ j) ⇒ P(∪<sub>i=1</sub><sup>∞</sup> E<sub>i</sub>) = Σ<sub>i=1</sub><sup>∞</sup> P(E<sub>i</sub>)
-Sonuç:    P(∅) = 0   (E<sub>1</sub> = S, E<sub>i</sub> = ∅ dizisi ile)
-Göreli frekans: P(E) = lim n(E)/n  (limitin varlığı aksiyom olarak kabul edilir)</div>
-    <p class="note">Öznel (subjective) yorum: olasılık = inanç derecesi; aksiyomlar aynıdır. Örnek: .70 + .10 = .80 (Shakespeare/Marlowe).</p>
-
-    <h3>2.2 Temel önermeler</h3>
-    <table>
-      <tr><td><b>Prop 4.1</b></td><td>P(E<sup>c</sup>) = 1 − P(E)</td></tr>
-      <tr><td><b>Prop 4.2</b></td><td>E ⊂ F ⇒ P(E) ≤ P(F)</td></tr>
-      <tr><td><b>Prop 4.3</b></td><td>P(E ∪ F) = P(E) + P(F) − P(EF)</td></tr>
-      <tr><td><b>Fark</b></td><td>P(EF<sup>c</sup>) = P(E) − P(EF);  P(E<sup>c</sup>F) = P(F) − P(EF)</td></tr>
-      <tr><td><b>Union bound</b></td><td>P(∪A<sub>i</sub>) ≤ Σ P(A<sub>i</sub>)  (balık örneği: ≤ 10·0.01 = 0.1)</td></tr>
-      <tr><td><b>Bonferroni</b></td><td>P(EF) ≥ P(E) + P(F) − 1  (.9, .8 ⇒ ≥ .7)</td></tr>
-    </table>
-    <div class="model">3 olay:  P(A ∪ B ∪ C) = ΣP(A) − ΣP(AB) + P(ABC)
-Prop 4.4: P(∪<sub>i=1</sub><sup>n</sup> E<sub>i</sub>) = Σ<sub>r=1</sub><sup>n</sup> (−1)<sup>r+1</sup> Σ<sub>i<sub>1</sub>&lt;…&lt;i<sub>r</sub></sub> P(E<sub>i<sub>1</sub></sub> … E<sub>i<sub>r</sub></sub>)   (r'li toplamda C(n, r) terim)
-Kitaplar: .5 + .4 − .3 = .6 ⇒ ikisini de beğenmeme = .4;   çift veya asal = 5/6</div>
-
-    <h3>2.3 Eşit olasılıklı sonuçlar</h3>
-    <div class="model">P(E) = |E| / |S|      (yalnızca eşit olasılıklı sonuçlar)
-İki zar toplam 7: 6/36 = 1/6
-6B+5S top, 3 çekiliş, 1B2S: C(6,1)C(5,2)/C(11,3) = 60/165 = 360/990 = 4/11
-10 çift, 5 kişi, hiç evli çift yok: C(10,5)·2<sup>5</sup>/C(20,5) = 168/323 ≈ 0.5201
-Komite 6E 9K, 3E2K: C(6,3)C(9,2)/C(15,5) = 240/1001
-Özel top (n top, k çekiliş): k/n      Renk dizisi (n kırmızı, m mavi): 1/C(n+m, n)
-Doğum günü: P(hiç eşleşme yok) = 365·364·…·(365 − n + 1)/365<sup>n</sup>;  n = 23 ⇒ eşleşme ≈ 0.5073
-Şapka: P(hiç eşleşme yok) = Σ<sub>i=0</sub><sup>N</sup> (−1)<sup>i</sup>/i!  (N = 3: 1/3, N = 4: 3/8, N = 5: 11/30) → e<sup>−1</sup></div>
-
-    <h3>2.4 Alıştırma cevapları (notlarda yok; node ile doğrulandı)</h3>
-    <table>
-      <tr><td>Ex. 1</td><td>yerine koymalı 9 sonuç; koymasız 6</td></tr>
-      <tr><td>Ex. 2</td><td>|E<sub>n</sub>| = 5<sup>n−1</sup>, P(E<sub>n</sub>) = 5<sup>n−1</sup>/6<sup>n</sup>; P((∪E<sub>n</sub>)<sup>c</sup>) = 0</td></tr>
-      <tr><td>Ex. 3</td><td>6<sup>15</sup> = 470,184,984,576;  6<sup>15</sup> − 3<sup>15</sup> = 470,170,635,669;  4<sup>15</sup> = 1,073,741,824</td></tr>
-      <tr><td>Ex. 4</td><td>%70 (hiçbirini içmeyen);  %2 (puro içip sigara içmeyen)</td></tr>
-      <tr><td>Ex. 5</td><td>50/100;  32/100;  1 − C(50,2)/C(100,2) = 149/198</td></tr>
-      <tr><td>Ex. 6</td><td>8!/C(64,8) = 560/61,474,519 ≈ 9.11·10<sup>−6</sup></td></tr>
-      <tr><td>Ex. 7</td><td>4·16/C(52,2) = 32/663 ≈ 0.0483</td></tr>
-      <tr><td>Ex. 8</td><td>(n + 1)/2<sup>n</sup></td></tr>
-      <tr><td>Ex. 9</td><td>(a) 1/18;  (b) 1/6;  (c) en az biri 13/18, tam biri 1/2</td></tr>
-      <tr><td>Ex. 10</td><td>g/(b + g)</td></tr>
-      <tr><td>Ex. 11</td><td>i = 1, 2, 3, 4: 1/64, 21/64, 9/16, 3/32</td></tr>
-      <tr><td>Ex. 12</td><td>(a) 384/4199 ≈ 0.0915;  (b) 1792/4199 ≈ 0.4268</td></tr>
-      <tr><td>Ex. 13</td><td>12/35 ≈ 0.3429</td></tr>
-    </table>
-
-    <h3>2.5 Süreklilik ve öznel olasılık</h3>
-    <div class="model">Artan:  E<sub>1</sub> ⊂ E<sub>2</sub> ⊂ …   lim E<sub>n</sub> = ∪E<sub>i</sub>
-Azalan: E<sub>1</sub> ⊃ E<sub>2</sub> ⊃ …   lim E<sub>n</sub> = ∩E<sub>i</sub>
-Prop 6.1 (artan ya da azalan dizi için): lim P(E<sub>n</sub>) = P(lim E<sub>n</sub>)</div>
-    <p class="note">Prop 6.1 notlarda görsel; standart yazımla yazıldı.</p>
-    <div class="warnbox"><b>Hatırlatma:</b> P(E ∪ F) = P(E) + P(F) yalnızca EF = ∅ iken; "en az bir" için tümleyen; sıralı ve sırasız modeli karıştırma; Σ P(E<sub>i</sub>) birleşimin olasılığı değildir.</div>
+<section class="cheat-sec" data-cat="ch2">
+<h2>Bölüm 2 · Olasılığın Aksiyomları <span class="cheat-badge">2.1 – 2.5</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">2.1 Aksiyomlar</div>
+    <div class="cheat-math">
+      1. $0 \\le P(E) \\le 1$ $\\qquad$ 2. $P(S) = 1$, $\\; P(\\emptyset) = 0$<br>
+      3. Ayrık $E_i$: $P\\!\\left(\\bigcup_{i=1}^\\infty E_i\\right) = \\displaystyle\\sum_{i=1}^\\infty P(E_i)$<br>
+      Göreli frekans: $P(E) = \\lim_{n\\to\\infty} \\dfrac{n(E)}{n}$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">2.2 Temel Önermeler ve Sınırlar</div>
+    <div class="cheat-math">
+      $P(E^c) = 1 - P(E)$, $\\quad E \\subset F \\implies P(E) \\le P(F)$<br>
+      $P(EF^c) = P(E) - P(EF)$, $\\quad P(E^c F) = P(F) - P(EF)$<br>
+      Union bound: $P\\!\\left(\\bigcup A_i\\right) \\le \\sum P(A_i)$<br>
+      Bonferroni: $P(EF) \\ge P(E) + P(F) - 1$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">Dahil Etme–Dışlama (Prop. 4.3 &amp; 4.4)</div>
+    <div class="cheat-math">
+      $P(E \\cup F) = P(E) + P(F) - P(EF)$<br>
+      $P(A \\cup B \\cup C) = \\sum P(A) - \\sum P(AB) + P(ABC)$<br>
+      $P\\!\\left(\\bigcup_{i=1}^n E_i\\right) = \\displaystyle\\sum_{r=1}^n (-1)^{r+1} \\sum_{i_1 &lt; \\dots &lt; i_r} P(E_{i_1}\\cdots E_{i_r})$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">2.3–2.5 Eşit Olasılık, Doğum Günü, Şapka, Süreklilik</div>
+    <div class="cheat-math">
+      Eşit olasılıklı: $P(E) = \\dfrac{|E|}{|S|}$<br>
+      Doğum günü (eşleşme yok): $\\dfrac{365\\cdot 364\\cdots(365-n+1)}{365^n}$ ($n=23 \\implies 0.5073$)<br>
+      Şapka (eşleşme yok): $\\displaystyle\\sum_{i=0}^N \\frac{(-1)^i}{i!} \\to e^{-1}$<br>
+      Süreklilik (Prop. 6.1): $\\lim_{n\\to\\infty} P(E_n) = P(\\lim_{n\\to\\infty} E_n)$ (monoton $E_n$)
+    </div>
+  </div>
+</div>
+<div class="warnbox"><b>Hatırlatma:</b> $P(E \\cup F) = P(E) + P(F)$ yalnızca $EF = \\emptyset$ iken geçerlidir; "en az bir" için tümleyen kullan; sıralı ve sırasız modelleri karıştırma.</div>
+</section>
   `;
 })();

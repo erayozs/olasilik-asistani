@@ -428,37 +428,35 @@ Check: 1,287 + 2·1,716 + 1,716 = 6,435 = C(15, 7)</div>
 
   /* =================================================================== CHEATSHEET */
   PT.content.cheatsheet += `
-<h2>Chapter 1a · Sample space, basic counting, permutations, combinations</h2>
-
-<h3>1.1 Sample space and events</h3>
-<div class="model">Event = subset of S · ∅ = null event · S<sup>c</sup> = ∅
-EF = ∅  ⇔  mutually exclusive      E ⊂ F: if E occurs, F occurs
-(E ∪ F)<sup>c</sup> = E<sup>c</sup>F<sup>c</sup>        (EF)<sup>c</sup> = E<sup>c</sup> ∪ F<sup>c</sup>      (DeMorgan: ∪ ↔ ∩)
-(E ∪ F)G = EG ∪ FG      EF ∪ G = (E ∪ G)(F ∪ G)
-Two dice: |S| = 36 · "sum is 7" = 6 outcomes · two coins: S = {HH, HT, TH, TT}
-Exercise 1: two equal roots → E = {(a, b, c) | b<sup>2</sup> − 4ac = 0} ⊂ S, a ≠ 0</div>
-
-<h3>1.2 Basic principle of counting</h3>
-<div class="model">n<sub>1</sub> · n<sub>2</sub> · … · n<sub>r</sub>   (sequential stages: multiply; disjoint cases: add)
-Plates 3 letters + 4 digits: 26³·10⁴ = 175,760,000 · no repeats: 26·25·24·10·9·8·7 = 78,624,000
-0/1 functions: 2<sup>n</sup> · even 4-digit numbers (0,1,2,5,6,9): 60 + 96 = 156
-Halloween (4, 5, 9): (a) 180 · (b) 5·6·10 = 300 · (c) 4·5·2<sup>9</sup> = 10,240 · (d) 4·5·(9 + 36 + 84) = 2,580</div>
-
-<h3>1.3 Permutations</h3>
-<table>
-  <tr><th>Case</th><th>Formula</th><th>Example</th></tr>
-  <tr><td>n distinct objects in order</td><td>n! (0! = 1)</td><td>9! = 362,880</td></tr>
-  <tr><td>k ordered from n</td><td>P(n, k) = n!/(n − k)!</td><td>P(10, 3) = 720</td></tr>
-  <tr><td>Identical objects (n<sub>1</sub>, …, n<sub>r</sub>)</td><td>n! / (n<sub>1</sub>! ··· n<sub>r</sub>!)</td><td>PEPPER 60 · chess 12,600</td></tr>
-  <tr><td>Circle</td><td>(n − 1)!</td><td>Bridge (4 players): 3! = 6</td></tr>
-  <tr><td>Groups kept together</td><td>(number of groups)! · ∏ (within group)!</td><td>4!·4!3!2!1! = 6,912; 6M / 4W separate: 6!4! = 17,280</td></tr>
-</table>
-
-<h3>1.4 Combinations and binomial theorem</h3>
-<div class="model">C(n, r) = n! / (r!(n − r)!) = P(n, r)/r!      C(n, r) = C(n, n − r)
-Pascal: C(n, r) = C(n − 1, r − 1) + C(n − 1, r)
-C(20, 3) = 1,140 · C(5,2)C(7,3) = 350 · 2 feuding men: 30·10 = 300
-C(13,5) + 2C(13,6) + C(13,7) = C(15, 7) = 6,435
-(x + y)<sup>n</sup> = Σ<sub>k=0..n</sub> C(n, k) x<sup>k</sup> y<sup>n−k</sup> · Σ C(n, k) = 2<sup>n</sup> (number of subsets)</div>
+<section class="cheat-sec" data-cat="ch1">
+<h2>Chapter 1a · Basic Counting, Permutations &amp; Combinations <span class="cheat-badge">1.1 – 1.4</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">1.2 Basic Principle of Counting</div>
+    <div class="cheat-math">
+      Sequential stages: $n_1 \\cdot n_2 \\cdots n_r$ (disjoint cases: add)<br>
+      $0/1$ functions: $2^n$
+    </div>
+    <div class="cheat-note">Plates 3L+4D: $26^3\\cdot 10^4$ (no repeats: $26\\cdot 25\\cdot 24\\cdot 10\\cdot 9\\cdot 8\\cdot 7$).</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">1.3 Permutations</div>
+    <div class="cheat-math">
+      $n$ distinct in order: $n!$ ($0! = 1$) $\\quad$ Circle: $(n-1)!$<br>
+      $k$ ordered from $n$: $P(n,k) = \\dfrac{n!}{(n-k)!}$<br>
+      Identical ($n_1,\\dots,n_r$): $\\dfrac{n!}{n_1!\\cdots n_r!}$<br>
+      Groups together: $(\\text{\\# groups})! \\cdot \\prod (\\text{within group})!$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">1.4 Combinations &amp; Binomial Theorem</div>
+    <div class="cheat-math">
+      $C(n,r) = \\dbinom{n}{r} = \\dfrac{n!}{r!(n-r)!} = \\dfrac{P(n,r)}{r!} = \\dbinom{n}{n-r}$<br>
+      Pascal: $\\dbinom{n}{r} = \\dbinom{n-1}{r-1} + \\dbinom{n-1}{r}$<br>
+      $(x+y)^n = \\displaystyle\\sum_{k=0}^n \\binom{n}{k} x^k y^{n-k}, \\qquad \\sum_{k=0}^n \\binom{n}{k} = 2^n$
+    </div>
+  </div>
+</div>
+</section>
 `;
 })();

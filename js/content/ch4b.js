@@ -707,80 +707,96 @@ Corollary 9.2 — Beklenen değerin doğrusallığı (H8 s.46–47):
 
   /* ===================================================================== CHEATSHEET */
   PT.content.cheatsheet += `
-    <h2>Bölüm 4b · Özel Kesikli Dağılımlar ve Toplamların Beklenen Değeri</h2>
-    <table>
+<section class="cheat-sec" data-cat="ch4">
+<h2>Bölüm 4b · Özel Kesikli Dağılımlar ve Toplamlar <span class="cheat-badge">4.4 – 4.9</span></h2>
+<div class="table-wrap">
+  <table>
+    <thead>
       <tr>
         <th>Dağılım</th>
-        <th>Ne zaman kullanılır? (Hikâye)</th>
-        <th>PMF ve destek</th>
-        <th>E[X]</th>
-        <th>Var(X)</th>
+        <th>Kullanım</th>
+        <th>PMF ve Destek</th>
+        <th>$E[X]$</th>
+        <th>$\\text{Var}(X)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Bernoulli$(p)$</b></td>
+        <td>Tek başarı/başarısızlık</td>
+        <td>$p^x(1-p)^{1-x}, \\; x \\in \\{0,1\\}$</td>
+        <td>$p$</td>
+        <td>$p(1-p)$</td>
       </tr>
       <tr>
-        <td><b>Bernoulli(p)</b><br><small>H6 s.73</small></td>
-        <td>Tek başarı/başarısızlık denemesi</td>
-        <td><code>p<sup>x</sup>(1−p)<sup>1−x</sup></code>, x ∈ {0, 1}</td>
-        <td><code>p</code></td>
-        <td><code>p(1−p)</code></td>
+        <td><b>Binomial$(n,p)$</b></td>
+        <td>$n$ bağımsız denemede başarı</td>
+        <td>$\\binom{n}{i} p^i(1-p)^{n-i}, \\; i=0,\\dots,n$<br><small>Mod: $\\lfloor(n+1)p\\rfloor$</small></td>
+        <td>$np$</td>
+        <td>$np(1-p)$</td>
       </tr>
       <tr>
-        <td><b>Binomial(n, p)</b><br><small>H6 s.74–90</small></td>
-        <td>n bağımsız denemede başarı sayısı (iadeli / sabit p)</td>
-        <td><code>C(n, i) p<sup>i</sup>(1−p)<sup>n−i</sup></code>, i = 0,…,n<br><small>Mod: ⌊(n+1)p⌋</small></td>
-        <td><code>np</code></td>
-        <td><code>np(1−p)</code></td>
+        <td><b>Poisson$(\\lambda)$</b></td>
+        <td>Nadir olay ($\\lambda=np$) veya hız $\\lambda$, süre $t$ ($\\lambda t$)</td>
+        <td>$e^{-\\lambda}\\dfrac{\\lambda^i}{i!}, \\; i=0,1,2,\\dots$</td>
+        <td>$\\lambda$</td>
+        <td>$\\lambda$</td>
       </tr>
       <tr>
-        <td><b>Poisson(λ)</b><br><small>H7 s.47–66</small></td>
-        <td>Nadir olay sayısı (Binom yaklaşımı λ=np) veya hız λ süreçte t sürede olay (λt)</td>
-        <td><code>e<sup>−λ</sup> λ<sup>i</sup> / i!</code>, i = 0, 1, 2,…<br><small>Süreçte λ → λt</small></td>
-        <td><code>λ</code></td>
-        <td><code>λ</code></td>
+        <td><b>Geometric$(p)$</b></td>
+        <td>İlk başarıya kadar toplam deneme</td>
+        <td>$(1-p)^{n-1}p, \\; n=1,2,\\dots$<br><small>$P(X\\ge k)=(1-p)^{k-1}$</small></td>
+        <td>$\\dfrac{1}{p}$</td>
+        <td>$\\dfrac{1-p}{p^2}$</td>
       </tr>
       <tr>
-        <td><b>Geometric(p)</b><br><small>H6 s.91–98</small></td>
-        <td>İlk başarıya kadar gereken <b>toplam deneme</b> sayısı</td>
-        <td><code>(1−p)<sup>n−1</sup> p</code>, n = 1, 2,…<br><small>P(X≥k) = (1−p)<sup>k−1</sup></small></td>
-        <td><code>1/p</code></td>
-        <td><code>(1−p)/p<sup>2</sup></code></td>
+        <td><b>Neg. Binom$(r,p)$</b></td>
+        <td>$r$. başarıya kadar toplam deneme</td>
+        <td>$\\binom{n-1}{r-1} p^r(1-p)^{n-r}, \\; n=r,r+1,\\dots$</td>
+        <td>$\\dfrac{r}{p}$</td>
+        <td>$\\dfrac{r(1-p)}{p^2}$</td>
       </tr>
       <tr>
-        <td><b>Negative Binomial(r, p)</b><br><small>H6 s.99–106</small></td>
-        <td>r. başarıya kadar gereken <b>toplam deneme</b> sayısı (r=1 ⇒ Geom)</td>
-        <td><code>C(n−1, r−1) p<sup>r</sup>(1−p)<sup>n−r</sup></code>, n = r, r+1,…</td>
-        <td><code>r/p</code></td>
-        <td><code>r(1−p)/p<sup>2</sup></code></td>
+        <td><b>Hypergeom$(n,N,m)$</b></td>
+        <td>İadesiz $n$ çekimde beyaz top</td>
+        <td>$\\dfrac{\\binom{m}{i}\\binom{N-m}{n-i}}{\\binom{N}{n}} \\; \\left(p=\\frac{m}{N}\\right)$</td>
+        <td>$\\dfrac{nm}{N}=np$</td>
+        <td>$np(1-p)\\dfrac{N-n}{N-1}$</td>
       </tr>
       <tr>
-        <td><b>Hypergeometric(n, N, m)</b><br><small>H7 s.67–75</small></td>
-        <td>N toptan (m beyaz) <b>iadesiz</b> n çekimde beyaz sayısı</td>
-        <td><code>C(m,i)C(N−m,n−i) / C(N,n)</code><br><small>p = m/N</small></td>
-        <td><code>nm/N = np</code></td>
-        <td><code>np(1−p)·(N−n)/(N−1)</code></td>
+        <td><b>Multinomial$(n;p_1,\\dots,p_k)$</b></td>
+        <td>$n$ bağımsız deneme, $k$ kategori</td>
+        <td>$\\dfrac{n!}{x_1!\\cdots x_k!} p_1^{x_1}\\cdots p_k^{x_k}$</td>
+        <td>$np_j$</td>
+        <td>$np_j(1-p_j)$</td>
       </tr>
       <tr>
-        <td><b>Multinomial(n; p<sub>1</sub>,…,p<sub>k</sub>)</b><br><small>H7 s.76–81</small></td>
-        <td>k kategorili n <b>bağımsız</b> denemede sayımlar (Σx<sub>j</sub>=n, Σp<sub>j</sub>=1)</td>
-        <td><code>[n!/(x<sub>1</sub>!⋯x<sub>k</sub>!)] p<sub>1</sub><sup>x<sub>1</sub></sup>⋯p<sub>k</sub><sup>x<sub>k</sub></sup></code></td>
-        <td><code>E[X<sub>j</sub>]=np<sub>j</sub></code><br><small>(notlarda yok)</small></td>
-        <td><code>np<sub>j</sub>(1−p<sub>j</sub>)</code><br><small>(notlarda yok)</small></td>
-      </tr>
-      <tr>
-        <td><b>Multivariate Hypergeom.</b><br><small>H7 s.82–83</small></td>
-        <td>N nesneden (a<sub>1</sub>,…,a<sub>k</sub> sınıf) <b>iadesiz</b> n seçimde sayımlar</td>
-        <td><code>[C(a<sub>1</sub>,x<sub>1</sub>)⋯C(a<sub>k</sub>,x<sub>k</sub>)] / C(N,n)</code></td>
-        <td><code>E[X<sub>j</sub>]=na<sub>j</sub>/N</code><br><small>(notlarda yok)</small></td>
+        <td><b>Multivariate HG</b></td>
+        <td>İadesiz $n$ seçimde sınıf sayımları</td>
+        <td>$\\dfrac{\\binom{a_1}{x_1}\\cdots\\binom{a_k}{x_k}}{\\binom{N}{n}}$</td>
+        <td>$\\dfrac{na_j}{N}$</td>
         <td>—</td>
       </tr>
-    </table>
-    <div class="model">Yaklaşımlar &amp; Özyinelemeler:
-  Bin(n, p) ≈ Poisson(λ = np)      [n büyük, p küçük, np orta]
-  HG(n, N, m) ≈ Bin(n, p = m/N)    [N ve m, n'ye göre büyük]
-  Binom özyineleme:   P(X=k+1) = [p/(1−p)] · [(n−k)/(k+1)] · P(X=k)
-  Poisson özyineleme: P(X=i+1) = [λ/(i+1)] · P(X=i)
-
-Toplamların Beklenen Değeri (H8 s.39–53):
-  E[X<sub>1</sub> + ⋯ + X<sub>n</sub>] = E[X<sub>1</sub>] + ⋯ + E[X<sub>n</sub>]      (BAĞIMSIZLIK GEREKMEZ!)
-  Gösterge (indicator): I<sub>i</sub> ∈ {0, 1}  ⇒  E[I<sub>i</sub>] = P(I<sub>i</sub> = 1)  ⇒  E[Σ I<sub>i</sub>] = Σ P(I<sub>i</sub> = 1)</div>
+    </tbody>
+  </table>
+</div>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">Yaklaşımlar ve Özyinelemeler</div>
+    <div class="cheat-math">
+      $\\text{Bin}(n,p) \\approx \\text{Poisson}(\\lambda=np)$, $\\quad \\text{HG}(n,N,m) \\approx \\text{Bin}(n, p=\\frac{m}{N})$<br>
+      Binom: $P(X=k+1) = \\dfrac{p}{1-p}\\cdot\\dfrac{n-k}{k+1}\\,P(X=k)$<br>
+      Poisson: $P(X=i+1) = \\dfrac{\\lambda}{i+1}\\,P(X=i)$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">Toplamların Beklenen Değeri</div>
+    <div class="cheat-math">
+      $E[X_1 + \\dots + X_n] = E[X_1] + \\dots + E[X_n]$ (bağımsızlık gerekmez)<br>
+      Gösterge $I_i \\in \\{0,1\\} \\implies E[I_i] = P(I_i=1) \\implies E\\!\\left[\\sum I_i\\right] = \\sum P(I_i=1)$
+    </div>
+  </div>
+</div>
+</section>
   `;
 })();

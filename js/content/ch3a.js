@@ -642,28 +642,26 @@ m = 3, p = 3/10 ⇒  9/16 = 0.5625                           (notlarda yok)</div
 
   /* --------------------------------------------------------- formül kartı */
   PT.content.cheatsheet += `
-<h2>Bölüm 3a · Koşullu olasılık, çarpma kuralı, toplam olasılık, Bayes</h2>
-<table>
-  <tr><th>Kavram</th><th>Formül</th><th>Not</th></tr>
-  <tr><td><b>Conditional probability</b> (Eq. 2.1)</td><td>P(E|F) = P(EF)/P(F)</td><td>P(F) &gt; 0 şart; F yeni sample space; eşit olasılıklıda |EF|/|F|</td></tr>
-  <tr><td><b>Multiplication rule</b> (Eq. 2.2)</td><td>P(EF) = P(F)·P(E|F) = P(E)·P(F|E)</td><td>Kesişim; roller değiştirilebilir</td></tr>
-  <tr><td><b>Genel çarpma kuralı</b></td><td>P(E<sub>1</sub>E<sub>2</sub>···E<sub>n</sub>) = P(E<sub>1</sub>)P(E<sub>2</sub>|E<sub>1</sub>)···P(E<sub>n</sub>|E<sub>1</sub>···E<sub>n−1</sub>)</td><td>Her çarpan öncekilerin hepsi verilmişken</td></tr>
-  <tr><td><b>Total probability</b> (Eq. 3.1)</td><td>P(E) = P(E|F)P(F) + P(E|F<sup>c</sup>)P(F<sup>c</sup>)</td><td>Ağırlıklı ortalama; P(F<sup>c</sup>) = 1 − P(F)</td></tr>
-  <tr><td><b>Total probability, partition</b> (Eq. 3.4)</td><td>P(E) = Σ<sub>i</sub> P(E|F<sub>i</sub>)P(F<sub>i</sub>)</td><td>F<sub>i</sub> mutually exclusive + exhaustive</td></tr>
-  <tr><td><b>Bayes's formula</b> (Eq. 3.5)</td><td>P(F<sub>j</sub>|E) = P(E|F<sub>j</sub>)P(F<sub>j</sub>) / Σ<sub>i</sub> P(E|F<sub>i</sub>)P(F<sub>i</sub>)</td><td>Prior P(F<sub>j</sub>) → posterior P(F<sub>j</sub>|E)</td></tr>
-</table>
-<div class="box"><b>Hatırlatma:</b> P(E|F) ≠ P(F|E). Payda daima koşul olayının olasılığıdır. Posterior'lar toplamı 1'dir.</div>
-<h3>Sınavda sık kullanılan sayılar (notlardaki örnekler)</h3>
-<table>
-  <tr><td>İki zar, ilk = 3 ⇒ toplam 8</td><td>1/6</td><td>Hileli zar P(B|A), A = {4,5,6}</td><td>2/5</td></tr>
-  <tr><td>Tablo: P(M|E) = 460/600</td><td>23/30 ≈ 0.7667</td><td>Joe'nun anahtarı P(R|L<sup>c</sup>)</td><td>2/3</td></tr>
-  <tr><td>Para: P(HH | ilk H)</td><td>1/2</td><td>Para: P(HH | en az bir H)</td><td>1/3</td></tr>
-  <tr><td>Celine P(kimya ∩ A) = (1/2)(2/3)</td><td>1/3</td><td>Urn 8K/4B: P(ikisi de kırmızı)</td><td>(8/12)(7/11) = 14/33</td></tr>
-  <tr><td>Ağırlıklı urn</td><td colspan="3">[8r/(8r + 4w)] · [7r/(7r + 4w)]</td></tr>
-  <tr><td>52 kart, 4 el, her elde 1 as</td><td colspan="3">(39·26·13)/(51·50·49) = 2197/20825 ≈ 0.1055</td></tr>
-  <tr><td>Sigorta P(kaza)</td><td>0.26</td><td>Sigorta P(yatkın | kaza)</td><td>6/13</td></tr>
-  <tr><td>As-pika, her strateji</td><td>1/52 (n kartta 1/n)</td><td>Çoktan seçmeli P(bildi | doğru)</td><td>p/(p + (1−p)/m) = mp/(1 + (m−1)p); m = 5, p = 1/2 ⇒ 5/6</td></tr>
-  <tr><td>Kan testi (.95 / .01 / .005)</td><td colspan="3">P(D|+) = 95/294 ≈ 0.3231 (200 kişide: 0.95 doğru + 1.99 yanlış pozitif)</td></tr>
-</table>
+<section class="cheat-sec" data-cat="ch3">
+<h2>Bölüm 3a · Koşullu Olasılık, Toplam Olasılık ve Bayes <span class="cheat-badge">3.1 – 3.4</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">Koşullu Olasılık ve Çarpma Kuralı</div>
+    <div class="cheat-math">
+      $P(E \\mid F) = \\dfrac{P(EF)}{P(F)}$ $\\; (P(F) &gt; 0$; $\\; \\frac{|EF|}{|F|}$ eşit olasılıklıda)<br>
+      $P(EF) = P(F)P(E \\mid F) = P(E)P(F \\mid E)$<br>
+      $P(E_1\\cdots E_n) = P(E_1)P(E_2 \\mid E_1)\\cdots P(E_n \\mid E_1\\cdots E_{n-1})$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">Toplam Olasılık ve Bayes Formülü</div>
+    <div class="cheat-math">
+      $P(E) = P(E \\mid F)P(F) + P(E \\mid F^c)P(F^c) = \\displaystyle\\sum_i P(E \\mid F_i)P(F_i)$<br>
+      $P(F_j \\mid E) = \\dfrac{P(E \\mid F_j)P(F_j)}{\\sum_i P(E \\mid F_i)P(F_i)}$
+    </div>
+    <div class="cheat-note">Prior $P(F_j) \\to$ Posterior $P(F_j \\mid E)$ (posterior'lar toplamı $1$). $P(E\\mid F) \\ne P(F\\mid E)$!</div>
+  </div>
+</div>
+</section>
 `;
 })();

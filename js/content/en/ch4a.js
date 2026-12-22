@@ -537,33 +537,37 @@ Var(−2X − 3) = (−2)<sup>2</sup> Var(X) = 4 · (840/961) = 3360/961 ≈ 3.4
 
   /* ============================================================ Cheatsheet */
   PT.content.cheatsheet += `
-<h2>Chapter 4 · Discrete RVs</h2>
-<p class="muted">Source: Week 6 p.27–72; Week 7 p.1–12 (4.1–4.3). Most formulas are images in the notes; written here in standard Ross notation.</p>
-
-<h3>Random variable, PMF, and CDF (4.1 · Week 6 p.27–41)</h3>
-<div class="model">p(a) = P{X = a};   p(x<sub>i</sub>) ≥ 0,  Σ<sub>i</sub> p(x<sub>i</sub>) = 1
-F(a) = P{X ≤ a} = Σ<sub>x ≤ a</sub> p(x)    (right-continuous step function; jump at x<sub>i</sub> = p(x<sub>i</sub>))
-P(a &lt; X ≤ b) = F(b) − F(a)   ·   P(X &gt; a) = 1 − F(a)   ·   p(x<sub>i</sub>) = F(x<sub>i</sub>) − F(x<sub>i−1</sub>)</div>
-
-<h3>Expected value and E[g(X)] (4.2 · Week 6 p.42–61; Week 7 p.1)</h3>
-<div class="model">E[X] = Σ<sub>x</sub> x·p(x)                    (center of gravity / 1st moment)
-E[g(X)] = Σ<sub>x</sub> g(x)·p(x)              (Prop. 4.1)
-E[aX + b] = a·E[X] + b              (Cor. 4.1)   ·   E[X<sup>n</sup>] = Σ x<sup>n</sup>p(x)
-Indicator I<sub>A</sub>: E[I<sub>A</sub>] = P(A)
-Quiz show (2 Qs): Q1 first ⇔ V<sub>1</sub>P<sub>1</sub>/(1−P<sub>1</sub>) ≥ V<sub>2</sub>P<sub>2</sub>/(1−P<sub>2</sub>)
-Seasonal stock (Eq. 4.1): largest s* with F(s) &lt; b/(b+ℓ) ⇒ optimal stock = s* + 1</div>
-
-<h3>Variance and Standard Deviation (4.3 · Week 6 p.62–72; Week 7 p.2–12)</h3>
-<div class="model">Var(X) = E[(X − μ)<sup>2</sup>] = E[X<sup>2</sup>] − (E[X])<sup>2</sup> ≥ 0      (⇒ E[X<sup>2</sup>] = Var(X) + μ<sup>2</sup>)
-Var(aX + b) = a<sup>2</sup>·Var(X)                               (b drops out, a<sup>2</sup> ≥ 0!)
-SD(X) = √Var(X)   ·   SD(aX + b) = |a|·SD(X)</div>
-<table>
-  <tr><th>Note example (Week 6)</th><th>Data</th><th>Result</th></tr>
-  <tr><td>Car dealership (p.40–41, 71–72)</td><td>p(x) = kx<sup>2</sup>/x!, x = 1..4</td><td>k = 6/31; P(X≥2) = 25/31; E[X] = 73/31; E[2X−1] = 115/31; E[X<sup>2</sup>] = 199/31; Var(X) = 840/961; Var(−2X−3) = 3360/961 ≈ 3.4964</td></tr>
-  <tr><td>Fair die (p.44, 67–68)</td><td>p(x) = 1/6, x = 1..6</td><td>E[X] = 7/2; E[X<sup>2</sup>] = 91/6; Var(X) = 35/12 ≈ 2.9167</td></tr>
-  <tr><td>School buses (p.49–50)</td><td>120 students: 36, 40, 44</td><td>E[X] = 1208/30 ≈ 40.2667 (&gt; 40)</td></tr>
-  <tr><td>E[X<sup>2</sup>] ≠ (E[X])<sup>2</sup> (p.53–54)</td><td>X ∈ {−1,0,1}; p = .2, .5, .3</td><td>E[X] = 0.1; (E[X])<sup>2</sup> = 0.01 ≠ E[X<sup>2</sup>] = 0.5; Var(X) = 0.49</td></tr>
-  <tr><td>Center of gravity (p.51, Fig. 4.4)</td><td>X ∈ {−1,0,1,2}; p = .10,.25,.30,.35</td><td>E[X] = 0.90 (balance point)</td></tr>
-</table>
+<section class="cheat-sec" data-cat="ch4">
+<h2>Chapter 4a · Discrete RVs: PMF, CDF, Expectation &amp; Variance <span class="cheat-badge">4.1 – 4.3</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">4.1 PMF &amp; CDF</div>
+    <div class="cheat-math">
+      $p(a) = P\\{X = a\\} \\ge 0, \\quad \\sum_i p(x_i) = 1$<br>
+      $F(a) = P\\{X \\le a\\} = \\sum_{x \\le a} p(x)$<br>
+      $P(a &lt; X \\le b) = F(b) - F(a), \\quad P(X &gt; a) = 1 - F(a)$<br>
+      $p(x_i) = F(x_i) - F(x_{i-1})$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">4.2 Expectation &amp; Decision Rules</div>
+    <div class="cheat-math">
+      $E[X] = \\sum_x x\\,p(x), \\quad E[g(X)] = \\sum_x g(x)\\,p(x)$<br>
+      $E[aX + b] = aE[X] + b, \\quad E[X^n] = \\sum_x x^n p(x), \\quad E[I_A] = P(A)$<br>
+      Quiz show: Q1 first $\\iff \\dfrac{V_1 P_1}{1-P_1} \\ge \\dfrac{V_2 P_2}{1-P_2}$<br>
+      Seasonal stock: largest $s^*$ with $F(s) &lt; \\dfrac{b}{b+\\ell} \\implies s^*+1$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">4.3 Variance &amp; Standard Deviation</div>
+    <div class="cheat-math">
+      $\\text{Var}(X) = E[(X-\\mu)^2] = E[X^2] - (E[X])^2 \\ge 0$<br>
+      $E[X^2] = \\text{Var}(X) + \\mu^2$<br>
+      $\\text{Var}(aX + b) = a^2\\text{Var}(X)$<br>
+      $\\text{SD}(X) = \\sqrt{\\text{Var}(X)}, \\quad \\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$
+    </div>
+  </div>
+</div>
+</section>
 `;
 })();

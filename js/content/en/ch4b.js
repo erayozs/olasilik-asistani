@@ -708,80 +708,96 @@ Corollary 9.2 — Linearity of expectation (Week 8 p.46–47):
 
   /* ===================================================================== CHEATSHEET */
   PT.content.cheatsheet += `
-    <h2>Chapter 4b · Special Discrete Distributions and Expected Value of Sums</h2>
-    <table>
+<section class="cheat-sec" data-cat="ch4">
+<h2>Chapter 4b · Special Discrete Distributions &amp; Sums <span class="cheat-badge">4.4 – 4.9</span></h2>
+<div class="table-wrap">
+  <table>
+    <thead>
       <tr>
         <th>Distribution</th>
-        <th>When to use? (Story)</th>
-        <th>PMF and support</th>
-        <th>E[X]</th>
-        <th>Var(X)</th>
+        <th>When to use</th>
+        <th>PMF &amp; Support</th>
+        <th>$E[X]$</th>
+        <th>$\\text{Var}(X)$</th>
       </tr>
+    </thead>
+    <tbody>
       <tr>
-        <td><b>Bernoulli(p)</b><br><small>Week 6 p.73</small></td>
+        <td><b>Bernoulli$(p)$</b></td>
         <td>Single success/failure trial</td>
-        <td><code>p<sup>x</sup>(1−p)<sup>1−x</sup></code>, x ∈ {0, 1}</td>
-        <td><code>p</code></td>
-        <td><code>p(1−p)</code></td>
+        <td>$p^x(1-p)^{1-x}, \\; x \\in \\{0,1\\}$</td>
+        <td>$p$</td>
+        <td>$p(1-p)$</td>
       </tr>
       <tr>
-        <td><b>Binomial(n, p)</b><br><small>Week 6 p.74–90</small></td>
-        <td>Number of successes in n independent trials (with replacement / constant p)</td>
-        <td><code>C(n, i) p<sup>i</sup>(1−p)<sup>n−i</sup></code>, i = 0,…,n<br><small>Mode: ⌊(n+1)p⌋</small></td>
-        <td><code>np</code></td>
-        <td><code>np(1−p)</code></td>
+        <td><b>Binomial$(n,p)$</b></td>
+        <td>Successes in $n$ indep. trials</td>
+        <td>$\\binom{n}{i} p^i(1-p)^{n-i}, \\; i=0,\\dots,n$<br><small>Mode: $\\lfloor(n+1)p\\rfloor$</small></td>
+        <td>$np$</td>
+        <td>$np(1-p)$</td>
       </tr>
       <tr>
-        <td><b>Poisson(λ)</b><br><small>Week 7 p.47–66</small></td>
-        <td>Rare events (Binomial approx λ=np) or process events at rate λ over time t (λt)</td>
-        <td><code>e<sup>−λ</sup> λ<sup>i</sup> / i!</code>, i = 0, 1, 2,…<br><small>In process: λ → λt</small></td>
-        <td><code>λ</code></td>
-        <td><code>λ</code></td>
+        <td><b>Poisson$(\\lambda)$</b></td>
+        <td>Rare events ($\\lambda=np$) or rate $\\lambda$ over $t$ ($\\lambda t$)</td>
+        <td>$e^{-\\lambda}\\dfrac{\\lambda^i}{i!}, \\; i=0,1,2,\\dots$</td>
+        <td>$\\lambda$</td>
+        <td>$\\lambda$</td>
       </tr>
       <tr>
-        <td><b>Geometric(p)</b><br><small>Week 6 p.91–98</small></td>
-        <td><b>Total trials</b> until the first success</td>
-        <td><code>(1−p)<sup>n−1</sup> p</code>, n = 1, 2,…<br><small>P(X≥k) = (1−p)<sup>k−1</sup></small></td>
-        <td><code>1/p</code></td>
-        <td><code>(1−p)/p<sup>2</sup></code></td>
+        <td><b>Geometric$(p)$</b></td>
+        <td>Total trials until 1st success</td>
+        <td>$(1-p)^{n-1}p, \\; n=1,2,\\dots$<br><small>$P(X\\ge k)=(1-p)^{k-1}$</small></td>
+        <td>$\\dfrac{1}{p}$</td>
+        <td>$\\dfrac{1-p}{p^2}$</td>
       </tr>
       <tr>
-        <td><b>Negative Binomial(r, p)</b><br><small>Week 6 p.99–106</small></td>
-        <td><b>Total trials</b> until the r-th success (r=1 ⇒ Geom)</td>
-        <td><code>C(n−1, r−1) p<sup>r</sup>(1−p)<sup>n−r</sup></code>, n = r, r+1,…</td>
-        <td><code>r/p</code></td>
-        <td><code>r(1−p)/p<sup>2</sup></code></td>
+        <td><b>Neg. Binom$(r,p)$</b></td>
+        <td>Total trials until $r$-th success</td>
+        <td>$\\binom{n-1}{r-1} p^r(1-p)^{n-r}, \\; n=r,r+1,\\dots$</td>
+        <td>$\\dfrac{r}{p}$</td>
+        <td>$\\dfrac{r(1-p)}{p^2}$</td>
       </tr>
       <tr>
-        <td><b>Hypergeometric(n, N, m)</b><br><small>Week 7 p.67–75</small></td>
-        <td>White balls in n draws <b>without replacement</b> from N balls (m white)</td>
-        <td><code>C(m,i)C(N−m,n−i) / C(N,n)</code><br><small>p = m/N</small></td>
-        <td><code>nm/N = np</code></td>
-        <td><code>np(1−p)·(N−n)/(N−1)</code></td>
+        <td><b>Hypergeom$(n,N,m)$</b></td>
+        <td>White balls in $n$ draws without repl.</td>
+        <td>$\\dfrac{\\binom{m}{i}\\binom{N-m}{n-i}}{\\binom{N}{n}} \\; \\left(p=\\frac{m}{N}\\right)$</td>
+        <td>$\\dfrac{nm}{N}=np$</td>
+        <td>$np(1-p)\\dfrac{N-n}{N-1}$</td>
       </tr>
       <tr>
-        <td><b>Multinomial(n; p<sub>1</sub>,…,p<sub>k</sub>)</b><br><small>Week 7 p.76–81</small></td>
-        <td>Counts in n <b>independent</b> trials with k categories (Σx<sub>j</sub>=n, Σp<sub>j</sub>=1)</td>
-        <td><code>[n!/(x<sub>1</sub>!⋯x<sub>k</sub>!)] p<sub>1</sub><sup>x<sub>1</sub></sup>⋯p<sub>k</sub><sup>x<sub>k</sub></sup></code></td>
-        <td><code>E[X<sub>j</sub>]=np<sub>j</sub></code><br><small>(not in the lecture notes)</small></td>
-        <td><code>np<sub>j</sub>(1−p<sub>j</sub>)</code><br><small>(not in the lecture notes)</small></td>
+        <td><b>Multinomial$(n;p_1,\\dots,p_k)$</b></td>
+        <td>Counts in $n$ indep. trials, $k$ classes</td>
+        <td>$\\dfrac{n!}{x_1!\\cdots x_k!} p_1^{x_1}\\cdots p_k^{x_k}$</td>
+        <td>$np_j$</td>
+        <td>$np_j(1-p_j)$</td>
       </tr>
       <tr>
-        <td><b>Multivariate Hypergeom.</b><br><small>Week 7 p.82–83</small></td>
-        <td>Class counts in n draws <b>without replacement</b> from N items (sizes a<sub>1</sub>,…,a<sub>k</sub>)</td>
-        <td><code>[C(a<sub>1</sub>,x<sub>1</sub>)⋯C(a<sub>k</sub>,x<sub>k</sub>)] / C(N,n)</code></td>
-        <td><code>E[X<sub>j</sub>]=na<sub>j</sub>/N</code><br><small>(not in the lecture notes)</small></td>
+        <td><b>Multivariate HG</b></td>
+        <td>Class counts without replacement</td>
+        <td>$\\dfrac{\\binom{a_1}{x_1}\\cdots\\binom{a_k}{x_k}}{\\binom{N}{n}}$</td>
+        <td>$\\dfrac{na_j}{N}$</td>
         <td>—</td>
       </tr>
-    </table>
-    <div class="model">Approximations &amp; Recursions:
-  Bin(n, p) ≈ Poisson(λ = np)      [n large, p small, np moderate]
-  HG(n, N, m) ≈ Bin(n, p = m/N)    [N and m large relative to n]
-  Binomial recursion: P(X=k+1) = [p/(1−p)] · [(n−k)/(k+1)] · P(X=k)
-  Poisson recursion:  P(X=i+1) = [λ/(i+1)] · P(X=i)
-
-Expected Value of Sums (Week 8 p.39–53):
-  E[X<sub>1</sub> + ⋯ + X<sub>n</sub>] = E[X<sub>1</sub>] + ⋯ + E[X<sub>n</sub>]      (NO INDEPENDENCE NEEDED!)
-  Indicator: I<sub>i</sub> ∈ {0, 1}  ⇒  E[I<sub>i</sub>] = P(I<sub>i</sub> = 1)  ⇒  E[Σ I<sub>i</sub>] = Σ P(I<sub>i</sub> = 1)</div>
+    </tbody>
+  </table>
+</div>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">Approximations &amp; Recursions</div>
+    <div class="cheat-math">
+      $\\text{Bin}(n,p) \\approx \\text{Poisson}(\\lambda=np)$, $\\quad \\text{HG}(n,N,m) \\approx \\text{Bin}(n, p=\\frac{m}{N})$<br>
+      Binomial: $P(X=k+1) = \\dfrac{p}{1-p}\\cdot\\dfrac{n-k}{k+1}\\,P(X=k)$<br>
+      Poisson: $P(X=i+1) = \\dfrac{\\lambda}{i+1}\\,P(X=i)$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">Expected Value of Sums</div>
+    <div class="cheat-math">
+      $E[X_1 + \\dots + X_n] = E[X_1] + \\dots + E[X_n]$ (no indep. needed)<br>
+      Indicator $I_i \\in \\{0,1\\} \\implies E[I_i] = P(I_i=1) \\implies E\\!\\left[\\sum I_i\\right] = \\sum P(I_i=1)$
+    </div>
+  </div>
+</div>
+</section>
   `;
 })();

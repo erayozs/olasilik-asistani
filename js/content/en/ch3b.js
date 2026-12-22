@@ -527,42 +527,27 @@ P(E<sub>1</sub> | E<sub>2</sub>) = P(E<sub>1</sub> | E<sub>2</sub>F)·P(F | E<su
 
   /* ============================================================ Cheatsheet */
   PT.content.cheatsheet += `
-<h2>Chapter 3b · Odds, Bayes examples, P(·|F)</h2>
-<p class="muted">Source: Week 3 p.65; Week 4 p.33–39; Week 5 p.1–23. Most formulas are images in the notes; written here in standard notation.</p>
-
-<h3>Odds and updating with evidence (3.5)</h3>
-<table>
-  <tr><td><b>odds(A)</b></td><td>P(A)/P(A<sup>c</sup>) = P(A)/(1 − P(A))</td></tr>
-  <tr><td><b>odds → P</b></td><td>odds = α ⇒ P = α/(1+α)   (P = 2/3 ⇒ odds 2)</td></tr>
-  <tr><td><b>Eq. (3.3)</b></td><td>P(H|E)/P(H<sup>c</sup>|E) = [P(H)/P(H<sup>c</sup>)] · [P(E|H)/P(E|H<sup>c</sup>)]</td></tr>
-  <tr><td><b>Interpretation</b></td><td>P(E|H) &gt; P(E|H<sup>c</sup>) ⇒ odds increase; &lt; ⇒ decrease; = ⇒ unchanged</td></tr>
-</table>
-<table>
-  <tr><th>Example (notes)</th><th>Data</th><th>Result</th></tr>
-  <tr><td>Doctor – diabetic (Week 4 p.33–35)</td><td>P(D)=.6, P(E|D)=1, P(E|D<sup>c</sup>)=.3</td><td>P(D|E) = .6/(.6+.4·.3) = 5/6 ≈ .833 &gt; .8 ⇒ surgery</td></tr>
-  <tr><td>Inspector (Week 4 p.36–37)</td><td>P(G)=.6, P(C|G)=1, P(C|G<sup>c</sup>)=.2</td><td>P(G|C) = .6/(.6+.4·.2) = 15/17 ≈ .882</td></tr>
-  <tr><td>Twins (Week 4 p.38–39)</td><td>P(SS|I)=1, P(SS|I<sup>c</sup>)=1/2, P(SS)≈.64</td><td>P(SS) = 1/2 + P(I)/2 ⇒ P(I) ≈ .28</td></tr>
-</table>
-
-<h3>Total probability and Bayes (3.6)</h3>
-<div class="model">P(E) = P(E|F)P(F) + P(E|F<sup>c</sup>)[1 − P(F)]                  (3.1)
-P(E) = Σ P(E|F<sub>i</sub>)P(F<sub>i</sub>)   (F<sub>i</sub> disjoint, ∪F<sub>i</sub> = S)         (3.4)
-P(F<sub>j</sub>|E) = P(E|F<sub>j</sub>)P(F<sub>j</sub>) / Σ<sub>i</sub> P(E|F<sub>i</sub>)P(F<sub>i</sub>)      (3.5, Bayes)
-P(F<sub>j</sub>) = prior,  P(F<sub>j</sub>|E) = posterior</div>
-<table>
-  <tr><th>Example (Week 5)</th><th>Result</th></tr>
-  <tr><td>Coins: 2 type-A (heads 1/4), 1 type-B (3/4); heads</td><td>P(heads) = 5/12; P(A|heads) = 2/5 (odds 2/3)</td></tr>
-  <tr><td>Missing plane: 3 regions, overlook β<sub>i</sub>; region 1 search failed</td><td>P(R<sub>1</sub>|E) = β<sub>1</sub>/(β<sub>1</sub>+2); P(R<sub>j</sub>|E) = 1/(β<sub>1</sub>+2), j=2,3</td></tr>
-  <tr><td>3 cards (RR, BB, RB); upper side red</td><td>P(lower side black) = 1/3 (6 equally likely faces; 1/2 is wrong)</td></tr>
-  <tr><td>Flashlight: 0.7/0.4/0.3; proportions 20%/30%/50% (solution not in notes)</td><td>(a) 0.41  (b) 0.14/0.41, 0.12/0.41, 0.15/0.41</td></tr>
-  <tr><td>Lot (20 items; D<sub>0</sub>,D<sub>1</sub>,D<sub>2</sub> = 60,30,10%); 2 items acceptable</td><td>P(T|D<sub>0</sub>)=1; P(T|D<sub>1</sub>)=C(19,2)/C(20,2)=0.9; P(T|D<sub>2</sub>)=C(18,2)/C(20,2)=153/190 (notes ≈0.81); P(D<sub>0</sub>|T) = 600/951 ≈ 0.63 (exact: 190/301 ≈ 0.6312)</td></tr>
-</table>
-
-<h3>P(·|F) is a probability (3.7)</h3>
-<div class="model">0 ≤ P(E|F) ≤ 1;  P(S|F) = 1;  disjoint E<sub>i</sub> ⇒ P(∪E<sub>i</sub>|F) = ΣP(E<sub>i</sub>|F)    (Prop. 5.1)
-P(E<sub>1</sub>∪E<sub>2</sub>|F) = P(E<sub>1</sub>|F) + P(E<sub>2</sub>|F) − P(E<sub>1</sub>E<sub>2</sub>|F)
-P(E<sup>c</sup>|F) = 1 − P(E|F)           (do not confuse with P(E|F<sup>c</sup>)!)
-P(E<sub>1</sub>|E<sub>2</sub>F) = P(E<sub>1</sub>E<sub>2</sub>|F)/P(E<sub>2</sub>|F)
-P(E<sub>1</sub>|E<sub>2</sub>) = P(E<sub>1</sub>|E<sub>2</sub>F)P(F|E<sub>2</sub>) + P(E<sub>1</sub>|E<sub>2</sub>F<sup>c</sup>)P(F<sup>c</sup>|E<sub>2</sub>)     (not in the lecture notes; Ross §3.5)</div>
+<section class="cheat-sec" data-cat="ch3">
+<h2>Chapter 3b · Odds &amp; $P(\\cdot \\mid F)$ <span class="cheat-badge">3.5 – 3.7</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">3.5 Odds &amp; Updating with Evidence</div>
+    <div class="cheat-math">
+      $\\text{odds}(A) = \\dfrac{P(A)}{P(A^c)} = \\dfrac{P(A)}{1-P(A)}, \\quad \\text{odds}=\\alpha \\implies P=\\dfrac{\\alpha}{1+\\alpha}$<br>
+      $\\dfrac{P(H \\mid E)}{P(H^c \\mid E)} = \\dfrac{P(H)}{P(H^c)} \\cdot \\dfrac{P(E \\mid H)}{P(E \\mid H^c)}$
+    </div>
+    <div class="cheat-note">$P(E\\mid H) &gt; P(E\\mid H^c) \\implies$ odds increase; $&lt; \\implies$ decrease.</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">3.7 $P(\\cdot \\mid F)$ is a Probability</div>
+    <div class="cheat-math">
+      $0 \\le P(E \\mid F) \\le 1, \\quad P(S \\mid F) = 1, \\quad P(E^c \\mid F) = 1 - P(E \\mid F)$<br>
+      $P(E_1 \\cup E_2 \\mid F) = P(E_1 \\mid F) + P(E_2 \\mid F) - P(E_1 E_2 \\mid F)$<br>
+      $P(E_1 \\mid E_2 F) = \\dfrac{P(E_1 E_2 \\mid F)}{P(E_2 \\mid F)}$<br>
+      $P(E_1 \\mid E_2) = P(E_1 \\mid E_2 F)P(F \\mid E_2) + P(E_1 \\mid E_2 F^c)P(F^c \\mid E_2)$
+    </div>
+  </div>
+</div>
+</section>
 `;
 })();

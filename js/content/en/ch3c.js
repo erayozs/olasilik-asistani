@@ -261,28 +261,30 @@ Triple check:
 
   /* ============================================================ Cheatsheet */
   PT.content.cheatsheet += `
-<h2>Chapter 3c · Independent Events (3.8)</h2>
-<p class="muted">Source: Week 5 p.24–56; Week 6 p.1–24. Most formulas are images in the notes; written here in standard Ross notation.</p>
-
-<div class="model"><b>Two events (Eq. 4.1, Week 5 p.24):</b>  P(EF) = P(E)P(F)  ⇔  P(E|F) = P(E)  (P(F) &gt; 0)
-<b>Prop. 4.1 (Week 5 p.26):</b>          E, F independent ⇒ (E, F<sup>c</sup>), (E<sup>c</sup>, F), (E<sup>c</sup>, F<sup>c</sup>) also independent
-<b>Disjoint ≠ Independent:</b>           EF = ∅ and P(E), P(F) &gt; 0 ⇒ P(EF) = 0 ≠ P(E)P(F) ⇒ <b>dependent!</b>
-<b>Three events (Week 5 p.28):</b>        4 equations: EF, EG, FG (pairwise) <b>and</b> P(EFG) = P(E)P(F)P(G)
-<b>n events (Week 5 p.30):</b>            Every subset r ≤ n satisfies P(E<sub>1'</sub>⋯E<sub>r'</sub>) = Π P(E<sub>i'</sub>)
-<b>Independent trials (Week 5 p.32):</b> At least 1 success: 1 − (1−p)<sup>n</sup> · Exactly k successes: C(n,k)p<sup>k</sup>(1−p)<sup>n−k</sup>
-<b>Parallel system (Week 5 p.41–42):</b> P(works) = 1 − Π<sub>i=1..n</sub> (1 − p<sub>i</sub>)   (at least 1 must work)
-<b>Series system (not in notes):</b>      P(works) = Π<sub>i=1..n</sub> p<sub>i</sub>              (all must work)
-<b>First to occur (Week 5 p.43–45):</b>   Disjoint E, F ⇒ P(E before F) = P(E) / [P(E) + P(F)]
-<b>Problem of points (Week 5 p.46):</b>   P<sub>n,m</sub> = Σ<sub>k=n..m+n−1</sub> C(m+n−1, k) p<sup>k</sup> (1−p)<sup>m+n−1−k</sup>
-<b>Gambler's ruin (Eq. 4.5):</b>          P<sub>i</sub> = [1 − (q/p)<sup>i</sup>] / [1 − (q/p)<sup>N</sup>] (p ≠ 1/2);  i/N (p = 1/2)</div>
-
-<table>
-  <tr><th>Example (Week 5 / Week 6)</th><th>Data</th><th>Result</th></tr>
-  <tr><td>Card &amp; Coin (Week 5 p.25)</td><td>Ace (4/52) &amp; Spade (13/52); 2 coins (H<sub>1</sub>, T<sub>2</sub>)</td><td>P(EF) = 1/52 = (4/52)(13/52); 1/4 = (1/2)(1/2) ⇒ independent</td></tr>
-  <tr><td>Pairwise ≠ Mutual (Week 5 p.27)</td><td>2 dice: E={sum=7}, F={1st=4}, G={2nd=3}</td><td>Pairwise independent (1/36), but P(EFG)=1/36 ≠ 1/216, P(E|FG)=1</td></tr>
-  <tr><td>Comm. channel (Week 5 p.36–40)</td><td>P(0)=p, error ε<sub>0</sub>, ε<sub>1</sub>; 3-fold repeat</td><td>Correct: 1−ε<sub>1</sub>+(ε<sub>1</sub>−ε<sub>0</sub>)p · 1011: (1−ε<sub>1</sub>)<sup>3</sup>(1−ε<sub>0</sub>) · Majority: (1−ε<sub>0</sub>)<sup>2</sup>(1+2ε<sub>0</sub>)</td></tr>
-  <tr><td>5 or 7? (Week 5 p.43–45)</td><td>2 fair dice, P(5)=4/36, P(7)=6/36</td><td>P(5 before 7) = (4/36)/(10/36) = 2/5</td></tr>
-  <tr><td>Gambler's Ruin (Week 5 p.56)</td><td>A=5, B=10 (N=15); p=1/2 and p=0.6</td><td>p=1/2 ⇒ 1/3; p=0.6 ⇒ [1−(2/3)<sup>5</sup>]/[1−(2/3)<sup>15</sup>] = 59049/67849 ≈ 0.87</td></tr>
-</table>
+<section class="cheat-sec" data-cat="ch3">
+<h2>Chapter 3c · Independent Events <span class="cheat-badge">3.8</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">Independence Definitions</div>
+    <div class="cheat-math">
+      Two events: $P(EF) = P(E)P(F) \\iff P(E \\mid F) = P(E)$ ($P(F)&gt;0$)<br>
+      Prop. 4.1: $E,F$ indep. $\\implies (E,F^c),(E^c,F),(E^c,F^c)$ indep.<br>
+      Three events: pairwise indep. <b>and</b> $P(EFG) = P(E)P(F)P(G)$<br>
+      $n$ events: $P(E_{1'}\\cdots E_{r'}) = \\prod P(E_{i'})$ for all $r \\le n$
+    </div>
+    <div class="cheat-note">Disjoint ($EF = \\emptyset$, $P(E),P(F)&gt;0$) $\\implies$ <b>dependent</b>!</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">Trials, Systems, First-to-Occur &amp; Ruin</div>
+    <div class="cheat-math">
+      Trials: $\\ge 1$ success $= 1-(1-p)^n$, $\\; k$ successes $= \\binom{n}{k}p^k(1-p)^{n-k}$<br>
+      Series: $\\prod_{i=1}^n p_i \\qquad$ Parallel: $1 - \\prod_{i=1}^n (1-p_i)$<br>
+      Disjoint $E,F$: $P(E \\text{ before } F) = \\dfrac{P(E)}{P(E)+P(F)}$<br>
+      Problem of points: $P_{n,m} = \\displaystyle\\sum_{k=n}^{m+n-1} \\binom{m+n-1}{k} p^k (1-p)^{m+n-1-k}$<br>
+      Gambler's Ruin: $P_i = \\begin{cases} \\dfrac{1-(q/p)^i}{1-(q/p)^N}, &amp; p \\ne \\frac{1}{2} \\\\[6pt] \\dfrac{i}{N}, &amp; p = \\frac{1}{2} \\end{cases}$
+    </div>
+  </div>
+</div>
+</section>
 `;
 })();

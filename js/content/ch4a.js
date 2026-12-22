@@ -536,33 +536,37 @@ Var(−2X − 3) = (−2)<sup>2</sup> Var(X) = 4 · (840/961) = 3360/961 ≈ 3.4
 
   /* ============================================================ Formül kartı */
   PT.content.cheatsheet += `
-<h2>Bölüm 4 · Kesikli RV</h2>
-<p class="muted">Kaynak: H6 s.27–72; H7 s.1–12 (4.1–4.3). Formüllerin çoğu notlarda görsel; standart Ross yazımıyla yazılmıştır.</p>
-
-<h3>Rastgele değişken, PMF ve CDF (4.1 · H6 s.27–41)</h3>
-<div class="model">p(a) = P{X = a};   p(x<sub>i</sub>) ≥ 0,  Σ<sub>i</sub> p(x<sub>i</sub>) = 1
-F(a) = P{X ≤ a} = Σ<sub>x ≤ a</sub> p(x)    (sağdan sürekli basamak fonksiyonu; x<sub>i</sub>'de sıçrama = p(x<sub>i</sub>))
-P(a &lt; X ≤ b) = F(b) − F(a)   ·   P(X &gt; a) = 1 − F(a)   ·   p(x<sub>i</sub>) = F(x<sub>i</sub>) − F(x<sub>i−1</sub>)</div>
-
-<h3>Beklenen değer ve E[g(X)] (4.2 · H6 s.42–61; H7 s.1)</h3>
-<div class="model">E[X] = Σ<sub>x</sub> x·p(x)                    (ağırlık merkezi / 1. moment)
-E[g(X)] = Σ<sub>x</sub> g(x)·p(x)              (Prop. 4.1)
-E[aX + b] = a·E[X] + b              (Cor. 4.1)   ·   E[X<sup>n</sup>] = Σ x<sup>n</sup>p(x)
-Gösterge I<sub>A</sub>: E[I<sub>A</sub>] = P(A)
-Yarışma (2 soru): önce 1 ⇔ V<sub>1</sub>P<sub>1</sub>/(1−P<sub>1</sub>) ≥ V<sub>2</sub>P<sub>2</sub>/(1−P<sub>2</sub>)
-Sezonluk stok (Eq. 4.1): F(s) &lt; b/(b+ℓ) sağlayan en büyük s* ⇒ optimum stok = s* + 1</div>
-
-<h3>Varyans ve Standart Sapma (4.3 · H6 s.62–72; H7 s.2–12)</h3>
-<div class="model">Var(X) = E[(X − μ)<sup>2</sup>] = E[X<sup>2</sup>] − (E[X])<sup>2</sup> ≥ 0      (⇒ E[X<sup>2</sup>] = Var(X) + μ<sup>2</sup>)
-Var(aX + b) = a<sup>2</sup>·Var(X)                               (b kaybolur, a<sup>2</sup> ≥ 0!)
-SD(X) = √Var(X)   ·   SD(aX + b) = |a|·SD(X)</div>
-<table>
-  <tr><th>Not örneği (H6)</th><th>Veri</th><th>Sonuç</th></tr>
-  <tr><td>Oto galerisi (s.40–41, 71–72)</td><td>p(x) = kx<sup>2</sup>/x!, x = 1..4</td><td>k = 6/31; P(X≥2) = 25/31; E[X] = 73/31; E[2X−1] = 115/31; E[X<sup>2</sup>] = 199/31; Var(X) = 840/961; Var(−2X−3) = 3360/961 ≈ 3.4964</td></tr>
-  <tr><td>Hilesiz zar (s.44, 67–68)</td><td>p(x) = 1/6, x = 1..6</td><td>E[X] = 7/2; E[X<sup>2</sup>] = 91/6; Var(X) = 35/12 ≈ 2.9167</td></tr>
-  <tr><td>Okul otobüsleri (s.49–50)</td><td>120 öğrenci: 36, 40, 44</td><td>E[X] = 1208/30 ≈ 40.2667 (&gt; 40)</td></tr>
-  <tr><td>E[X<sup>2</sup>] ≠ (E[X])<sup>2</sup> (s.53–54)</td><td>X ∈ {−1,0,1}; p = .2, .5, .3</td><td>E[X] = 0.1; (E[X])<sup>2</sup> = 0.01 ≠ E[X<sup>2</sup>] = 0.5; Var(X) = 0.49</td></tr>
-  <tr><td>Ağırlık merkezi (s.51, Şek. 4.4)</td><td>X ∈ {−1,0,1,2}; p = .10,.25,.30,.35</td><td>E[X] = 0.90 (denge noktası)</td></tr>
-</table>
+<section class="cheat-sec" data-cat="ch4">
+<h2>Bölüm 4a · Kesikli RV: PMF, CDF, Beklenen Değer ve Varyans <span class="cheat-badge">4.1 – 4.3</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">4.1 PMF ve CDF</div>
+    <div class="cheat-math">
+      $p(a) = P\\{X = a\\} \\ge 0, \\quad \\sum_i p(x_i) = 1$<br>
+      $F(a) = P\\{X \\le a\\} = \\sum_{x \\le a} p(x)$<br>
+      $P(a &lt; X \\le b) = F(b) - F(a), \\quad P(X &gt; a) = 1 - F(a)$<br>
+      $p(x_i) = F(x_i) - F(x_{i-1})$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">4.2 Beklenen Değer ve Karar Kuralları</div>
+    <div class="cheat-math">
+      $E[X] = \\sum_x x\\,p(x), \\quad E[g(X)] = \\sum_x g(x)\\,p(x)$<br>
+      $E[aX + b] = aE[X] + b, \\quad E[X^n] = \\sum_x x^n p(x), \\quad E[I_A] = P(A)$<br>
+      Yarışma: önce 1 $\\iff \\dfrac{V_1 P_1}{1-P_1} \\ge \\dfrac{V_2 P_2}{1-P_2}$<br>
+      Sezonluk stok: $F(s) &lt; \\dfrac{b}{b+\\ell}$ sağlayan en büyük $s^* \\implies s^*+1$
+    </div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">4.3 Varyans ve Standart Sapma</div>
+    <div class="cheat-math">
+      $\\text{Var}(X) = E[(X-\\mu)^2] = E[X^2] - (E[X])^2 \\ge 0$<br>
+      $E[X^2] = \\text{Var}(X) + \\mu^2$<br>
+      $\\text{Var}(aX + b) = a^2\\text{Var}(X)$<br>
+      $\\text{SD}(X) = \\sqrt{\\text{Var}(X)}, \\quad \\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$
+    </div>
+  </div>
+</div>
+</section>
 `;
 })();

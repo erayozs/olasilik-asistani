@@ -488,35 +488,35 @@ Paths passing through a marked point (Week 1 p.104–105): A → circle: 4!/(2!2
      Cheatsheet section
      =================================================================================================== */
   PT.content.cheatsheet += `
-    <h2>Chapter 1b · Multinomial, integer solutions, mixed counting</h2>
-    <h3>1.5 Multinomial</h3>
-    <div class="model">(n; n<sub>1</sub>,…,n<sub>r</sub>) = n! / (n<sub>1</sub>! … n<sub>r</sub>!),   Σ n<sub>i</sub> = n
-(x<sub>1</sub>+…+x<sub>r</sub>)<sup>n</sup> = Σ (n; n<sub>1</sub>,…,n<sub>r</sub>) x<sub>1</sub><sup>n<sub>1</sub></sup>…x<sub>r</sub><sup>n<sub>r</sub></sup>
-Unlabeled, k equal-sized groups: ÷ k!        r = 2: C(n, k) = (n; k, n − k)</div>
-    <table>
-      <tr><th>Example</th><th>Result</th></tr>
-      <tr><td>7 students, 3+2+2 rooms</td><td>7!/(3!2!2!) = 210</td></tr>
-      <tr><td>10 officers, 5/2/3</td><td>10!/(5!2!3!) = 2,520</td></tr>
-      <tr><td>10 children, Team A–B / 2 unlabeled teams</td><td>252 / 126</td></tr>
-      <tr><td>8 players: pairings / 1st round / full tournament</td><td>105 / 8!/4! = 1,680 / 8! = 40,320</td></tr>
-    </table>
-    <h3>1.6 Integer solutions x<sub>1</sub>+…+x<sub>r</sub> = n</h3>
-    <table>
-      <tr><td>Positive (x<sub>i</sub> &gt; 0), Prop. 6.1</td><td><b>C(n − 1, r − 1)</b></td></tr>
-      <tr><td>Nonnegative (x<sub>i</sub> ≥ 0), Prop. 6.2</td><td><b>C(n + r − 1, r − 1)</b></td></tr>
-      <tr><td>Lower bound x<sub>i</sub> ≥ a<sub>i</sub> (not in the lecture notes)</td><td>replace n with n − Σa<sub>i</sub>, nonnegative formula</td></tr>
-      <tr><td>Number of terms in (x<sub>1</sub>+…+x<sub>r</sub>)<sup>n</sup></td><td>C(n + r − 1, r − 1)</td></tr>
-      <tr><td>Fish 4 types 10 total / invest $20k in 4 options</td><td>286 / 1,771 (with reserve 10,626)</td></tr>
-      <tr><td>8 identical boards, 4 schools: unrestricted / ≥ 1</td><td>165 / 35</td></tr>
-    </table>
-    <h3>1.7 Mixed counting</h3>
-    <table>
-      <tr><td>3B+3G row: (a) (b) (c) (d)</td><td>720 · 72 · 144 · 72</td></tr>
-      <tr><td>Halloween (e) (f) (g)</td><td>8,250 · 990 · 11! = 39,916,800</td></tr>
-      <tr><td>Committee (8W,6M; 3M+3W) (a) (b) (c)</td><td>896 · 1,000 · 910 (total 1,120)</td></tr>
-      <tr><td>Lattice A→B (4 right, 3 up) / via waypoint</td><td>C(7,3) = 35 / 6·3 = 18</td></tr>
-      <tr><td>Subset identity (no solution in notes)</td><td>C(n,k) = Σ<sub>i=k</sub><sup>n</sup> C(i − 1, k − 1)</td></tr>
-      <tr><td>10 couples, 6 people, no couple / 3M+3W (no solution in notes)</td><td>C(10,6)·2<sup>6</sup> = 13,440 / C(10,3)·C(7,3) = 4,200</td></tr>
-    </table>
+<section class="cheat-sec" data-cat="ch1">
+<h2>Chapter 1b · Multinomial, Integer Solutions &amp; Identities <span class="cheat-badge">1.5 – 1.7</span></h2>
+<div class="cheat-grid">
+  <div class="cheat-card">
+    <div class="cheat-label">1.5 Multinomial</div>
+    <div class="cheat-math">
+      $\\dbinom{n}{n_1,\\dots,n_r} = \\dfrac{n!}{n_1!\\cdots n_r!}, \\quad \\sum n_i = n$<br>
+      $(x_1+\\dots+x_r)^n = \\displaystyle\\sum \\binom{n}{n_1,\\dots,n_r} x_1^{n_1}\\cdots x_r^{n_r}$<br>
+      $r=2$: $\\dbinom{n}{k} = \\dbinom{n}{k, n-k}$
+    </div>
+    <div class="cheat-note">Unlabeled, $k$ equal-sized groups: divide by $k!$.</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">1.6 Integer Solutions $x_1+\\dots+x_r = n$</div>
+    <div class="cheat-math">
+      Positive ($x_i &gt; 0$, Prop. 6.1): $\\dbinom{n-1}{r-1}$<br>
+      Nonnegative ($x_i \\ge 0$, Prop. 6.2): $\\dbinom{n+r-1}{r-1}$<br>
+      Terms in $(x_1+\\dots+x_r)^n$: $\\dbinom{n+r-1}{r-1}$
+    </div>
+    <div class="cheat-note">Lower bound $x_i \\ge a_i$: replace $n$ with $n - \\sum a_i$ in nonnegative formula.</div>
+  </div>
+  <div class="cheat-card">
+    <div class="cheat-label">1.7 Lattice &amp; Subset Identity</div>
+    <div class="cheat-math">
+      Lattice ($a$ right, $b$ up): $\\dbinom{a+b}{a}$<br>
+      Subset identity: $\\dbinom{n}{k} = \\displaystyle\\sum_{i=k}^n \\binom{i-1}{k-1}$
+    </div>
+  </div>
+</div>
+</section>
   `;
 })();

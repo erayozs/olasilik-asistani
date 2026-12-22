@@ -3,13 +3,38 @@
 (function () {
   const PT = window.PT;
   PT.content.cheatsheet = `
-    <p class="muted">END252E · Week 1 – Week 10 (1. Vize: Bölüm 1 – 3.7; 2. Vize: 3.8 Bağımsızlık, Bölüm 4–5). Formüller standart yazımla verilmiştir;
-    notlarda formüllerin çoğu görsel olduğundan burada yeniden yazılmıştır. Hata görürsen ders notlarını esas al.</p>
-    <h2>Gösterim</h2>
-    <table>
-      <tr><td><b>S</b></td><td>örnek uzay (sample space)</td><td><b>E<sup>c</sup></b></td><td>E'nin tümleyeni (complement)</td></tr>
-      <tr><td><b>E ∪ F</b></td><td>birleşim: E veya F (veya ikisi)</td><td><b>EF = E ∩ F</b></td><td>kesişim: E ve F</td></tr>
-      <tr><td><b>∅</b></td><td>boş olay (null event)</td><td><b>EF = ∅</b></td><td>E ve F ayrık (mutually exclusive)</td></tr>
-    </table>
+    <div class="cheat-toolbar">
+      <p class="muted" style="margin:0">END252E · Hafta 1 – 10 (1. Vize: Bölüm 1–3.7; 2. Vize: 3.8, Bölüm 4–5). Standart Ross yazımı.</p>
+      <div class="cheat-tabs">
+        <button class="cheat-tab active" data-target="all">Tümü</button>
+        <button class="cheat-tab" data-target="ch1">Bölüm 1 · Sayma</button>
+        <button class="cheat-tab" data-target="ch2">Bölüm 2 · Aksiyomlar</button>
+        <button class="cheat-tab" data-target="ch3">Bölüm 3 · Koşullu &amp; Bayes</button>
+        <button class="cheat-tab" data-target="ch4">Bölüm 4 · Kesikli RV</button>
+        <button class="cheat-tab" data-target="ch5">Bölüm 5 · Sürekli RV</button>
+      </div>
+    </div>
+    <section class="cheat-sec" data-cat="ch1 ch2">
+      <h2>Gösterim ve Küme Özdeşlikleri <span class="cheat-badge">Temel</span></h2>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-label">Örnek Uzay ve Olaylar</div>
+          <div class="cheat-math">
+            $S$: örnek uzay, $\\quad \\emptyset$: boş olay, $\\quad S^c = \\emptyset$<br>
+            $E^c$: $E$'nin tümleyeni, $\\quad EF = E \\cap F$: kesişim<br>
+            $E \\cup F$: birleşim, $\\quad EF = \\emptyset \\iff$ ayrık (mutually exclusive)<br>
+            $E \\subset F$: $E$ oluşursa $F$ oluşur
+          </div>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-label">De Morgan ve Dağılma Kuralları</div>
+          <div class="cheat-math">
+            $(E \\cup F)^c = E^c F^c, \\qquad (EF)^c = E^c \\cup F^c$<br>
+            $(E \\cup F)G = EG \\cup FG$<br>
+            $EF \\cup G = (E \\cup G)(F \\cup G)$
+          </div>
+        </div>
+      </div>
+    </section>
   `;
 })();

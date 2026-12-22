@@ -447,8 +447,42 @@
     });
   }
 
+  function renderCheatMath(el) {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false },
+        ],
+        throwOnError: false,
+      });
+    }
+  }
+
   function cheatPage() {
-    main.innerHTML = `<h1 class="ttl">📇 ${L('Formül Kartı', 'Formula Sheet')}</h1><article class="summary card">${PT.content.cheatsheet || `<p class="muted">${L('Henüz eklenmedi.', 'Not added yet.')}</p>`}</article>`;
+    main.innerHTML = `<h1 class="ttl">📇 ${L('Formül Kartı', 'Formula Sheet')}</h1><article class="summary card cheat-sheet">${PT.content.cheatsheet || `<p class="muted">${L('Henüz eklenmedi.', 'Not added yet.')}</p>`}</article>`;
+    const tabs = main.querySelectorAll('.cheat-tab');
+    const secs = main.querySelectorAll('.cheat-sec');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.getAttribute('data-target');
+        secs.forEach((sec) => {
+          if (target === 'all') sec.classList.remove('hidden');
+          else {
+            const cats = (sec.getAttribute('data-cat') || '').split(/\s+/);
+            sec.classList.toggle('hidden', !cats.includes(target));
+          }
+        });
+      });
+    });
+    renderCheatMath(main);
+    if (typeof renderMathInElement !== 'function') {
+      window.addEventListener('load', () => renderCheatMath(main), { once: true });
+    }
   }
 
   // ------------------------------------------------------------ router
